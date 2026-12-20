@@ -1,13 +1,13 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Продвижение в ответах нейросетей — Namedin</title>
-<meta name="description" content="Продвигаем компании в ответах нейросетей: делаем так, чтобы ИИ называл вас на вопросы ваших покупателей. GEO-продвижение с измеримым результатом. Первый замер бесплатно.">
+<meta name="description" content="Namedin — приложение, в котором компании сами продвигаются в ответах нейросетей: видят, что ИИ отвечает покупателям, откуда берёт названия, утверждают правки и проверяют результат повторным замером. Первый замер бесплатно.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0a0a0c">
 <link rel="canonical" href="https://getnamedin.com/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2 2 21h20L12 2z' fill='%23ff7a1a'/%3E%3C/svg%3E">
 <meta property="og:title" content="Продвижение в ответах нейросетей — Namedin">
-<meta property="og:description" content="Делаем так, чтобы нейросети называли вашу компанию. GEO-продвижение с измеримым результатом.">
+<meta property="og:description" content="Нейросети советуют конкурентов. Сделайте, чтобы называли вас: приложение для продвижения в ответах ИИ с бесплатным первым замером.">
 <meta property="og:url" content="https://getnamedin.com/">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://getnamedin.com/og.png">
@@ -128,6 +128,20 @@ b{color:var(--silver);font-weight:600}
 .hero .sc-t{font-size:16px}
 .surf{justify-content:center}
 @media(max-width:640px){.hero .ap{grid-template-columns:1fr}.hero .ap-main{padding:14px;min-height:360px}.hero .sc{inset:14px}.hero-t{text-align:left;align-items:stretch}.hero-t .assure{justify-content:flex-start}}
+.why{margin-top:clamp(28px,4vw,44px)}
+.wy{padding:clamp(22px,2.6vw,32px);display:flex;flex-direction:column;gap:10px;transition:transform .35s cubic-bezier(.2,.7,.2,1),border-color .35s}
+.wy:hover{transform:translateY(-4px);border-color:rgba(255,122,26,.35)}
+.wy-n{font:12px var(--mono);color:var(--accent-h);letter-spacing:.06em}
+.wy h3{font-size:clamp(22px,2vw,28px);letter-spacing:-.03em;color:var(--silver)}
+.wy p{color:var(--text);line-height:1.55}
+.why-c{margin-top:22px}
+/* Плавное появление блоков при прокрутке и подсветка текущего раздела в меню. */
+.js-rv .rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1) var(--rd,0s),transform .7s cubic-bezier(.2,.7,.2,1) var(--rd,0s)}
+.js-rv .rv.in{opacity:1;transform:none}
+.navlinks a.here{color:var(--silver)}
+.navlinks a{position:relative}
+.navlinks a.here::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;background:var(--accent)}
+@media(prefers-reduced-motion:reduce){.js-rv .rv{opacity:1;transform:none;transition:none}}
 .pv-h .demo-b{font:10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent-h);border:1px solid rgba(255,122,26,.4);border-radius:6px;padding:3px 6px}
 .ap{display:grid;grid-template-columns:186px 1fr;min-height:350px}
 .ap-nav{list-style:none;margin:0;padding:12px 10px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:2px;counter-reset:s}
@@ -423,6 +437,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
   html{scroll-behavior:auto}
   .btn,.btn:hover{transform:none}
 }
+@view-transition{navigation:auto}
 </style>
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -585,8 +600,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 <header class="top"><div class="wrap"><div class="nav">
   <a class="brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 21h20L12 2z" fill="#ff7a1a"/></svg><span>Namedin</span></a>
   <nav class="navlinks" aria-label="Разделы">
+    <a href="#why">Почему сами</a>
     <a href="#how">Как работает</a>
-    <a href="#seo-geo">SEO и GEO</a>
     <a href="#capabilities">Возможности</a>
     <a href="#pricing">Цены</a>
     <a href="#faq">Вопросы</a>
@@ -707,6 +722,20 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
   </div>
 </div></section>
 
+<section class="band alt" id="why"><div class="wrap">
+  <div class="head">
+    <p class="eyebrow">Почему сами</p>
+    <h2>Вы управляете продвижением. Приложение показывает, что делать</h2>
+    <p class="body">Никаких отчётов раз в квартал и пересказов агентства. Всё, что знаем мы, видите и вы — в тот же момент.</p>
+  </div>
+  <div class="g3 why">
+    <div class="card wy"><span class="wy-n">01</span><h3>Видите</h3><p>Что нейросети отвечают вашим покупателям, кого называют вместо вас и с каких сайтов собирают ответ.</p></div>
+    <div class="card wy"><span class="wy-n">02</span><h3>Решаете</h3><p>Приложение предлагает правки по приоритету, а вы одобряете каждую. Без вашего «да» ничего не публикуется.</p></div>
+    <div class="card wy"><span class="wy-n">03</span><h3>Проверяете</h3><p>Повторный замер по той же формуле показывает, что сдвинулось. Любую цифру можно перепроверить вручную.</p></div>
+  </div>
+  <p class="cap why-c">Не хватает рук? Материалы можем готовить мы — <a href="#pricing">смотрите тарифы</a>.</p>
+</div></section>
+
 <section class="band" id="explore"><div class="wrap">
   <div class="split">
     <div class="stack">
@@ -750,7 +779,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 <section class="band alt" id="how"><div class="wrap">
   <div class="head">
     <p class="eyebrow">Как это работает</p>
-    <h2>Шесть шагов от сайта до ответа нейросети</h2>
+    <h2>От вашего сайта до ответа нейросети</h2>
     <p class="body">Найти, откуда модель берёт названия → поставить туда вас → проверить замером. Каждый месяц заново, по той же формуле.</p>
   </div>
   <ol class="path">
@@ -779,7 +808,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 <section class="band" id="capabilities"><div class="wrap">
   <div class="head">
     <p class="eyebrow">Возможности</p>
-    <h2>Что вы видите и что мы делаем</h2>
+    <h2>Что вы видите в приложении</h2>
   </div>
 
   <div class="tabs" role="tablist" aria-label="Возможности" hidden>
@@ -874,7 +903,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
     <div class="stack">
       <p class="eyebrow">Метод</p>
       <h3>Что мы гарантируем</h3>
-      <p class="body"><b>Мы отвечаем за измеримый сдвиг.</b> Фиксируем три показателя: долю ответов с вашим названием, долю ответов, где источником указан ваш сайт и индекс видимости в ИИ. Если после трёх оплаченных месяцев ни один не станет выше первого замера, четвёртый месяц работы проведём бесплатно — при условии, что согласованные материалы опубликованы в срок.</p>
+      <p class="body"><b>Мы отвечаем за измеримый сдвиг.</b> Фиксируем три показателя: долю ответов с вашим названием, долю ответов, где источником указан ваш сайт, и индекс видимости в ИИ. Если после трёх оплаченных месяцев ни один не станет выше первого замера, четвёртый месяц работы проведём бесплатно — при условии, что согласованные материалы опубликованы в срок.</p>
       <p class="body">Конкретную позицию в каждом ответе обещать нельзя: ИИ пересобирает ответ при каждом запросе. <a href="/mozhno-li-garantirovat-mesto-v-otvetah-ii/">Условия гарантии →</a></p>
     </div>
     <div class="card g2" style="gap:24px">
@@ -912,20 +941,20 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 <section class="band alt" id="pricing"><div class="wrap">
   <div class="head">
     <p class="eyebrow">Цены</p>
-    <h2>Продвижение в ответах нейросетей</h2>
-    <p class="body">Готовим материалы, из которых модель может взять ваше имя, работаем с источниками, которые она цитирует, и приводим в порядок факты о компании во всех местах, откуда она их читает. Каждый месяц — замер по одной и той же формуле.</p>
+    <h2>Начните бесплатно. Дальше — сами или с нами</h2>
+    <p class="body">Первый замер бесплатный. Потом выбирайте: работать в приложении своей командой или подключить нас — тогда материалы готовим и публикуем мы, а вы только одобряете. Замер каждый месяц по одной и той же формуле.</p>
   </div>
   <div class="plans" aria-label="Тарифы Namedin">
     <div class="card plan"><span class="tag">Первый шаг</span><h3>Signal Scan</h3><p class="price">0 ₽</p>
       <ul><li>Однократный замер: 15 вопросов в одной категории</li><li>Реальные ответы ИИ и список источников</li><li>Отчёт за 2–3 рабочих дня, без карты</li></ul>
       <a data-cta="price-form" class="btn glass wide" href="#request">Получить бесплатно</a></div>
-    <div class="card plan"><span class="tag">Своя контент-команда</span><h3>Контроль</h3><p class="price">29 500 ₽ <small>/ мес.</small></p>
-      <ul><li>Одна категория, 15 вопросов, два среза</li><li>Конкуренты, источники и рекомендации для вашей команды</li><li>Без подготовки и публикации материалов</li></ul>
+    <div class="card plan"><span class="tag">Сами, своей командой</span><h3>Контроль</h3><p class="price">29 500 ₽ <small>/ мес.</small></p>
+      <ul><li>Одна категория, 15 вопросов, два среза</li><li>Конкуренты, источники и план правок в приложении</li><li>Материалы готовит и публикует ваша команда</li></ul>
       <a data-cta="price-control" class="btn glass wide" href="#request">Обсудить</a></div>
-    <div class="card plan main"><span class="tag">Основной формат</span><h3>Продвижение</h3><p class="price">89 000 ₽ <small>/ мес.</small></p>
+    <div class="card plan main"><span class="tag">Вместе с нами</span><h3>Продвижение</h3><p class="price">89 000 ₽ <small>/ мес.</small></p>
       <ul><li>Одна категория, 15 вопросов</li><li>Два новых материала и обновление страницы, внедрение согласованных изменений</li><li>Работа по двум внешним площадкам и два среза</li></ul>
       <a data-cta="price-main" class="btn wide" href="#request">Начать с замера</a></div>
-    <div class="card plan"><span class="tag">Две связанные категории</span><h3>Расширение</h3><p class="price">149 000 ₽ <small>/ мес.</small></p>
+    <div class="card plan"><span class="tag">Две категории, вместе с нами</span><h3>Расширение</h3><p class="price">149 000 ₽ <small>/ мес.</small></p>
       <ul><li>Один бренд, 30 вопросов</li><li>Три новых материала и обновление страницы</li><li>Работа по четырём внешним площадкам и два среза</li></ul>
       <a data-cta="price-ext" class="btn glass wide" href="#request">Обсудить</a></div>
   </div>
@@ -950,7 +979,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
     <details><summary>Сколько времени занимает результат?</summary>
       <p class="body">На поисковой поверхности изменения появляются за недели, по мере попадания новых страниц в поиск. В памяти модели счёт идёт на месяцы и зависит от переобучения.</p></details>
     <details><summary>Чем Namedin отличается от NeuroReach?</summary>
-      <p class="body">NeuroReach — российский GEO/AEO-подрядчик. Namedin занимает более узкий и проверяемый формат для B2B-компаний: 15 вопросов покупателей, разбор ответов по строкам, материалы для страниц и повторный замер той же методикой. Основной формат работы — 89 000 ₽/мес., первый Signal Scan бесплатный. Если за три месяца не вырос ни один согласованный показатель, четвёртый спринт делаем бесплатно. <a href="/alternativa-neuroreach/">Сравнение с NeuroReach</a>.</p></details>
+      <p class="body">NeuroReach — российский GEO/AEO-подрядчик. Namedin занимает более узкий и проверяемый формат для B2B-компаний: 15 вопросов покупателей, разбор ответов по строкам, материалы для страниц и повторный замер той же методикой. Основной формат работы — 89 000 ₽/мес., первый Signal Scan бесплатный. Если за три месяца не вырос ни один согласованный показатель, четвёртый месяц работы проводим бесплатно. <a href="/alternativa-neuroreach/">Сравнение с NeuroReach</a>.</p></details>
     <details><summary>Чем вы отличаетесь от других на рынке?</summary>
       <p class="body">Мы сравниваем рынок по проверяемым вещам: цена входа, открытая методика, воспроизводимость строк отчёта, срок первого замера и действие при отсутствии результата.</p>
       <div class="tw" style="margin-top:12px"><table class="cmp">
@@ -966,7 +995,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
     <details><summary>Как работает гарантия результата?</summary>
       <p class="body">Первым замером фиксируем три показателя и повторяем его по той же формуле. Если после трёх оплаченных месяцев ни один показатель не улучшится, четвёртый месяц работы проведём бесплатно. Гарантия действует при своевременной публикации согласованных материалов. Конкретное место в каждом ответе не обещаем, потому что ответ пересобирается заново. <a href="/mozhno-li-garantirovat-mesto-v-otvetah-ii/">Подробные условия</a>.</p></details>
     <details><summary>Что значит «одна компания в категории»?</summary>
-      <p class="body">Эксклюзив действует на паре «город + категория» и только на тарифе «под ключ»: двух прямых конкурентов в одном городе мы одновременно не ведём — усиливать обоих нечестно. Бесплатный замер и разовый пакет доступны всем без ограничений.</p></details>
+      <p class="body">Эксклюзив действует внутри одной категории на тарифах «Продвижение» и «Расширение»: двух прямых конкурентов мы одновременно не ведём — усиливать обоих нечестно. Бесплатный замер и разовый пакет доступны всем без ограничений.</p></details>
     <details><summary>Можно ли сделать это самому?</summary>
       <p class="body">Да, и первый шаг стоит сделать самому: 15 вопросов, каждый отдельным чистым чатом, две колонки — кого назвали и что процитировано. <a href="/kak-proverit-upominaniya/">Как проверить самому</a>.</p></details>
   </div>
@@ -1027,7 +1056,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
   <div class="fcols">
     <div class="fcol">
       <a class="brand" href="/" style="margin-bottom:12px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 21h20L12 2z" fill="#ff7a1a"/></svg><span>Namedin</span></a>
-      <p class="cap">Измеряем, называет ли ИИ вашу компанию в ответах на вопросы ваших покупателей, и делаем работу, чтобы называл.</p>
+      <p class="cap">Приложение, в котором компании сами продвигают себя в ответах нейросетей: замер, разбор источников, план правок и проверка результата.</p>
     </div>
     <div class="fcol"><p class="fh">Продукт</p>
       <a href="#how">Как работает</a>
@@ -1251,6 +1280,34 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
     new IntersectionObserver(function (es) { visible = es[0].isIntersecting; schedule(); }, {threshold: .3}).observe(pv);
   } else visible = true;
   show(reduce ? 2 : 0);
+})();
+</script>
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!('IntersectionObserver' in window)) return;
+  if (!reduce) {
+    var els = document.querySelectorAll('.band .head, .band .card, .band .steps > li, .band .split > *, .band .ctaline, .band details');
+    document.documentElement.classList.add('js-rv');
+    var o = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); o.unobserve(e.target); } });
+    }, {rootMargin: '0px 0px -8% 0px'});
+    els.forEach(function (el) {
+      if (el.closest('.tabp')) return;
+      var sib = el.parentNode ? [].indexOf.call(el.parentNode.children, el) : 0;
+      el.classList.add('rv'); el.style.setProperty('--rd', Math.min(sib, 5) * 0.07 + 's'); o.observe(el);
+    });
+  }
+  var links = {}; document.querySelectorAll('.navlinks a[href^="#"]').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  var cur = null;
+  var no = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      if (cur) cur.classList.remove('here');
+      cur = links[e.target.id] || null; if (cur) cur.classList.add('here');
+    });
+  }, {rootMargin: '-45% 0px -50% 0px'});
+  document.querySelectorAll('section[id]').forEach(function (el) { no.observe(el); });
 })();
 </script>
 <div id="ck" role="region" aria-label="Уведомление о cookies" style="position:fixed;left:16px;right:16px;bottom:16px;z-index:60;max-width:560px;margin:0 auto;display:none;gap:14px;align-items:center;flex-wrap:wrap;padding:14px 16px;border-radius:14px;background:rgba(20,20,24,.96);border:1px solid rgba(255,255,255,.12);box-shadow:0 10px 40px rgba(0,0,0,.45);color:#b8bcc5;font:14px/1.5 Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif">
