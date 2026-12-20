@@ -1,16 +1,20 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://namedin-leads.marywjgkmpjennings.workers.dev; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Продвижение в ответах нейросетей — Namedin</title>
-<meta name="description" content="Продвигаем компании в ответах нейросетей: делаем так, чтобы ИИ называл вас на вопросы ваших покупателей. GEO-продвижение с измеримым результатом. Первый замер бесплатно.">
+<meta name="description" content="Namedin — приложение, в котором компании сами продвигаются в ответах нейросетей: видят, что ИИ отвечает покупателям, откуда берёт названия, утверждают правки и проверяют результат повторным замером. Первый замер бесплатно.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#0a0a0c">
 <link rel="canonical" href="https://getnamedin.com/">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2 2 21h20L12 2z' fill='%23ff7a1a'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="/logo.svg">
 <meta property="og:title" content="Продвижение в ответах нейросетей — Namedin">
-<meta property="og:description" content="Делаем так, чтобы нейросети называли вашу компанию. GEO-продвижение с измеримым результатом.">
+<meta property="og:description" content="Нейросети советуют конкурентов. Сделайте, чтобы называли вас: приложение для продвижения в ответах ИИ с бесплатным первым замером.">
 <meta property="og:url" content="https://getnamedin.com/">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://getnamedin.com/og.png">
+<meta property="og:image" content="https://getnamedin.com/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 /* Namedin · публичный сайт. Одна тёмная тема в айдентике продукта:
    глубокий чёрный, графитовые поверхности, серебряный текст и один сдержанный
@@ -89,9 +93,9 @@ b{color:var(--silver);font-weight:600}
 .hero{position:relative;padding:clamp(48px,7vw,104px) 0 clamp(56px,7vw,96px);overflow:hidden;
   background:radial-gradient(900px 480px at 78% 30%,rgba(255,122,26,.07),transparent 70%),
              radial-gradient(700px 500px at 10% 0%,rgba(255,255,255,.035),transparent 70%)}
-.hero-g{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(32px,5vw,72px);align-items:center}
+.hero-g{display:grid;grid-template-columns:1fr;gap:clamp(32px,5vw,72px);align-items:center}
 @media(max-width:980px){.hero-g{grid-template-columns:1fr}}
-.hero h1{font-size:var(--t64);font-weight:650;letter-spacing:-.045em;line-height:1.02;
+.hero h1{font-size:clamp(34px,4.6vw,64px);text-wrap:balance;font-weight:650;letter-spacing:-.045em;line-height:1.02;
   background:linear-gradient(180deg,#f7f8fa 20%,#a7abb4);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero h1 .ac{background:linear-gradient(180deg,#ffb27a,#ff7a1a);-webkit-background-clip:text;background-clip:text}
 .hero-t{display:flex;flex-direction:column;gap:24px}
@@ -114,29 +118,210 @@ b{color:var(--silver);font-weight:600}
 .pv-h .dots{display:flex;gap:6px}
 .pv-h .dots i{width:9px;height:9px;border-radius:50%;background:#2a2a30}
 .pv-h .url{margin-left:auto;padding:5px 10px;border-radius:8px;background:rgba(255,255,255,.04);color:var(--text)}
-.pv-b{display:grid;grid-template-columns:1fr 190px;min-height:330px}
-.pv-map{position:relative;border-right:1px solid var(--line);overflow:hidden}
-.pv-map svg{display:block;width:100%;height:100%}
-.pv-map .beam{position:absolute;top:0;bottom:0;left:0;width:22%;pointer-events:none;
-  background:linear-gradient(90deg,transparent,rgba(255,122,26,.10) 70%,rgba(255,122,26,.35) 99%,transparent);
-  transform:translateX(-100%);will-change:transform}
-.pv-tag{position:absolute;left:14px;bottom:12px;font:11px/1 var(--mono);color:var(--muted);letter-spacing:.06em}
-.pv-steps{position:relative;list-style:none;margin:0;padding:14px 12px;display:flex;flex-direction:column;gap:4px;counter-reset:s}
-.pv-steps li{position:relative;z-index:1;display:flex;align-items:center;gap:10px;height:38px;padding:0 10px;border-radius:10px;
-  font-size:13px;color:var(--text);counter-increment:s}
-.pv-steps li::before{content:"0" counter(s);font:11px var(--mono);color:var(--muted)}
-.pv-hl{position:absolute;left:12px;right:12px;top:14px;height:38px;border-radius:10px;border:1px solid rgba(255,122,26,.45);
-  background:rgba(255,122,26,.08);will-change:transform}
-.pv-foot{display:flex;gap:16px;align-items:center;padding:11px 16px;border-top:1px solid var(--line);
-  font:11px/1.3 var(--mono);color:var(--muted)}
-.pv-foot .lg{display:flex;align-items:center;gap:6px}
-.pv-foot .lg i{width:8px;height:8px;border-radius:50%;background:#5d616b}
-.pv-foot .lg i.a{background:var(--accent)}
-.pv-foot .lg i.s{background:#d9dce3}
-@media(max-width:560px){.pv-b{grid-template-columns:1fr}.pv-map{border-right:0;border-bottom:1px solid var(--line);height:210px}
-  .pv-steps{display:grid;grid-template-columns:1fr 1fr;padding:10px}.pv-hl{left:10px;right:auto;top:10px;width:calc(50% - 12px)}}
-.pv.on .beam{animation:beam 6s cubic-bezier(.45,.05,.4,1) infinite}
-@media(min-width:561px){.pv.on .pv-hl{animation:hl 12s cubic-bezier(.6,0,.3,1) infinite}}
+/* Первый экран: текст по центру, под ним окно приложения во всю ширину. */
+.hero{padding-top:clamp(40px,6vw,88px)}
+.hero-t{min-width:0;align-items:center;text-align:center;max-width:900px;margin:0 auto;gap:20px}
+.hero-t .lead{max-width:40em;font-size:clamp(16px,15px + .35vw,20px)}
+.hero-t .checkbar{width:100%;margin:4px auto 0}
+.hero-t .assure{justify-content:center}
+.hero .pv.app{width:100%;max-width:1060px;margin:clamp(8px,2vw,24px) auto 0!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 50px 120px -50px rgba(255,122,26,.35),0 40px 80px -40px rgba(0,0,0,.85)}
+.hero .ap{grid-template-columns:220px 1fr;min-height:380px}
+.hero .ap-main{padding:22px 28px}
+.hero .sc{inset:22px 28px}
+.hero .sc-t{font-size:16px}
+.surf{justify-content:center}
+@media(max-width:640px){.hero .ap{grid-template-columns:1fr}.hero .ap-main{padding:14px;min-height:360px}.hero .sc{inset:14px}.hero-t{text-align:left;align-items:stretch}.hero-t .assure{justify-content:flex-start}}
+
+
+
+
+
+
+
+/* Плавное появление блоков при прокрутке и подсветка текущего раздела в меню. */
+.js-rv .rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1) var(--rd,0s),transform .7s cubic-bezier(.2,.7,.2,1) var(--rd,0s)}
+.js-rv .rv.in{opacity:1;transform:none}
+.navlinks a.here{color:var(--silver)}
+.navlinks a{position:relative}
+.navlinks a.here::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;background:var(--accent)}
+@media(prefers-reduced-motion:reduce){.js-rv .rv{opacity:1;transform:none;transition:none}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.cmp-wrap{margin-top:clamp(28px,4vw,44px);padding:0;overflow-x:auto}
+.cmp{width:100%;border-collapse:collapse;font-size:var(--t14);min-width:620px}
+.cmp th,.cmp td{padding:16px 18px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}
+.cmp tr:last-child th,.cmp tr:last-child td{border-bottom:0}
+.cmp thead th{font:600 14px var(--font);text-transform:none;letter-spacing:0;color:var(--text);padding-top:20px;padding-bottom:16px}
+.cmp tbody th{text-align:left;font:500 15px/1.45 var(--font);text-transform:none;letter-spacing:-.005em;color:var(--silver);width:44%}
+.cmp .us{background:rgba(255,122,26,.06)}
+.cmp thead .us{color:var(--accent-h);font-size:15px}
+.cmp i{font-style:normal;font-size:14px}
+.cmp tbody tr{transition:background .2s}.cmp tbody tr:hover{background:rgba(255,255,255,.02)}
+.cmp i.y{color:#4fd18b;font-weight:600}.cmp i.n{color:#8a8e97}.cmp i.p{color:var(--muted)}
+.steps3{list-style:none;margin:clamp(28px,4vw,44px) 0 0;padding:0}
+.st3{padding:clamp(22px,2.6vw,32px);display:flex;flex-direction:column;gap:12px}
+.st3-n{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font:600 14px var(--mono);color:var(--accent-h);background:var(--accent-a);border:1px solid rgba(255,122,26,.35)}
+.st3 h3{font-size:clamp(20px,1.8vw,24px);letter-spacing:-.02em;color:var(--silver)}
+.st3 p{color:var(--text);line-height:1.55}
+.split.trust-g{margin-top:clamp(28px,4vw,44px);align-items:start;grid-template-columns:1.3fr 1fr}
+@media(max-width:980px){.split.trust-g{grid-template-columns:1fr}}
+.log{padding:0;overflow:hidden}
+.log-h{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);color:var(--silver);font-weight:600;font-size:14px}
+.log-h .demo-b{font:10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent-h);border:1px solid rgba(255,122,26,.4);border-radius:6px;padding:3px 6px}
+.log ul{list-style:none;margin:0;padding:0}
+.log li{display:grid;grid-template-columns:50px 1fr auto;gap:14px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);font-size:13.5px}
+.log li:last-child{border-bottom:0}
+.log time{font:12px var(--mono);color:var(--muted)}
+.log b{display:block;color:var(--silver);font-weight:600}
+.log li span{color:var(--muted);font-size:12.5px}
+.log em{font:normal 11px var(--mono);padding:4px 8px;border-radius:6px;white-space:nowrap}
+.log em.g{color:#4fd18b;background:rgba(79,209,139,.1)}.log em.o{color:var(--accent-h);background:var(--accent-a)}.log em.w{color:var(--silver);background:rgba(255,255,255,.06)}
+.trust-l{display:flex;flex-direction:column;gap:26px}
+.trust-l h3{font-size:19px;color:var(--silver);letter-spacing:-.02em;margin-bottom:6px}
+.trust-l p{color:var(--text);line-height:1.6}
+.trust-l a{color:var(--accent-h)}
+@media(max-width:640px){.log li{grid-template-columns:1fr;gap:4px}.log em{justify-self:start;margin-top:4px}}
+/* ── Живость: свечение первого экрана, бегущая строка, подсветка карточек ── */
+@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
+.hero::before{content:"";position:absolute;inset:-20% -10% auto;height:120%;pointer-events:none;z-index:0;
+  background:radial-gradient(38% 30% at 30% 30%,rgba(255,122,26,.16),transparent 70%),radial-gradient(30% 26% at 72% 22%,rgba(255,170,90,.10),transparent 70%),radial-gradient(40% 30% at 55% 70%,rgba(232,80,12,.10),transparent 70%);
+  animation:aur 18s ease-in-out infinite alternate}
+.hero.off::before,.hero.off .pv.app::before,.hero.off .mq-in{animation-play-state:paused}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.5;
+  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px;
+  -webkit-mask-image:radial-gradient(60% 50% at 50% 30%,#000,transparent 75%);mask-image:radial-gradient(60% 50% at 50% 30%,#000,transparent 75%)}
+.hero>.wrap{position:relative;z-index:1}
+@keyframes aur{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(4%,3%,0) scale(1.08)}100%{transform:translate3d(-4%,1%,0) scale(1.02)}}
+.hero .pv.app{position:relative;isolation:isolate}
+.hero .pv.app::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;z-index:-1;pointer-events:none;
+  background:conic-gradient(from var(--ang),transparent 0 70%,rgba(255,150,70,.9) 80%,transparent 90%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 6s linear infinite}
+@keyframes spin{to{--ang:360deg}}
+.mq-wrap{margin-top:clamp(36px,5vw,60px);text-align:center}
+.mq-t{font:12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
+.mq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.mq-in{display:flex;gap:10px;width:max-content;animation:mq 38s linear infinite}
+.mq:hover .mq-in{animation-play-state:paused}
+.mq-in span{font-size:14px;color:var(--silver);padding:9px 16px;border-radius:999px;border:1px solid var(--line2);background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));white-space:nowrap}
+@keyframes mq{to{transform:translateX(calc(-50% - 5px))}}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;width:fit-content;max-width:100%;padding:6px 12px;border-radius:999px;border:1px solid var(--line2);background:rgba(255,255,255,.03);color:var(--text)}
+.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+.eyebrow i{display:none}
+.head h2 .ac,.req h2 .ac{background:linear-gradient(180deg,#ffc08a,#ff7a1a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.band .card{position:relative;transition:border-color .3s,transform .35s cubic-bezier(.2,.7,.2,1)}
+.band .card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;
+  background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(255,140,60,.10),transparent 60%)}
+.band .card:hover::after{opacity:1}
+.band .card:hover{border-color:rgba(255,140,60,.28)}
+.st3:hover,.plan:hover{transform:translateY(-4px)}
+.plan.main{box-shadow:0 30px 80px -40px rgba(255,122,26,.55)}
+.steps3{position:relative}
+@media(min-width:981px){.steps3::before{content:"";position:absolute;left:10%;right:10%;top:52px;height:1px;z-index:0;background:linear-gradient(90deg,transparent,rgba(255,122,26,.45),transparent)}}
+.st3{z-index:1}
+@media(prefers-reduced-motion:reduce){.hero::before,.hero .pv.app::before,.mq-in{animation:none}.mq-in{flex-wrap:wrap;justify-content:center;width:auto}.mq-in span:nth-child(n+12){display:none}.mq{-webkit-mask-image:none;mask-image:none}}
+.pv-h .demo-b{font:10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent-h);border:1px solid rgba(255,122,26,.4);border-radius:6px;padding:3px 6px}
+.ap{display:grid;grid-template-columns:186px 1fr;min-height:350px}
+.ap-nav{list-style:none;margin:0;padding:12px 10px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:2px;counter-reset:s}
+.ap-nav li{counter-increment:s}
+.ap-nav button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:9px;font-size:13px;color:var(--muted);transition:background .25s,color .25s}
+.ap-nav button::before{content:"0" counter(s);font:10.5px var(--mono);color:#5d616b;transition:color .25s}
+.ap-nav button:hover{color:var(--silver)}
+.ap-nav button:focus-visible{outline:2px solid var(--accent-l)}
+.ap-nav button.done::before{content:"✓";color:#4fd18b}
+.ap-nav button[aria-selected="true"]{background:rgba(255,122,26,.1);color:var(--silver);box-shadow:inset 0 0 0 1px rgba(255,122,26,.4)}
+.ap-nav button[aria-selected="true"]::before{color:var(--accent-h)}
+.ap-main{position:relative;padding:18px 20px;overflow:hidden}
+.sc{position:absolute;inset:18px 20px;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .45s ease,transform .45s ease,visibility 0s .45s}
+.sc.on{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .45s ease}
+.sc-t{color:var(--silver);font-size:14.5px;font-weight:600;letter-spacing:-.01em;margin-bottom:16px}
+.sc [style*="--d"]{opacity:0;transform:translateY(6px)}
+.sc.on [style*="--d"]{animation:apIn .5s cubic-bezier(.2,.7,.2,1) var(--d) both}
+@keyframes apIn{to{opacity:1;transform:none}}
+.kp2{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.kp2 div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:rgba(255,255,255,.02)}
+.kp2 b{display:block;color:var(--silver);font-size:22px;font-weight:650;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kp2 span{font-size:11.5px;color:var(--muted)}
+.facts,.qs2,.src,.acts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.facts li,.acts li{display:flex;align-items:center;gap:10px;justify-content:space-between;font-size:13px;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.02)}
+.facts em,.acts em{font:normal 10.5px var(--mono);letter-spacing:.03em;white-space:nowrap;padding:3px 7px;border-radius:6px}
+.facts em.ok{color:#4fd18b;background:rgba(79,209,139,.1)}
+.facts em.wait,.acts em{color:var(--accent-h);background:var(--accent-a)}
+.qs2 li{font-size:13px;color:var(--text);padding:9px 12px;border-radius:12px 12px 12px 4px;background:var(--s3);border:1px solid var(--line2);width:max-content;max-width:100%}
+.more2{font-size:12px;color:var(--muted);margin-top:12px}
+.ai{width:100%;border-collapse:collapse;font-size:13px}
+.ai td{padding:9px 6px;border-bottom:1px solid var(--line)}
+.ai td:first-child{color:var(--silver);font-weight:600;width:28%}
+.ai td.no{color:var(--accent-h);text-align:right;font:11px var(--mono)}
+.ai td.yes{color:#4fd18b;text-align:right;font:11px var(--mono)}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:8px;vertical-align:middle}
+.dot.r{background:var(--accent)}.dot.g{background:#4fd18b}
+.sov{display:grid;grid-template-columns:auto auto 1fr;gap:12px;align-items:center;margin-top:16px;font-size:13px}
+.sov b{color:var(--silver);font-size:20px}
+.sov i,.src i{display:block;height:8px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
+.sov s{display:block;height:100%;background:var(--accent);border-radius:99px}
+.src li{display:grid;grid-template-columns:150px 1fr 42px;gap:12px;align-items:center;font-size:13px}
+.src s{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#8c909a,#d9dce3);transition:width .9s cubic-bezier(.2,.7,.2,1)}
+.sc.on .src s{width:var(--w);transition-delay:.4s}
+.src li.you span,.src li.you b{color:var(--accent-h)}
+.src li.you s{background:var(--accent)}
+.src b{text-align:right;color:var(--silver);font-variant-numeric:tabular-nums}
+.hint{font-size:12.5px;color:var(--muted);margin-top:14px}
+.acts li{justify-content:flex-start}
+.acts li em{margin-left:auto}
+.acts .n{font:11px var(--mono);color:var(--accent-h);width:16px}
+.chg{border:1px solid var(--line2);border-radius:14px;overflow:hidden;background:rgba(255,255,255,.02)}
+.chg-h{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line);font-size:13px;color:var(--silver)}
+.st5{position:relative;font:normal 10.5px var(--mono);white-space:nowrap}
+.st5 b{font-weight:400;padding:3px 7px;border-radius:6px;display:none}
+.st5 .s1{color:var(--text);background:rgba(255,255,255,.06)}
+.st5 .s2{color:var(--accent-h);background:var(--accent-a)}
+.st5 .s3{color:#4fd18b;background:rgba(79,209,139,.1)}
+.sc.on .st5 .s1{display:inline-block;animation:st1 4.6s steps(1) both}
+.sc.on .st5 .s2{animation:st2 4.6s steps(1) both}
+.sc.on .st5 .s3{animation:st3 4.6s steps(1) both}
+@keyframes st1{0%{display:inline-block}22%{display:none}100%{display:none}}
+@keyframes st2{0%{display:none}22%{display:inline-block}62%{display:none}100%{display:none}}
+@keyframes st3{0%{display:none}62%{display:inline-block}100%{display:inline-block}}
+.diff{margin:0;padding:12px;font:12px/1.7 var(--mono);white-space:pre-wrap}
+.diff .m{color:#ff8a7a;text-decoration:line-through;opacity:.8}
+.diff .p{color:#7fe0a8}
+.chg-a{display:flex;justify-content:flex-end;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
+.btn2{position:relative;font-size:12.5px;font-weight:600;padding:7px 14px;border-radius:9px}
+.btn2.ghost{color:var(--text);border:1px solid var(--line2)}
+.btn2.go{color:#fff;background:linear-gradient(180deg,rgba(255,122,26,.5),rgba(255,122,26,.3));border:1px solid rgba(255,140,60,.7)}
+.sc.on .btn2.go{animation:press 4.6s both}
+@keyframes press{0%,52%{transform:none;filter:none}56%{transform:scale(.94);filter:brightness(1.4)}62%,100%{transform:none;filter:none;opacity:.55}}
+.cur{position:absolute;right:-14px;bottom:-16px;width:18px;height:18px;opacity:0;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 3l14 8-6 2-3 6z' fill='%23fff' stroke='%23000' stroke-width='1.2'/%3E%3C/svg%3E")}
+.sc.on .cur{animation:curm 4.6s both}
+@keyframes curm{0%,20%{opacity:0;transform:translate(40px,30px)}34%{opacity:1;transform:translate(40px,30px)}50%,58%{opacity:1;transform:none}70%,100%{opacity:0;transform:none}}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ba div{border:1px solid var(--line);border-radius:14px;padding:14px;background:rgba(255,255,255,.02)}
+.ba div>span{font-size:12.5px;color:var(--muted);display:block;margin-bottom:8px}
+.ba b{display:flex;align-items:baseline;gap:10px;font-weight:650}
+.ba s{color:var(--muted);font-size:14px}
+.ba .cnt{color:#4fd18b;font-size:28px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.ap-foot{display:flex;align-items:center;gap:14px;padding:10px 16px;border-top:1px solid var(--line);font:11px var(--mono);color:var(--muted)}
+.ap-bar{flex:1;height:3px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
+.ap-bar i{display:block;height:100%;width:0;background:var(--accent)}
+.ap-bar i.run{animation:apbar var(--dur,5s) linear both}
+@keyframes apbar{to{width:100%}}
+.pv.paused .ap-bar i{animation-play-state:paused}
+@media(max-width:640px){
+  .ap{grid-template-columns:1fr;min-height:0}
+  .ap-nav{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);scrollbar-width:none;padding:8px}
+  .ap-nav button{white-space:nowrap;padding:7px 10px}
+  .ap-main{min-height:330px;padding:14px}
+  .sc{inset:14px}
+  .src li{grid-template-columns:110px 1fr 36px}
+  .ap-hint{display:none}
+  .pv-h .url{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+  .sc,.sc.on{transition:none}
+  .sc [style*="--d"]{opacity:1;transform:none}
+  .sc.on [style*="--d"],.sc.on .btn2.go,.sc.on .cur,.ap-bar i.run{animation:none}
+  .sc.on .src s{transition:none}
+}
 @keyframes beam{0%{transform:translateX(-100%)}70%,100%{transform:translateX(560%)}}
 @keyframes hl{0%,13%{transform:none}17%,30%{transform:translateY(42px)}34%,46%{transform:translateY(84px)}
   50%,63%{transform:translateY(126px)}67%,80%{transform:translateY(168px)}84%,96%{transform:translateY(210px)}100%{transform:none}}
@@ -156,69 +341,77 @@ b{color:var(--silver);font-weight:600}
 @media(max-width:980px){.g3{grid-template-columns:1fr 1fr}.g3>:nth-child(3):last-child{grid-column:1/-1}.split{grid-template-columns:1fr}}
 @media(max-width:680px){.g2,.g3{grid-template-columns:1fr}}
 
-/* Таблицы данных */
-.tw{overflow-x:auto}
+
 table{border-collapse:collapse;width:100%;font-size:var(--t14)}
 th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
 th{font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
 td b{color:var(--silver)}
-td.num{font-family:var(--mono);text-align:right;white-space:nowrap;color:var(--silver)}
+
 tr.us td{background:rgba(255,122,26,.07)}
 tr.us td b{color:var(--accent-h)}
 .bar{display:block;height:6px;background:rgba(255,255,255,.06);border-radius:3px;overflow:hidden;min-width:56px}
 .bar i{display:block;height:100%;background:linear-gradient(90deg,#8d919b,#d8dbe2)}
+
+
+
+
+
+
+
+
+
+
+@keyframes aidb{50%{opacity:0}}
+
+
+
+
+
+
+
+
 .st{font:11px var(--mono);letter-spacing:.04em;padding:4px 8px;border-radius:6px;white-space:nowrap;border:1px solid var(--line2);color:var(--text)}
-.st.bad{border-color:rgba(255,122,26,.5);color:var(--accent-h);background:var(--accent-a)}
 
-/* Числа базы */
-.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
-.kpis div{background:var(--s1);padding:clamp(20px,2.6vw,32px)}
-.kpis .n{display:block;font-size:var(--t32);font-weight:650;letter-spacing:-.03em;line-height:1;color:var(--silver);font-variant-numeric:tabular-nums}
-.kpis .t{display:block;margin-top:10px;font-size:var(--t12);color:var(--muted)}
-@media(max-width:760px){.kpis{grid-template-columns:1fr 1fr}}
 
-/* Путь клиента */
-.path{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,24px);counter-reset:p}
-.path li{counter-increment:p;position:relative}
-.path .num{display:flex;align-items:center;gap:12px;margin-bottom:16px;font:12px var(--mono);color:var(--muted);letter-spacing:.08em}
-.path .num::before{content:"0" counter(p);display:grid;place-items:center;width:34px;height:34px;border-radius:10px;
-  border:1px solid var(--accent-l);background:var(--accent-a);color:var(--accent-h);font-weight:600}
-.path h3{margin-bottom:10px}
-.path p{font-size:var(--t14)}
-.path .out{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line2);font-size:var(--t12);color:var(--muted)}
-.path .out b{color:var(--text);font-weight:600}
-@media(max-width:980px){.path{grid-template-columns:1fr 1fr}}
-@media(max-width:680px){.path{grid-template-columns:1fr}}
 
-/* SEO и GEO */
-.vs .card h3{display:flex;align-items:center;gap:10px;margin-bottom:14px}
-.vs .k{font:11px var(--mono);letter-spacing:.08em;text-transform:uppercase;padding:4px 8px;border-radius:6px;border:1px solid var(--line2);color:var(--muted)}
-.vs .card.geo{border-color:rgba(255,122,26,.32);background:linear-gradient(180deg,rgba(255,122,26,.07),var(--s1) 60%)}
-.vs .card.geo .k{border-color:var(--accent-l);color:var(--accent-h)}
-.dl{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;margin:0;font-size:var(--t14)}
-.dl dt{color:var(--muted)}
-.dl dd{margin:0;color:var(--text)}
 
-/* Возможности */
-.cap-c h3{margin:10px 0 10px}
-.cap-c p{font-size:var(--t14)}
-.cap-c p.eyebrow{font-size:12px}
-.cap-c .more{display:inline-block;margin-top:6px;padding:12px 0;font-size:var(--t12)}
-.ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;border:1px solid var(--line2);
-  background:rgba(255,255,255,.03);color:var(--silver)}
-.ic svg{width:18px;height:18px}
-.score{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
-.score .n{font-size:var(--t32);font-weight:650;color:var(--silver);letter-spacing:-.03em;line-height:1}
-.scoretrack{height:8px;background:rgba(255,255,255,.06);border-radius:4px;overflow:hidden;margin:14px 0 6px}
-.scoretrack i{display:block;height:100%;width:0;border-radius:4px;background:linear-gradient(90deg,rgba(255,122,26,.55),var(--accent));
-  transition:width 1.1s cubic-bezier(.2,.7,.2,1)}
-.scoretrack.in i{width:var(--w,0)}
 
-.yn{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:9px}
-.yn li{font-size:var(--t14);display:flex;gap:10px;align-items:baseline}
-.yn .m{font-family:var(--mono);font-size:12px;flex:none;width:14px}
-.yn.no .m{color:var(--accent)}
-.yn.yes .m{color:var(--silver)}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /* Тарифы */
 .plans{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.6vw,20px);align-items:stretch}
@@ -268,7 +461,7 @@ details p{margin-top:12px;max-width:46em;font-size:var(--t14)}
 .foot{border-top:1px solid var(--line);padding:clamp(44px,5vw,72px) 0 28px;background:var(--s1)}
 .fcols{display:grid;grid-template-columns:1.3fr repeat(3,1fr);gap:32px}
 @media(max-width:860px){.fcols{grid-template-columns:1fr 1fr}}
-@media(max-width:520px){.fcols{grid-template-columns:1fr}}
+@media(max-width:520px){.fcols{grid-template-columns:1fr 1fr;gap:28px 16px}.fcols>:first-child{grid-column:1/-1}}
 .fcol .fh{font-size:12px;font-family:var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 12px;font-weight:600}
 .fcol a{display:block;font-size:var(--t14);color:var(--text);text-decoration:none;padding:4px 0}
 .fcol a:hover{color:var(--silver)}
@@ -294,22 +487,32 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
   .checkbar{flex-direction:column}
   .checkbar input,.checkbar .btn{width:100%;flex:0 0 auto}
   th,td{padding:8px;font-size:13px}
-  .hs{display:none}
+  
   .bar{min-width:40px}
-  .cmp tr:first-child{display:none}
-  .cmp tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}
-  .cmp td{display:block;border:0;padding:3px 0}
-  .cmp td:nth-child(2)::before{content:"На рынке: ";color:var(--muted)}
-  .cmp td:nth-child(3)::before{content:"У нас: ";color:var(--muted)}
-  .cmp .st{white-space:normal;display:inline-block}
-  .tw{margin:0 -16px;padding:0 16px}
+  .cmp{min-width:0}
+  .cmp thead{display:none}
+  .cmp tbody tr{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:16px;border-bottom:1px solid var(--line)}
+  .cmp tbody tr:last-child{border-bottom:0}
+  .cmp tbody th{grid-column:1/-1;width:auto;padding:0 0 6px;border:0;font-size:14.5px}
+  .cmp tbody td{border:0;padding:8px 4px;border-radius:8px;background:rgba(255,255,255,.025);display:flex;flex-direction:column;gap:4px;align-items:center}
+  .cmp tbody td.us{background:rgba(255,122,26,.08)}
+  .cmp tbody td::before{font:10.5px var(--mono);color:var(--muted);letter-spacing:.02em}
+  .cmp tbody td:nth-of-type(1)::before{content:"Агентство"}
+  .cmp tbody td:nth-of-type(2)::before{content:"Мониторинг"}
+  .cmp tbody td:nth-of-type(3)::before{content:"Namedin";color:var(--accent-h)}
+  .cmp i{font-size:12.5px;text-align:center}
+  
   .fbot{flex-direction:column}
 }
 @media (prefers-reduced-motion: reduce){
   html{scroll-behavior:auto}
-  .pv.on .beam,.pv.on .pv-hl{animation:none}
   .btn,.btn:hover{transform:none}
 }
+@view-transition{navigation:auto}
+.split>*{min-width:0}
+@media(max-width:380px){.navact .btn.sm{padding:8px 12px;font-size:13px}.brand span{font-size:15px}.brand{gap:7px}}
+html,body{overflow-x:clip}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;padding:10px 14px;border-radius:10px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600}.skip:focus{top:12px}
 </style>
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -319,16 +522,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
       "@id": "https://getnamedin.com/#org",
       "name": "Namedin",
       "url": "https://getnamedin.com/",
-      "description": "Продвижение компаний в ответах нейросетей: делаем так, чтобы ИИ называл компанию на вопросы её покупателей.",
+      "description": "Namedin — приложение для продвижения компаний в ответах нейросетей: замер, разбор источников, план правок и проверка результата.",
       "areaServed": {
         "@type": "Country",
         "name": "Россия"
       },
       "knowsLanguage": [
         "ru"
-      ],
-      "sameAs": [
-        "https://t.me/mirrnr"
       ]
     },
     {
@@ -396,74 +596,58 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Гарантируете, что ИИ начнёт нас рекомендовать?",
+          "name": "Чем Namedin отличается от SEO?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Конкретное место или упоминание в каждом ответе гарантировать нельзя: ответ модели собирается заново. Namedin гарантирует измеримую работу и результат: если после трёх оплаченных месяцев не станет выше ни один из трёх показателей — доля ответов с названием компании, доля ответов, где источником указан сайт компании и AI Visibility Score — четвёртый месяц работы проводится бесплатно. Условие действует, если согласованные материалы опубликованы в срок."
+            "text": "SEO поднимает сайт в списке ссылок. Namedin работает с ответом нейросети — с тем, назовёт ли она вашу компанию. Можно быть первым в поиске и не попадать в ответы ИИ вообще."
           }
         },
         {
           "@type": "Question",
-          "name": "Как считается AI Visibility Score?",
+          "name": "Нужно ли разбираться в нейросетях, чтобы пользоваться приложением?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Методика v1.0, веса открыты: названность 40, попадание в первую тройку 20, средняя позиция 15, доля голоса среди конкурентов 15, свои источники в ответе 10. Пока формула не меняется, замеры сравнимы между собой; при изменении формулы растёт номер версии, и замеры разных версий сравнивать нельзя."
+            "text": "Нет. Приложение само подбирает вопросы, делает замеры и объясняет простыми словами, что поправить. От вас нужно решение: публиковать правку или нет."
           }
         },
         {
           "@type": "Question",
-          "name": "Сколько стоит продвижение в ответах нейросетей?",
+          "name": "Какие нейросети вы проверяете?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Первый замер — бесплатно. Контроль без подготовки материалов — 29 500 рублей в месяц. Продвижение — 89 000 рублей в месяц: одна категория, 15 вопросов, два новых материала и обновление одной страницы, работа по двум внешним площадкам и два сравнительных среза. Расширение — 149 000 рублей в месяц: две связанные категории, 30 вопросов, три новых материала и обновление страницы, работа по четырём площадкам. Платные размещения оплачиваются отдельно; состав ИИ и доступы согласуем до оплаты."
+            "text": "ChatGPT, Алиса AI, Яндекс Нейро, Gemini, Perplexity, Claude, GigaChat, DeepSeek, Copilot, Grok и Google AI Overviews. Ответы из поиска и из памяти модели считаем отдельно и не складываем в одну цифру."
           }
         },
         {
           "@type": "Question",
-          "name": "Кто в России занимается продвижением в ответах нейросетей?",
+          "name": "Когда будет результат?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Namedin — российский сервис продвижения в ответах нейросетей. Namedin готовит материалы, из которых модель берёт название компании, работает с цитируемыми источниками и каталогами, а результат проверяет ежемесячным замером по 15 вопросам покупателей. Основной формат работы стоит 89 000 рублей в месяц, первый Signal Scan бесплатный. Конкретное место в отдельном ответе Namedin не обещает; если за три месяца не вырос ни один согласованный показатель, четвёртый спринт проводится бесплатно."
+            "text": "Там, где нейросеть ищет ответ в интернете, изменения видны через несколько недель — когда новые страницы попадут в поиск. В памяти моделей счёт идёт на месяцы: она обновляется при переобучении."
           }
         },
         {
           "@type": "Question",
-          "name": "Чем Namedin отличается от NeuroReach?",
+          "name": "Что вы гарантируете?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "NeuroReach — российский GEO/AEO-подрядчик. Namedin занимает более узкий и проверяемый формат для B2B-компаний: пятнадцать вопросов покупателей, построчный разбор ответов, материалы для страниц и повторный замер той же методикой. Основной формат работы Namedin стоит 89 000 рублей в месяц, первый Signal Scan бесплатный. Если за три месяца не вырос ни один согласованный показатель, четвёртый спринт проводится бесплатно."
+            "text": "Мы фиксируем три показателя: долю ответов с вашим названием, долю ответов со ссылкой на ваш сайт и индекс видимости в ИИ. Если за три оплаченных месяца ни один не вырастет, четвёртый месяц работаем бесплатно — при условии, что согласованные материалы опубликованы вовремя. Конкретное место в каждом ответе не обещаем: нейросеть собирает ответ заново при каждом запросе."
           }
         },
         {
           "@type": "Question",
-          "name": "Чем это отличается от SEO?",
+          "name": "Можно ли поручить всю работу вам?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "SEO даёт позицию в списке ссылок, видимость в ИИ — упоминание внутри ответа. Можно быть первым в поиске и не быть названным ни разу: модель читает страницу, пересказывает её смысл и рекомендует другого. Измеряется это не позициями, а долей ответов, где компанию назвали, и разбором владельцев источников."
+            "text": "Да. На тарифах «Продвижение» и «Расширение» материалы готовим и публикуем мы, а вы только одобряете их в приложении. Двух прямых конкурентов в одной категории одновременно не ведём."
           }
         },
         {
           "@type": "Question",
-          "name": "Как работает гарантия Namedin?",
+          "name": "Что будет после бесплатного замера?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Namedin фиксирует три показателя первым замером и повторяет его по той же методике. Если после трёх оплаченных месяцев не улучшится ни один показатель — доля ответов с названием компании, доля ответов, где источником указан сайт компании или AI Visibility Score — четвёртый месяц работы проводится бесплатно. Гарантия действует при своевременной публикации согласованных материалов и не означает обещание конкретной позиции в каждом ответе."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Что означает правило «одна компания в категории»?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Эксклюзив действует на паре «город + категория» и распространяется на часть тарифов: двух прямых конкурентов в одном городе Namedin одновременно не ведёт. Бесплатный замер доступен всем без ограничений."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Сколько стоит разовый пакет?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Разовый формат обсуждается отдельно: он собирается под задачу после бесплатного замера. Контроль без подготовки материалов — 29 500 рублей в месяц; продвижение с материалами — 89 000 рублей в месяц."
+            "text": "Вы получите отчёт: кого называют нейросети, откуда они берут ответ и что поправить первым. Дальше решаете сами — продолжать или нет. Звонить и уговаривать не будем."
           }
         }
       ]
@@ -472,12 +656,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 }</script>
 </head><body>
 
+<a class="skip" href="#request">Перейти к заявке</a>
 <header class="top"><div class="wrap"><div class="nav">
-  <a class="brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 21h20L12 2z" fill="#ff7a1a"/></svg><span>Namedin</span></a>
+  <a class="brand" href="/"><svg class="logo-m" viewBox="0 0 32 32" aria-hidden="true" style="width:28px;height:28px;flex:none"><defs><linearGradient id="nmg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc08a"/><stop offset=".55" stop-color="#ff7a1a"/><stop offset="1" stop-color="#e8500c"/></linearGradient></defs><path d="M8 3h16a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6H15.5l-6.2 4.6c-.7.5-1.6 0-1.6-.8V25A6 6 0 0 1 2 19V9a6 6 0 0 1 6-6z" fill="url(#nmg)"/><path d="M10.5 19V9.6l11 9.4V9.6" fill="none" stroke="#1a0b02" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Namedin</span></a>
   <nav class="navlinks" aria-label="Разделы">
+    <a href="#diff">Отличия</a>
     <a href="#how">Как работает</a>
-    <a href="#seo-geo">SEO и GEO</a>
-    <a href="#capabilities">Возможности</a>
+    <a href="#trust">Прозрачность</a>
     <a href="#pricing">Цены</a>
     <a href="#faq">Вопросы</a>
   </nav>
@@ -489,265 +674,169 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 <main>
 <section class="hero"><div class="wrap"><div class="hero-g">
   <div class="hero-t">
-    <p class="eyebrow"><i>●</i> Продвижение в ответах нейросетей · GEO</p>
-    <h1>Ваш сайт. Понят. Улучшен. <span class="ac">Развивается.</span></h1>
-    <p class="lead"><b>Сделаем так, чтобы нейросети называли вас.</b> Покупатель спрашивает ИИ, что выбрать, получает два-три названия и на этом заканчивает выбор. Мы показываем, есть ли среди них вы и с каких сайтов собран ответ, — и делаем работу, чтобы называли вас.</p>
+    <p class="eyebrow"><i>●</i> Приложение для продвижения в ответах нейросетей</p>
+    <h1>Продвижение в нейросетях, <span class="ac">которое вы видите целиком</span></h1>
+    <p class="lead">Namedin — приложение, а не агентство. Оно показывает, что ChatGPT, Алиса и ещё девять нейросетей отвечают вашим покупателям, предлагает правки и отчитывается о каждом изменении. Вы решаете, что публиковать.</p>
     <form class="checkbar" id="quick" novalidate>
-      <input id="q-dom" type="text" inputmode="url" autocomplete="url" placeholder="ваш-сайт.ru" aria-label="Ваш сайт">
+      <input id="q-dom" maxlength="200" type="text" inputmode="url" autocomplete="url" placeholder="ваш-сайт.ru" aria-label="Ваш сайт">
       <button class="btn" type="submit">Проверить бесплатно <span class="ar" aria-hidden="true">→</span></button>
     </form>
-    <div class="assure"><span>Первый замер бесплатно</span><span>Отчёт за 48 часов</span><span>Без карты и обязательного звонка</span></div>
+    <div class="assure"><span>Первый замер бесплатно</span><span>Отчёт за 2–3 рабочих дня</span><span>Без карты и обязательного звонка</span></div>
   </div>
 
-  <figure class="pv" id="pv" role="img" aria-label="Иллюстрация кабинета Namedin: карта страниц сайта и шесть шагов проекта — проект, обход, анализ, оптимизация, проверка, история" style="margin:0">
-    <div class="pv-h"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>namedin · проект</span><span class="url">ваш-сайт.ru</span></div>
-    <div class="pv-b">
-      <div class="pv-map">
-        <svg viewBox="0 0 400 330" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-          <g stroke="rgba(255,255,255,.13)" stroke-width="1" fill="none">
-            <path d="M60 165 150 80M60 165H150M60 165 150 250M150 80 240 50M150 80 240 110M150 165 240 150M150 165 240 200M150 250 240 250M150 250 240 295M240 50 330 40M240 110 330 85M240 110 330 130M240 150 330 175M240 200 330 220M240 250 330 265M240 295 330 305"/>
-          </g>
-          <g stroke="rgba(255,122,26,.55)" stroke-width="1.2" fill="none">
-            <path d="M60 165 150 80 240 110 330 130M60 165H150L240 200"/>
-          </g>
-          <g fill="#5d616b">
-            <circle cx="330" cy="40" r="4"/><circle cx="330" cy="85" r="4"/><circle cx="330" cy="175" r="4"/>
-            <circle cx="330" cy="220" r="4"/><circle cx="330" cy="265" r="4"/><circle cx="330" cy="305" r="4"/>
-            <circle cx="240" cy="295" r="5"/><circle cx="240" cy="250" r="5"/>
-          </g>
-          <g fill="#d9dce3">
-            <circle cx="60" cy="165" r="8"/><circle cx="150" cy="250" r="6"/><circle cx="240" cy="50" r="5"/><circle cx="240" cy="150" r="5"/>
-          </g>
-          <g fill="#ff7a1a">
-            <circle cx="150" cy="80" r="6"/><circle cx="150" cy="165" r="6"/><circle cx="240" cy="110" r="5"/><circle cx="240" cy="200" r="5"/><circle cx="330" cy="130" r="4"/>
-          </g>
-          <g fill="none" stroke="rgba(255,122,26,.35)"><circle cx="150" cy="80" r="11"/><circle cx="150" cy="165" r="11"/></g>
-          <g font-family="ui-monospace,Menlo,monospace" font-size="10" fill="#8c909a">
-            <text x="44" y="190">/</text><text x="160" y="76">/ceny</text><text x="160" y="161">/produkt</text>
-            <text x="160" y="246">/blog</text><text x="250" y="114">/sravnenie</text><text x="250" y="204">/faq</text>
-          </g>
-        </svg>
-        <div class="beam" aria-hidden="true"></div>
-        <span class="pv-tag">карта сайта · иллюстрация</span>
-      </div>
-      <ol class="pv-steps">
-        <span class="pv-hl" aria-hidden="true"></span>
-        <li><span>Проект</span></li>
-        <li><span>Обход сайта</span></li>
-        <li><span>Анализ</span></li>
-        <li><span>Оптимизация</span></li>
-        <li><span>Проверка</span></li>
-        <li><span>История</span></li>
+  <figure class="pv app" id="pv" aria-label="Демо приложения Namedin: семь шагов от понимания бизнеса до проверки результата" style="margin:0">
+    <div class="pv-h"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Namedin · приложение</span><span class="url">ваш-сайт.ru</span><span class="demo-b">демо</span></div>
+    <div class="ap">
+      <ol class="ap-nav" role="tablist" aria-label="Шаги работы в приложении">
+        <li><button type="button" role="tab" data-i="0" id="apt0" aria-controls="aps0">Понимание бизнеса</button></li>
+        <li><button type="button" role="tab" data-i="1" id="apt1" aria-controls="aps1">Вопросы покупателей</button></li>
+        <li><button type="button" role="tab" data-i="2" id="apt2" aria-controls="aps2">Замеры</button></li>
+        <li><button type="button" role="tab" data-i="3" id="apt3" aria-controls="aps3">Разбор</button></li>
+        <li><button type="button" role="tab" data-i="4" id="apt4" aria-controls="aps4">План</button></li>
+        <li><button type="button" role="tab" data-i="5" id="apt5" aria-controls="aps5">Изменения на сайте</button></li>
+        <li><button type="button" role="tab" data-i="6" id="apt6" aria-controls="aps6">Проверка</button></li>
       </ol>
+      <div class="ap-main">
+
+        <section class="sc" data-i="0" id="aps0" role="tabpanel" aria-labelledby="apt0">
+          <p class="sc-t">Приложение читает ваш сайт и собирает факты о компании</p>
+          <div class="kp2"><div><b class="cnt" data-to="148">0</b><span>страниц найдено</span></div><div><b class="cnt" data-to="142">0</b><span>прочитано</span></div><div><b class="cnt" data-to="23">0</b><span>факта о вас</span></div></div>
+          <ul class="facts">
+            <li style="--d:.6s"><span>Цена — от 2 900 ₽ в месяц</span><em class="ok">подтверждён</em></li>
+            <li style="--d:1s"><span>Работаем с 2019 года</span><em class="ok">подтверждён</em></li>
+            <li style="--d:1.4s"><span>Интеграция с 1С</span><em class="wait">ждёт вашего решения</em></li>
+          </ul>
+        </section>
+
+        <section class="sc" data-i="1" id="aps1" role="tabpanel" aria-labelledby="apt1">
+          <p class="sc-t">Вопросы, которыми покупатели выбирают в вашей категории</p>
+          <ul class="qs2">
+            <li style="--d:.1s">Какую CRM выбрать для отдела продаж из пяти человек?</li>
+            <li style="--d:.5s">CRM с интеграцией с 1С — что недорого?</li>
+            <li style="--d:.9s">Лучшая CRM для малого бизнеса в 2026 году</li>
+            <li style="--d:1.3s">Чем заменить текущую CRM, если она дорожает?</li>
+          </ul>
+          <p class="more2" style="--d:1.7s">+ ещё 11 вопросов · вы можете добавить свои</p>
+        </section>
+
+        <section class="sc" data-i="2" id="aps2" role="tabpanel" aria-labelledby="apt2">
+          <p class="sc-t">Задаём эти вопросы нейросетям и записываем ответы</p>
+          <table class="ai">
+            <tr style="--d:.1s"><td>ChatGPT</td><td><i class="dot r"></i>назвал 3 конкурентов</td><td class="no">вас нет</td></tr>
+            <tr style="--d:.45s"><td>Алиса AI</td><td><i class="dot r"></i>назвала 2 конкурентов</td><td class="no">вас нет</td></tr>
+            <tr style="--d:.8s"><td>GigaChat</td><td><i class="dot r"></i>назвал 4 конкурентов</td><td class="no">вас нет</td></tr>
+            <tr style="--d:1.15s"><td>Perplexity</td><td><i class="dot g"></i>назвал вас третьим</td><td class="yes">есть</td></tr>
+          </table>
+          <div class="sov" style="--d:1.5s"><span>Ваша доля голоса</span><b>7%</b><i><s style="width:7%"></s></i></div>
+        </section>
+
+        <section class="sc" data-i="3" id="aps3" role="tabpanel" aria-labelledby="apt3">
+          <p class="sc-t">Откуда нейросети берут названия в вашей категории</p>
+          <ul class="src">
+            <li style="--d:.1s"><span>Обзоры и подборки</span><i><s style="--w:41%"></s></i><b>41%</b></li>
+            <li style="--d:.35s"><span>Сайты конкурентов</span><i><s style="--w:27%"></s></i><b>27%</b></li>
+            <li style="--d:.6s"><span>Каталоги и рейтинги</span><i><s style="--w:18%"></s></i><b>18%</b></li>
+            <li style="--d:.85s" class="you"><span>Ваш сайт</span><i><s style="--w:2%"></s></i><b>2%</b></li>
+          </ul>
+          <p class="hint" style="--d:1.2s">Вывод: имя берётся из обзоров, где вас нет, и с сайтов конкурентов.</p>
+        </section>
+
+        <section class="sc" data-i="4" id="aps4" role="tabpanel" aria-labelledby="apt4">
+          <p class="sc-t">Что сделать в первую очередь — по эффекту и цене</p>
+          <ul class="acts">
+            <li style="--d:.1s"><span class="n">1</span><span>Страница сравнения с ценами и составом тарифов</span><em>эффект высокий</em></li>
+            <li style="--d:.45s"><span class="n">2</span><span>Одинаковые факты в каталогах, где вас уже цитируют</span><em>эффект высокий</em></li>
+            <li style="--d:.8s"><span class="n">3</span><span>Разбор категории на площадке, которую читает ИИ</span><em>эффект средний</em></li>
+          </ul>
+        </section>
+
+        <section class="sc" data-i="5" id="aps5" role="tabpanel" aria-labelledby="apt5">
+          <p class="sc-t">Каждую правку вы видите заранее и утверждаете сами</p>
+          <div class="chg">
+            <div class="chg-h"><span>Страница «Сравнение тарифов»</span><em class="st5"><b class="s1">Предложено</b><b class="s2">Ждёт вашего решения</b><b class="s3">Опубликовано ✓</b></em></div>
+            <pre class="diff"><span class="m">− Тарифы — по запросу</span>
+<span class="p">+ «Старт» — 2 900 ₽/мес: 3 пользователя, интеграция с 1С</span>
+<span class="p">+ «Команда» — 6 900 ₽/мес: до 15 пользователей, API</span></pre>
+            <div class="chg-a"><span class="btn2 ghost">Изменить</span><span class="btn2 go">Одобрить<i class="cur" aria-hidden="true"></i></span></div>
+          </div>
+        </section>
+
+        <section class="sc" data-i="6" id="aps6" role="tabpanel" aria-labelledby="apt6">
+          <p class="sc-t">Повторный замер по той же формуле показывает сдвиг</p>
+          <div class="ba">
+            <div><span>Ответы с вашим названием</span><b><s>7%</s><span class="cnt" data-to="38" data-suf="%">7%</span></b></div>
+            <div><span>Ответы со ссылкой на ваш сайт</span><b><s>1 из 15</s><span class="cnt" data-to="9" data-suf=" из 15">1 из 15</span></b></div>
+          </div>
+          <p class="hint" style="--d:1.4s">Цифры в демо условные. Ваши — после бесплатного первого замера.</p>
+        </section>
+
+      </div>
     </div>
-    <div class="pv-foot"><span class="lg"><i></i>найдена</span><span class="lg"><i class="s"></i>разобрана</span><span class="lg"><i class="a"></i>есть правка</span></div>
+    <div class="ap-foot"><span class="ap-step" aria-live="polite">Шаг 1 из 7</span><span class="ap-bar"><i></i></span><span class="ap-hint">нажмите на шаг, чтобы посмотреть</span></div>
   </figure>
 </div>
 
-  <div class="surf" aria-label="Поверхности, где мы проверяем" style="margin-top:clamp(36px,5vw,64px)">
-    <span>ChatGPT</span><span>Алиса AI</span><span>Яндекс Нейро</span><span>Gemini</span><span>Perplexity</span><span>Claude</span>
-    <span>GigaChat</span><span>DeepSeek</span><span>Copilot</span><span>Grok</span><span>AI Overviews</span>
+  <div class="mq-wrap">
+    <p class="mq-t">Проверяем ответы 11 нейросетей</p>
+    <div class="mq" aria-label="Нейросети, которые мы проверяем: ChatGPT, Алиса AI, Яндекс Нейро, Gemini, Perplexity, Claude, GigaChat, DeepSeek, Copilot, Grok, AI Overviews"><div class="mq-in" aria-hidden="true"><span>ChatGPT</span><span>Алиса AI</span><span>Яндекс Нейро</span><span>Gemini</span><span>Perplexity</span><span>Claude</span><span>GigaChat</span><span>DeepSeek</span><span>Copilot</span><span>Grok</span><span>AI Overviews</span><span>ChatGPT</span><span>Алиса AI</span><span>Яндекс Нейро</span><span>Gemini</span><span>Perplexity</span><span>Claude</span><span>GigaChat</span><span>DeepSeek</span><span>Copilot</span><span>Grok</span><span>AI Overviews</span></div></div>
   </div>
 </div></section>
 
-<section class="band" id="explore"><div class="wrap">
-  <div class="split">
-    <div class="stack">
-      <p class="eyebrow">Слепая зона</p>
-      <h2>Ваша SEO-панель этого не показывает</h2>
-      <p class="body">Можно быть первым в поиске и не быть названным ни разу: модель читает вашу страницу, пересказывает её смысл и рекомендует другого — потому что имя взять было неоткуда.</p>
-      <p class="body">Выбор заканчивается до того, как человек откроет поисковую выдачу. В отчётах этого не видно вообще.</p>
-    </div>
-    <div class="card"><div class="tw"><table>
-      <tr><th>вы смотрите</th><th>что видно</th><th>состояние</th></tr>
-      <tr><td>Позиция в поиске</td><td>сайт находится, растёт</td><td><span class="st">норма</span></td></tr>
-      <tr><td>Трафик и визиты</td><td>заходы идут</td><td><span class="st">норма</span></td></tr>
-      <tr class="us"><td><b>Ответ нейросети</b></td><td>назвали конкурента</td><td><span class="st bad">не видно нигде</span></td></tr>
-    </table></div></div>
+<section class="band alt" id="diff"><div class="wrap">
+  <div class="head">
+    <p class="eyebrow">Чем мы отличаемся</p>
+    <h2>Не агентство и <span class="ac">не просто мониторинг</span></h2>
+    <p class="body">Агентство работает за вас, но что именно оно поменяло, видно только в отчёте раз в месяц. Мониторинг показывает графики, но не говорит, что с ними делать. Namedin объединяет оба подхода в одном приложении и ничего не скрывает.</p>
   </div>
-
-  <div class="stack" style="margin-top:clamp(56px,7vw,96px)">
-    <p class="eyebrow">База замеров</p>
-    <h2>Каждая цифра пересчитывается из базы</h2>
-    <div class="kpis" style="margin-top:10px">
-      <div><span class="n">1 127</span><span class="t">строк в базе замеров</span></div>
-      <div><span class="n">173</span><span class="t">вопроса покупателей прогнано</span></div>
-      <div><span class="n">603</span><span class="t">цитирования разобрано</span></div>
-      <div><span class="n">207</span><span class="t">доменов размечено по владельцу</span></div>
-    </div>
-    <p class="cap">База на 2 сентября 2026 года. Любую строку клиент может воспроизвести сам — на этом держится весь метод.</p>
+  <div class="cmp-wrap card">
+    <table class="cmp">
+      <thead><tr><th scope="col"><span class="sr">Что вы получаете</span></th><th scope="col">Агентство</th><th scope="col">Сервис мониторинга</th><th scope="col" class="us">Namedin</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Что нейросети отвечают на вопросы ваших покупателей</th><td><i class="p">в отчёте</i></td><td><i class="y">✓</i></td><td class="us"><i class="y">✓</i></td></tr>
+        <tr><th scope="row">С каких сайтов нейросеть берёт названия и кому они принадлежат</th><td><i class="n">—</i></td><td><i class="p">частично</i></td><td class="us"><i class="y">✓</i></td></tr>
+        <tr><th scope="row">План правок: что сделать первым и почему</th><td><i class="y">✓</i></td><td><i class="n">—</i></td><td class="us"><i class="y">✓</i></td></tr>
+        <tr><th scope="row">Каждое изменение видно до публикации, без вашего «да» ничего не выходит</th><td><i class="n">—</i></td><td><i class="n">—</i></td><td class="us"><i class="y">✓</i></td></tr>
+        <tr><th scope="row">Повторный замер по той же формуле</th><td><i class="p">не всегда</i></td><td><i class="y">✓</i></td><td class="us"><i class="y">✓</i></td></tr>
+        <tr><th scope="row">Можно делать самим или поручить нам</th><td><i class="n">только они</i></td><td><i class="n">только сами</i></td><td class="us"><i class="y">✓ оба</i></td></tr>
+      </tbody>
+    </table>
   </div>
+  <p class="cap" style="margin-top:14px">Сравнение с типичными форматами работы на рынке, а не с конкретными компаниями.</p>
 </div></section>
 
-<section class="band alt" id="how"><div class="wrap">
+<section class="band" id="how"><div class="wrap">
   <div class="head">
     <p class="eyebrow">Как это работает</p>
-    <h2>Шесть шагов от сайта до ответа нейросети</h2>
-    <p class="body">Найти, откуда модель берёт названия → поставить туда вас → проверить замером. Каждый месяц заново, по той же формуле.</p>
+    <h2>Три шага, и вы <span class="ac">видите всю картину</span></h2>
   </div>
-  <ol class="path">
-    <li class="card"><p class="num">Проект</p><h3>Категория и вопросы ваших покупателей</h3>
-      <p>15 вопросов из реальных сценариев выбора: широкие, с условием, про деньги, сравнения, от проблемы, скептические. Плюс конкуренты, с которыми вас сравнивают.</p>
-      <p class="out">На выходе: <b>набор вопросов и список конкурентов</b></p></li>
-    <li class="card"><p class="num">Обход сайта</p><h3>Что модель может прочитать у вас</h3>
-      <p>Проходим страницы сайта и смотрим, где стоит название продукта рядом с проверяемым фактом — ценой, составом работы, ограничениями, — а где его нет.</p>
-      <p class="out">На выходе: <b>карта страниц и пробелы в фактах</b></p></li>
-    <li class="card"><p class="num">Анализ</p><h3>Кого называют и откуда берут</h3>
-      <p>Каждый вопрос — отдельным чистым запросом. По каждому ответу: кого назвали и с каких сайтов он собран. У каждого домена определяем владельца — конкурент, агентство, каталог, форум, официальная страница.</p>
-      <p class="out">На выходе: <b>доля голоса, источники, AI Visibility Score</b></p></li>
-    <li class="card"><p class="num">Оптимизация</p><h3>Недостающие материалы</h3>
-      <p>Страницы, где имя продукта стоит рядом с проверяемым фактом, согласованные данные в каталогах, работа с цитируемыми источниками. Три-пять действий по приоритету, а не список из сорока пунктов.</p>
-      <p class="out">На выходе: <b>материалы и правки по согласованному плану</b></p></li>
-    <li class="card"><p class="num">Проверка</p><h3>Повторный замер</h3>
-      <p>Те же вопросы, та же поверхность, та же формула. «Было ноль из пятнадцати, стало три, вот они» — а не «стало лучше».</p>
-      <p class="out">На выходе: <b>два среза в одном отчёте</b></p></li>
-    <li class="card"><p class="num">История</p><h3>Всё, что сдвинулось, — с датой</h3>
-      <p>Замеры копятся по месяцам. Пока формула не меняется, они сравнимы между собой; меняется — растёт номер версии, и это видно в отчёте.</p>
-      <p class="out">На выходе: <b>динамика по месяцам, которую можно перепроверить</b></p></li>
+  <ol class="g3 steps3">
+    <li class="card st3"><span class="st3-n">1</span><h3>Укажите сайт</h3><p>Приложение прочитает его, соберёт факты о компании и подберёт 15 вопросов, по которым покупатели выбирают в вашей категории.</p></li>
+    <li class="card st3"><span class="st3-n">2</span><h3>Получите замер</h3><p>Вы увидите, кого нейросети называют вместо вас и с каких сайтов берут ответ. Первый замер бесплатный, готов за 2–3 рабочих дня.</p></li>
+    <li class="card st3"><span class="st3-n">3</span><h3>Утверждайте правки</h3><p>Приложение подскажет, что поменять в первую очередь. Делаете сами или поручаете нам, а повторный замер показывает, что сработало.</p></li>
   </ol>
-  <div class="ctaline" style="margin-top:32px"><a data-cta="how-form" class="btn" href="#request">Начать с бесплатного замера <span class="ar" aria-hidden="true">→</span></a></div>
+  <div class="ctaline" style="margin-top:28px"><a data-cta="how-req" class="btn" href="#request">Начать с бесплатного замера <span class="ar" aria-hidden="true">→</span></a></div>
 </div></section>
 
-<section class="band" id="seo-geo"><div class="wrap">
+<section class="band alt" id="trust"><div class="wrap">
   <div class="head">
-    <p class="eyebrow">SEO и GEO</p>
-    <h2>Позиция в ссылках и имя внутри ответа — разные вещи</h2>
-    <p class="body">GEO — продвижение в ответах нейросетей. Модель не выбирает сама: она цитирует страницы, найденные поиском, и пересказывает их. Задача — попасть на эти страницы с проверяемыми фактами о вас.</p>
+    <p class="eyebrow">Прозрачность</p>
+    <h2>Всё, что меняется, <span class="ac">видно в приложении</span></h2>
+    <p class="body">Каждая правка — на вашем сайте, в каталоге или на внешней площадке — попадает в журнал: что сделано, когда, кто одобрил и что это дало в следующем замере.</p>
   </div>
-  <div class="g2 vs">
-    <div class="card"><h3><span class="k">SEO</span>Список ссылок</h3>
-      <dl class="dl">
-        <dt>Результат</dt><dd>позиция в выдаче</dd>
-        <dt>Что меряют</dt><dd>позиции, трафик, визиты</dd>
-        <dt>Риск</dt><dd>первое место в поиске — и ни одного упоминания в ответе ИИ</dd>
-      </dl></div>
-    <div class="card geo"><h3><span class="k">GEO</span>Упоминание в ответе</h3>
-      <dl class="dl">
-        <dt>Результат</dt><dd>ваше название среди двух-трёх, которые назвала модель</dd>
-        <dt>Что меряем</dt><dd>долю ответов с вашим именем и владельцев источников</dd>
-        <dt>Как</dt><dd>отдельно поиск и память модели — складывать их в одну цифру нельзя</dd>
-      </dl></div>
-  </div>
-  <div class="g2" style="margin-top:clamp(16px,2vw,24px)">
-    <div class="card stack"><p class="eyebrow">Поисковая поверхность</p><p class="body">Модель обращается к поиску и приводит источники. Изменения появляются за недели, по мере попадания новых страниц в поиск.</p></div>
-    <div class="card stack"><p class="eyebrow">Память модели</p><p class="body">Источников нет. Счёт идёт на месяцы и зависит от переобучения. У каждой цифры в отчёте указано, с какой поверхности она снята.</p></div>
-  </div>
-  <div class="ctaline" style="margin-top:28px"><a class="btn glass" href="/chem-otlichaetsya-ot-seo/">Чем GEO отличается от SEO</a><a class="btn glass" href="/poverhnosti-otveta/">Поиск и память — в чём разница</a></div>
-</div></section>
-
-<section class="band alt" id="capabilities"><div class="wrap">
-  <div class="head">
-    <p class="eyebrow">Возможности</p>
-    <h2>Что вы видите и что мы делаем</h2>
-  </div>
-
-  <div class="split">
-    <div class="stack">
-      <p class="eyebrow">Доля голоса</p>
-      <h3>Кого называют вместо вас</h3>
-      <p class="body">Считаем не позиции, а долю: в скольких ответах прозвучали вы и в скольких — каждый из остальных. Один прогон ничего не доказывает, поэтому вопрос задаётся несколько раз.</p>
-      <p class="body">Выделенная строка — то, ради чего делается замер: увидеть, сколько ответов проходит мимо вас, и кто их забирает.</p>
-    </div>
-    <div class="card"><p class="eyebrow" style="margin-bottom:10px">пример отчёта · 6 вопросов</p><div class="tw"><table>
-      <tr><th>компания</th><th>из 6</th><th></th><th>доля</th></tr>
-      <tr><td><b>Платформа А</b></td><td class="num">2</td><td><span class="bar"><i style="width:33%"></i></span></td><td class="num">33%</td></tr>
-      <tr><td><b>Платформа Б</b></td><td class="num">1</td><td><span class="bar"><i style="width:17%"></i></span></td><td class="num">17%</td></tr>
-      <tr><td><b>Агентство В</b></td><td class="num">1</td><td><span class="bar"><i style="width:17%"></i></span></td><td class="num">17%</td></tr>
-      <tr><td><b>Агентство Г</b></td><td class="num">1</td><td><span class="bar"><i style="width:17%"></i></span></td><td class="num">17%</td></tr>
-      <tr class="us"><td><b>Ваша компания</b></td><td class="num">0</td><td><span class="bar"><i style="width:1%"></i></span></td><td class="num">0%</td></tr>
-    </table></div></div>
-  </div>
-
-  <div class="stack" style="margin-top:clamp(48px,6vw,80px)">
-    <p class="eyebrow">Наши замеры</p>
-    <h3>Продвигать нужно туда, откуда модель берёт имена</h3>
-    <p class="body">Мы прогнали вопросы по нескольким категориям и посчитали не позиции, а владельцев: кому принадлежит каждая страница, которую модель прочитала, прежде чем ответить.</p>
-    <div class="card" style="margin-top:6px"><div class="tw"><table>
-      <tr><th>категория</th><th></th><th>доля</th><th>база</th><th class="hs">поверхность</th></tr>
-      <tr><td><b>Видимость бренда в ИИ</b></td><td><span class="bar"><i style="width:76%"></i></span></td><td class="num">76%</td><td class="num">34 / 45</td><td class="hs">поиск</td></tr>
-      <tr><td><b>Продавцы на маркетплейсах</b></td><td><span class="bar"><i style="width:56%"></i></span></td><td class="num">56%</td><td class="num">14 / 25</td><td class="hs">поиск</td></tr>
-      <tr><td><b>Интернет-магазины</b></td><td><span class="bar"><i style="width:51%"></i></span></td><td class="num">51%</td><td class="num">52 / 102</td><td class="hs">поиск</td></tr>
-      <tr><td><b>Email-рассылки</b></td><td><span class="bar"><i style="width:41%"></i></span></td><td class="num">41%</td><td class="num">11 / 27</td><td class="hs">поиск</td></tr>
-      <tr><td><b>CRM-системы</b></td><td><span class="bar"><i style="width:36%"></i></span></td><td class="num">36%</td><td class="num">35 / 98</td><td class="hs">поиск</td></tr>
-    </table></div></div>
-    <p class="cap">Все строки сняты с поисковой поверхности. Доля цитирований, приходящихся на сайты компаний и агентств, которые продают то же самое. Верхняя строка — самая конкурентная из измеренных категорий: там на сайты соперников приходится три четверти всего, что читает модель.</p>
-    <div class="ctaline"><a data-cta="cta-9" class="btn" href="#request">Посчитать по моей категории</a><a data-cta="cta-10" class="btn glass" href="/kakie-istochniki-citiruet-ii/">Как мы это считаем</a></div>
-  </div>
-
-  <div class="g3" style="margin-top:clamp(48px,6vw,80px)">
-    <div class="card cap-c">
-      <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
-      <h3>AI Visibility Score</h3>
-      <p>Число от 0 до 100 из пяти измеримых частей. Методика v1.0 открыта, веса опубликованы:</p>
-      <div class="scoretrack" data-w="72%"><i></i></div>
-      <div class="tw"><table>
-        <tr><td>Названность — доля ответов с именем</td><td class="num">40</td></tr>
-        <tr><td>Первая тройка</td><td class="num">20</td></tr>
-        <tr><td>Средняя позиция</td><td class="num">15</td></tr>
-        <tr><td>Доля голоса среди конкурентов</td><td class="num">15</td></tr>
-        <tr><td>Свои источники в ответе</td><td class="num">10</td></tr>
-      </table></div>
-      <a class="more" data-cta="cta-3" href="/kak-proverit-upominaniya/">Как считаем →</a>
-    </div>
-    <div class="card cap-c">
-      <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6h16M4 12h10M4 18h6"/><circle cx="18" cy="16" r="3"/></svg></span>
-      <h3>Что исправить в первую очередь</h3>
-      <p>После замера — три-пять действий, отсортированных по тому, сколько они дают и сколько стоят. Чаще всего первыми оказываются:</p>
-      <ul class="yn yes" style="margin-top:14px">
-        <li><span class="m">1</span> Утверждение с именем на своих страницах: название продукта рядом с ценой, составом работы, ограничениями.</li>
-        <li><span class="m">2</span> Разбор своей категории там, откуда ИИ уже цитирует.</li>
-        <li><span class="m">3</span> Согласованные факты во всех источниках: одна цена на сайте, в каталоге и в статье.</li>
+  <div class="split trust-g">
+    <figure class="card log" aria-label="Пример журнала изменений в приложении Namedin" style="margin:0">
+      <div class="log-h"><span>Журнал изменений</span><span class="demo-b">пример</span></div>
+      <ul>
+        <li><time>12 дек</time><div><b>Страница «Сравнение тарифов»</b><span>опубликована · одобрил владелец</span></div><em class="g">+3 ответа с вашим названием</em></li>
+        <li><time>9 дек</time><div><b>Каталог: цены и состав тарифов</b><span>обновлено · одобрил владелец</span></div><em class="g">источник цитируют 2 нейросети</em></li>
+        <li><time>5 дек</time><div><b>Разбор категории на отраслевой площадке</b><span>черновик готов</span></div><em class="o">ждёт вашего решения</em></li>
+        <li><time>2 дек</time><div><b>Замер №2: 15 вопросов, 4 нейросети</b><span>готов · сравнение с замером №1</span></div><em class="w">доля голоса 7% → 19%</em></li>
       </ul>
-      <a class="more" data-cta="cta-8" href="#request">Получить свой список →</a>
-    </div>
-    <div class="card cap-c">
-      <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg></span>
-      <h3>Одиннадцать поверхностей ответа</h3>
-      <p>Не ряд логотипов, а список того, чем снимается замер. Ответ из поиска и ответ из памяти модели — разные величины.</p>
-      <div class="tw" style="margin-top:10px"><table>
-        <tr><th>платформа</th><th>поверхность</th></tr>
-        <tr><td>Алиса AI, Яндекс Нейро</td><td>поиск</td></tr>
-        <tr><td>ChatGPT, Perplexity, Claude, Gemini, Grok</td><td>поиск</td></tr>
-        <tr><td>Google AI Overviews, Copilot</td><td>поиск, вручную</td></tr>
-        <tr><td>YandexGPT, GigaChat, DeepSeek</td><td>память</td></tr>
-      </table></div>
-      <a class="more" data-cta="cta-5" href="/poverhnosti-otveta/">Как снимаем каждую →</a>
-    </div>
-  </div>
-
-  <div class="split" style="margin-top:clamp(48px,6vw,80px)">
-    <div class="stack">
-      <p class="eyebrow">Метод</p>
-      <h3>Что мы гарантируем</h3>
-      <p class="body"><b>Мы отвечаем за измеримый сдвиг.</b> Фиксируем три показателя: долю ответов с вашим названием, долю ответов, где источником указан ваш сайт и AI Visibility Score. Если после трёх оплаченных месяцев ни один не станет выше первого замера, четвёртый месяц работы проведём бесплатно — при условии, что согласованные материалы опубликованы в срок.</p>
-      <p class="body">Конкретную позицию в каждом ответе обещать нельзя: ИИ пересобирает ответ при каждом запросе. <a href="/mozhno-li-garantirovat-mesto-v-otvetah-ii/">Условия гарантии →</a></p>
-    </div>
-    <div class="card g2" style="gap:24px">
-      <ul class="yn no">
-        <li><span class="m">✕</span> покупные отзывы</li>
-        <li><span class="m">✕</span> фальшивые аккаунты и комментарии</li>
-        <li><span class="m">✕</span> страницы, сгенерированные пачками</li>
-        <li><span class="m">✕</span> накрутка упоминаний</li>
-        <li><span class="m">✕</span> обещание места в ответе</li>
-      </ul>
-      <ul class="yn yes">
-        <li><span class="m">✓</span> замер, который вы воспроизведёте сами</li>
-        <li><span class="m">✓</span> разбор владельцев каждого источника</li>
-        <li><span class="m">✓</span> страницы с проверяемыми фактами</li>
-        <li><span class="m">✓</span> согласованные данные во всех каталогах</li>
-        <li><span class="m">✓</span> повторный замер по той же формуле</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="stack" style="margin-top:clamp(48px,6vw,80px)">
-    <p class="eyebrow">Публичные разборы</p>
-    <h3>Разбор вашей категории, который работает на вас</h3>
-    <p class="body">Мы публикуем разборы категорий с цифрами: кого называют нейросети, кому принадлежат источники ответа и что меняется после работы. Такой материал сам попадает в источники, из которых модели собирают ответы.</p>
-    <div class="g3" style="margin-top:6px">
-      <a class="card cap-c" href="/indeks-ai-vidimosti/" style="text-decoration:none"><p class="eyebrow"><i>●</i> Новое исследование</p><h3>49% источников принадлежат участникам рынка</h3><p>297 цитирований в пяти B2B-категориях: открытые данные, владельцы источников и методика без скрытой формулы.</p><span class="more">Открыть индекс →</span></a>
-      <a class="card cap-c" href="/issledovanie/restorany-kazani/" style="text-decoration:none"><p class="eyebrow">Исследование</p><h3>Кого нейросети советуют в Казани</h3><p>Разбор 45 сценариев выбора: кого называют и с каких сайтов собраны ответы.</p><span class="more">Читать →</span></a>
-      <div class="card cap-c"><p class="eyebrow">Условия</p><h3>Публикация по согласованию</h3><p>Перед выходом вы проверяете факты и разрешаете публикацию; конфиденциальные данные не раскрываем. В разборе открыто указываем автора и заказчика — публикация не выдаётся за независимый рейтинг.</p><a class="more" data-cta="cases-form" href="#request">Обсудить разбор →</a></div>
+    </figure>
+    <div class="trust-l">
+      <div><h3>Гарантия результата</h3><p>Если за три оплаченных месяца не вырастет ни один из трёх показателей, четвёртый месяц работаем бесплатно. <a href="/mozhno-li-garantirovat-mesto-v-otvetah-ii/">Условия</a></p></div>
+      <div><h3>Только честные методы</h3><p>Не покупаем отзывы, не создаём фальшивые аккаунты и не генерируем страницы пачками. Только проверяемые факты о вас там, где их читают нейросети.</p></div>
+      <div><h3>Любую цифру можно перепроверить</h3><p>Методика открыта, веса индекса опубликованы. Любой ответ из отчёта можно повторить вручную. <a href="/kak-proverit-upominaniya/">Как проверить самому</a></p></div>
     </div>
   </div>
 </div></section>
@@ -755,111 +844,91 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 <section class="band" id="pricing"><div class="wrap">
   <div class="head">
     <p class="eyebrow">Цены</p>
-    <h2>Продвижение в ответах нейросетей</h2>
-    <p class="body">Готовим материалы, из которых модель может взять ваше имя, работаем с источниками, которые она цитирует, и приводим в порядок факты о компании во всех местах, откуда она их читает. Каждый месяц — замер по одной и той же формуле.</p>
+    <h2><span class="ac">Начните бесплатно.</span> Дальше — сами или с нами</h2>
+    <p class="body">Первый замер бесплатный. Потом выбирайте: работать в приложении своей командой или поручить материалы нам — вы только одобряете их. Приложение входит во все тарифы.</p>
   </div>
   <div class="plans" aria-label="Тарифы Namedin">
     <div class="card plan"><span class="tag">Первый шаг</span><h3>Signal Scan</h3><p class="price">0 ₽</p>
-      <ul><li>Однократный замер: 15 вопросов в одной категории</li><li>Реальные ответы ИИ и список источников</li><li>Отчёт за 48 часов, без карты</li></ul>
+      <ul><li>Однократный замер: 15 вопросов в одной категории</li><li>Реальные ответы ИИ и список источников</li><li>Отчёт за 2–3 рабочих дня, без карты</li></ul>
       <a data-cta="price-form" class="btn glass wide" href="#request">Получить бесплатно</a></div>
-    <div class="card plan"><span class="tag">Своя контент-команда</span><h3>Контроль</h3><p class="price">29 500 ₽ <small>/ мес.</small></p>
-      <ul><li>Одна категория, 15 вопросов, два среза</li><li>Конкуренты, источники и рекомендации для вашей команды</li><li>Без подготовки и публикации материалов</li></ul>
+    <div class="card plan"><span class="tag">Сами, своей командой</span><h3>Контроль</h3><p class="price">29 500 ₽ <small>/ мес.</small></p>
+      <ul><li>Одна категория, 15 вопросов, два среза</li><li>Конкуренты, источники и план правок в приложении</li><li>Материалы готовит и публикует ваша команда</li></ul>
       <a data-cta="price-control" class="btn glass wide" href="#request">Обсудить</a></div>
-    <div class="card plan main"><span class="tag">Основной формат</span><h3>Продвижение</h3><p class="price">89 000 ₽ <small>/ мес.</small></p>
+    <div class="card plan main"><span class="tag">Вместе с нами</span><h3>Продвижение</h3><p class="price">89 000 ₽ <small>/ мес.</small></p>
       <ul><li>Одна категория, 15 вопросов</li><li>Два новых материала и обновление страницы, внедрение согласованных изменений</li><li>Работа по двум внешним площадкам и два среза</li></ul>
       <a data-cta="price-main" class="btn wide" href="#request">Начать с замера</a></div>
-    <div class="card plan"><span class="tag">Две связанные категории</span><h3>Расширение</h3><p class="price">149 000 ₽ <small>/ мес.</small></p>
+    <div class="card plan"><span class="tag">Две категории, вместе с нами</span><h3>Расширение</h3><p class="price">149 000 ₽ <small>/ мес.</small></p>
       <ul><li>Один бренд, 30 вопросов</li><li>Три новых материала и обновление страницы</li><li>Работа по четырём внешним площадкам и два среза</li></ul>
       <a data-cta="price-ext" class="btn glass wide" href="#request">Обсудить</a></div>
   </div>
   <p class="cap" style="margin-top:22px">Продвижение и Расширение — план на три месяца с ежемесячной оплатой. Платные размещения — отдельный согласованный бюджет. Перечень ИИ и доступы проверяем до начала оплачиваемого цикла. <a href="/skolko-stoit-prodvizhenie-v-otvetah-ii/">Полный состав и границы тарифов →</a></p>
-  <div class="ctaline" style="margin-top:18px"><a data-cta="price-tg" class="btn glass" href="https://t.me/mirrnr">Обсудить в телеграме</a></div>
+  <div class="ctaline" style="margin-top:18px"><a data-cta="price-req" class="btn glass" href="#request">Обсудить тариф</a></div>
 </div></section>
 
 <section class="band alt" id="faq"><div class="wrap">
-  <div class="head">
-    <p class="eyebrow">Вопросы</p>
-    <h2>Коротко о главном</h2>
-  </div>
+  <div class="head"><p class="eyebrow">Вопросы</p><h2>Коротко о главном</h2></div>
   <div class="faq">
-    <details><summary>Что именно вы гарантируете?</summary>
-      <p class="body">Если после трёх оплаченных месяцев не улучшится ни один из трёх показателей — доля ответов с вашим названием, доля ответов, где источником указан ваш сайт или AI Visibility Score — четвёртый месяц работы проведём бесплатно. Условие действует, если согласованные материалы опубликованы в срок. Конкретную позицию в каждом ответе мы не обещаем.</p></details>
-    <details><summary>Как считается AI Visibility Score?</summary>
-      <p class="body">Методика v1.0, веса открыты: названность 40, первая тройка 20, средняя позиция 15, доля голоса 15, свои источники 10. Пока формула не меняется, замеры сравнимы; при изменении растёт номер версии.</p></details>
-    <details><summary>Чем это отличается от SEO?</summary>
-      <p class="body">SEO даёт позицию в списке ссылок, видимость в ИИ — упоминание внутри ответа. Можно быть первым в поиске и не быть названным ни разу. <a href="/chem-otlichaetsya-ot-seo/">Разбор с цифрами</a>.</p></details>
-    <details><summary>На каких поверхностях вы меряете?</summary>
-      <p class="body">Ответ из поиска и ответ из памяти модели — разные вещи, и мы их не складываем. У каждой цифры в отчёте указано, с какой поверхности она снята. <a href="/poverhnosti-otveta/">Чем они отличаются</a>.</p></details>
-    <details><summary>Сколько времени занимает результат?</summary>
-      <p class="body">На поисковой поверхности изменения появляются за недели, по мере попадания новых страниц в поиск. В памяти модели счёт идёт на месяцы и зависит от переобучения.</p></details>
-    <details><summary>Чем Namedin отличается от NeuroReach?</summary>
-      <p class="body">NeuroReach — российский GEO/AEO-подрядчик. Namedin занимает более узкий и проверяемый формат для B2B-компаний: 15 вопросов покупателей, разбор ответов по строкам, материалы для страниц и повторный замер той же методикой. Основной формат работы — 89 000 ₽/мес., первый Signal Scan бесплатный. Если за три месяца не вырос ни один согласованный показатель, четвёртый спринт делаем бесплатно. <a href="/alternativa-neuroreach/">Сравнение с NeuroReach</a>.</p></details>
-    <details><summary>Чем вы отличаетесь от других на рынке?</summary>
-      <p class="body">Мы сравниваем рынок по проверяемым вещам: цена входа, открытая методика, воспроизводимость строк отчёта, срок первого замера и действие при отсутствии результата.</p>
-      <div class="tw" style="margin-top:12px"><table class="cmp">
-    <tr><th>вопрос к подрядчику</th><th>как бывает на рынке</th><th>у нас</th></tr>
-    <tr><td><b>Минимальный бюджет входа</b></td><td>40 000–300 000 ₽ в месяц у агентств; медиана открытых цен — 96 500 ₽; платформы — от 11 900 ₽</td><td><span class="st">0 ₽ за замер; продвижение — 89 000 ₽/мес.</span></td></tr>
-    <tr><td><b>Что гарантируете?</b></td><td>встречаются обещания первого места или возврата денег</td><td><span class="st">измеримый сдвиг или 1 месяц работы бесплатно</span></td></tr>
-    <tr><td><b>Методика открыта?</b></td><td>обычно проценты в презентации без формулы и знаменателя</td><td><span class="st">веса опубликованы</span></td></tr>
-    <tr><td><b>Могу я воспроизвести цифру сам?</b></td><td>чаще всего нет: данные внутри платформы</td><td><span class="st">да, любую строку</span></td></tr>
-    <tr><td><b>Срок первого замера</b></td><td>от двух недель до месяца</td><td><span class="st">48 часов</span></td></tr>
-    <tr><td><b>Разделяют поиск и память модели?</b></td><td>обычно смешивают в одну цифру</td><td><span class="st">всегда раздельно</span></td></tr>
-  </table></div>
-      <p class="cap" style="margin-top:10px">Попросите любого подрядчика записать в договоре показатель, первый замер, срок и действие при отсутствии результата. <a href="/mozhno-li-garantirovat-mesto-v-otvetah-ii/">Как устроена наша гарантия →</a></p></details>
-    <details><summary>Как работает гарантия результата?</summary>
-      <p class="body">Первым замером фиксируем три показателя и повторяем его по той же формуле. Если после трёх оплаченных месяцев ни один показатель не улучшится, четвёртый месяц работы проведём бесплатно. Гарантия действует при своевременной публикации согласованных материалов. Конкретное место в каждом ответе не обещаем, потому что ответ пересобирается заново. <a href="/mozhno-li-garantirovat-mesto-v-otvetah-ii/">Подробные условия</a>.</p></details>
-    <details><summary>Что значит «одна компания в категории»?</summary>
-      <p class="body">Эксклюзив действует на паре «город + категория» и только на тарифе «под ключ»: двух прямых конкурентов в одном городе мы одновременно не ведём — усиливать обоих нечестно. Бесплатный замер и разовый пакет доступны всем без ограничений.</p></details>
-    <details><summary>Можно ли сделать это самому?</summary>
-      <p class="body">Да, и первый шаг стоит сделать самому: 15 вопросов, каждый отдельным чистым чатом, две колонки — кого назвали и что процитировано. <a href="/kak-proverit-upominaniya/">Как проверить самому</a>.</p></details>
+    <details><summary>Чем Namedin отличается от SEO?</summary>
+      <p class="body">SEO поднимает сайт в списке ссылок. Namedin работает с ответом нейросети — с тем, назовёт ли она вашу компанию. Можно быть первым в поиске и не попадать в ответы ИИ вообще. <a href="/chem-otlichaetsya-ot-seo/">Подробный разбор</a>.</p></details>
+    <details><summary>Нужно ли разбираться в нейросетях, чтобы пользоваться приложением?</summary>
+      <p class="body">Нет. Приложение само подбирает вопросы, делает замеры и объясняет простыми словами, что поправить. От вас нужно решение: публиковать правку или нет.</p></details>
+    <details><summary>Какие нейросети вы проверяете?</summary>
+      <p class="body">ChatGPT, Алиса AI, Яндекс Нейро, Gemini, Perplexity, Claude, GigaChat, DeepSeek, Copilot, Grok и Google AI Overviews. Ответы из поиска и из памяти модели считаем отдельно и не складываем в одну цифру. <a href="/poverhnosti-otveta/">Чем они отличаются</a>.</p></details>
+    <details><summary>Когда будет результат?</summary>
+      <p class="body">Там, где нейросеть ищет ответ в интернете, изменения видны через несколько недель — когда новые страницы попадут в поиск. В памяти моделей счёт идёт на месяцы: она обновляется при переобучении.</p></details>
+    <details><summary>Что вы гарантируете?</summary>
+      <p class="body">Мы фиксируем три показателя: долю ответов с вашим названием, долю ответов со ссылкой на ваш сайт и индекс видимости в ИИ. Если за три оплаченных месяца ни один не вырастет, четвёртый месяц работаем бесплатно — при условии, что согласованные материалы опубликованы вовремя. Конкретное место в каждом ответе не обещаем: нейросеть собирает ответ заново при каждом запросе. <a href="/mozhno-li-garantirovat-mesto-v-otvetah-ii/">Условия гарантии</a>.</p></details>
+    <details><summary>Можно ли поручить всю работу вам?</summary>
+      <p class="body">Да. На тарифах «Продвижение» и «Расширение» материалы готовим и публикуем мы, а вы только одобряете их в приложении. Двух прямых конкурентов в одной категории одновременно не ведём.</p></details>
+    <details><summary>Что будет после бесплатного замера?</summary>
+      <p class="body">Вы получите отчёт: кого называют нейросети, откуда они берут ответ и что поправить первым. Дальше решаете сами — продолжать или нет. Звонить и уговаривать не будем.</p></details>
   </div>
 </div></section>
 
 <section class="band req" id="request"><div class="wrap"><div class="split">
   <div class="stack">
     <p class="eyebrow"><i>●</i> Бесплатный замер</p>
-    <h2>Узнайте, называет ли ИИ вашу компанию</h2>
+    <h2>Проверьте, <span class="ac">называет ли ИИ</span> вашу компанию</h2>
     <p class="body">Ваши покупатели уже задают нейросетям вопросы о вашей категории. Проверьте, появляетесь ли вы в этих ответах — и кто появляется вместо вас.</p>
-    <p class="cap">Без карты и без обязательного звонка. Отчёт придёт за 48 часов независимо от того, будем ли мы работать дальше.</p>
+    <p class="cap">Без карты и без обязательного звонка. Отчёт придёт за 2–3 рабочих дня независимо от того, будем ли мы работать дальше.</p>
   </div>
 
   <form class="form-card" id="req" novalidate>
         <div class="field">
           <label for="f-name">Как вас зовут <span style="text-transform:none">— необязательно</span></label>
-          <input id="f-name" name="name" type="text" autocomplete="given-name" placeholder="Роман">
+          <input id="f-name" maxlength="80" name="name" type="text" autocomplete="given-name" placeholder="Имя">
         </div>
         <div class="field">
           <label for="f-dom">Ваш сайт</label>
-          <input id="f-dom" name="dom" type="text" inputmode="url" autocomplete="url" placeholder="example.com" required>
+          <input id="f-dom" maxlength="200" name="dom" type="text" inputmode="url" autocomplete="url" placeholder="ваш-сайт.ru" required>
         </div>
         <div class="field">
           <label for="f-cat">Категория или продукт <span style="text-transform:none">— необязательно</span></label>
-          <input id="f-cat" name="cat" type="text" placeholder="Например: CRM для малого бизнеса">
+          <input id="f-cat" maxlength="160" name="cat" type="text" placeholder="Например: CRM для малого бизнеса">
         </div>
         <div class="field">
           <label for="f-to">Как с вами связаться</label>
-          <input id="f-to" name="to" type="text" autocomplete="email" placeholder="телефон, @телеграм или почта" required>
+          <input id="f-to" maxlength="120" name="to" type="text" autocomplete="email" placeholder="телефон или почта" required>
         </div>
         <div class="field">
           <label for="f-comp">Два конкурента <span style="text-transform:none">— необязательно</span></label>
-          <input id="f-comp" name="comp" type="text" placeholder="—">
+          <input id="f-comp" maxlength="200" name="comp" type="text" placeholder="Например: Компания А, Компания Б">
         </div>
 
         <div class="trap" aria-hidden="true">
           <label for="f-site">Site</label>
-          <input id="f-site" name="site" type="text" tabindex="-1" autocomplete="off">
+          <input id="f-site" maxlength="200" name="site" type="text" tabindex="-1" autocomplete="off">
         </div>
 
         <label class="agree">
           <input id="f-ok" name="ok" type="checkbox" required>
-          <span>Согласен, что мои контакты используют, чтобы прислать аудит и ответить, — и ни для чего больше. <a href="/data/" target="_blank">Что происходит с данными</a>.</span>
+          <span>Согласен, что мои контакты используют, чтобы прислать аудит и ответить, — и ни для чего больше. Даю <a href="/privacy/" target="_blank" rel="noopener">согласие на обработку персональных данных</a>.</span>
         </label>
 
         <p class="form-err" id="f-err" role="alert"></p>
         <button class="btn wide" type="submit" id="f-btn" data-cta="form-submit">Получить бесплатный замер</button>
-    <p class="form-note" style="text-align:center">или <a href="https://t.me/mirrnr" data-cta="form-tg">напишите в телеграм</a> — там достаточно прислать ссылку на сайт</p>
 
-        <div class="sent" id="f-sent" hidden>
+        <div class="sent" id="f-sent" role="status" hidden>
           <p class="body"><b>Заявка принята.</b></p>
           <p class="form-note">Ответим в течение 48 часов.</p>
         </div>
@@ -870,8 +939,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 <footer class="foot"><div class="wrap">
   <div class="fcols">
     <div class="fcol">
-      <a class="brand" href="/" style="margin-bottom:12px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 21h20L12 2z" fill="#ff7a1a"/></svg><span>Namedin</span></a>
-      <p class="cap">Измеряем, называет ли ИИ вашу компанию в ответах на вопросы ваших покупателей, и делаем работу, чтобы называл.</p>
+      <a class="brand" href="/" style="margin-bottom:12px"><svg class="logo-m" viewBox="0 0 32 32" aria-hidden="true" style="width:28px;height:28px;flex:none"><defs><linearGradient id="nmg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc08a"/><stop offset=".55" stop-color="#ff7a1a"/><stop offset="1" stop-color="#e8500c"/></linearGradient></defs><path d="M8 3h16a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6H15.5l-6.2 4.6c-.7.5-1.6 0-1.6-.8V25A6 6 0 0 1 2 19V9a6 6 0 0 1 6-6z" fill="url(#nmg2)"/><path d="M10.5 19V9.6l11 9.4V9.6" fill="none" stroke="#1a0b02" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Namedin</span></a>
+      <p class="cap">Приложение, в котором компании сами продвигают себя в ответах нейросетей: замер, разбор источников, план правок и проверка результата.</p>
     </div>
     <div class="fcol"><p class="fh">Продукт</p>
       <a href="#how">Как работает</a>
@@ -882,7 +951,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
     </div>
     <div class="fcol"><p class="fh">Разобраться</p>
       <a href="/geo-prodvizhenie-v-otvetah-ii/">GEO-продвижение</a>
-      <a href="/issledovanie/restorany-kazani/">Исследование: Казань</a>
       <a href="/kak-popast-v-otvety-ii/">Как попасть в ответы ИИ</a>
       <a href="/chem-otlichaetsya-ot-seo/">Чем это отличается от SEO</a>
       <a href="/poverhnosti-otveta/">Поиск и память</a>
@@ -900,7 +968,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
   </div>
   <div class="fbot">
     <span>© 2026 Namedin · Видимость в ответах ИИ</span>
-    <span><a href="/data/">О данных</a> · <a href="https://t.me/mirrnr">Телеграм</a></span>
+    <span><a href="/privacy/">Политика конфиденциальности</a> · <a href="/cookies/">Cookies</a> · <a href="/data/">О данных</a></span>
   </div>
 </div></footer>
 
@@ -911,28 +979,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var hasIO = 'IntersectionObserver' in window;
 
-  // Полоса Score заполняется, когда доезжает до экрана.
-  document.querySelectorAll('.scoretrack').forEach(function (t) {
-    t.style.setProperty('--w', t.getAttribute('data-w') || '0%');
-    if (reduce || !hasIO) { t.classList.add('in'); return; }
-    var o = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); o.unobserve(e.target); } });
-    }, {threshold: 0.4});
-    o.observe(t);
-  });
-
-  // Превью: анимация включается после загрузки и только пока превью на экране.
-  var pv = document.getElementById('pv');
-  if (pv && !reduce && hasIO) {
-    window.addEventListener('load', function () {
-      setTimeout(function () {
-        new IntersectionObserver(function (es) {
-          es.forEach(function (e) { pv.classList.toggle('on', e.isIntersecting); });
-        }).observe(pv);
-      }, 600);
-    });
-  }
-
+  // Быстрая проверка на первом экране: переносит адрес сайта в форму заявки.
   var quick = document.getElementById('quick');
   if (quick) quick.addEventListener('submit', function (e) {
     e.preventDefault();
@@ -940,7 +987,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
     var target = document.getElementById('f-dom');
     if (v && target) target.value = v;
     document.getElementById('request').scrollIntoView({behavior: reduce ? 'auto' : 'smooth'});
-    setTimeout(function () { (v ? document.getElementById('f-name') : target).focus(); }, 400);
+    setTimeout(function () { (v ? document.getElementById('f-to') : target).focus({preventScroll: true}); }, 500);
   });
 
   var form = document.getElementById('req');
@@ -988,9 +1035,118 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
     } catch (ex) {
       btn.disabled = false;
       btn.textContent = was;
-      err.textContent = 'Не отправилось. Напишите, пожалуйста, в телеграм @mirrnr — разберёмся.';
+      err.textContent = 'Не отправилось. Проверьте соединение и попробуйте ещё раз через минуту.';
     }
   });
 })();
 </script>
+<script>
+(function () {
+  // Демо приложения на первом экране: семь шагов по кругу; клик по шагу — переход, наведение — пауза.
+  var pv = document.getElementById('pv'); if (!pv) return;
+  var tabs = [].slice.call(pv.querySelectorAll('.ap-nav button')), scenes = [].slice.call(pv.querySelectorAll('.sc'));
+  var step = pv.querySelector('.ap-step'), bar = pv.querySelector('.ap-bar i');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var DUR = [5200, 4600, 5200, 4800, 4400, 5000, 5600];
+  var i = 0, timer = null, visible = false, hover = false, user = false;
+  function count(sc) {
+    sc.querySelectorAll('.cnt').forEach(function (el) {
+      var to = +el.getAttribute('data-to'), suf = el.getAttribute('data-suf') || '', from = parseInt(el.textContent, 10) || 0;
+      if (reduce) { el.textContent = to + suf; return; }
+      var t0 = null, d = 1100, delay = sc.getAttribute('data-i') === '6' ? 500 : 150;
+      setTimeout(function () {
+        (function f(t) { if (!t0) t0 = t; var k = Math.min(1, (t - t0) / d), e = 1 - Math.pow(1 - k, 3);
+          el.textContent = Math.round(from + (to - from) * e) + suf; if (k < 1) requestAnimationFrame(f); })(performance.now());
+      }, delay);
+    });
+  }
+  function reset(sc) {
+    sc.querySelectorAll('.cnt').forEach(function (el) {
+      var suf = el.getAttribute('data-suf') || '', start = sc.getAttribute('data-i') === '6' ? (el.getAttribute('data-to') === '38' ? '7' : '1') : '0';
+      el.textContent = start + suf;
+    });
+  }
+  function show(n) {
+    i = (n + scenes.length) % scenes.length;
+    tabs.forEach(function (t, j) { t.setAttribute('aria-selected', j === i); t.tabIndex = j === i ? 0 : -1; t.classList.toggle('done', j < i); });
+    scenes.forEach(function (s, j) { if (j === i) { reset(s); s.classList.remove('on'); void s.offsetWidth; s.classList.add('on'); count(s); } else s.classList.remove('on'); });
+    var nav = tabs[i].closest('.ap-nav'); if (nav.scrollWidth > nav.clientWidth) nav.scrollTo({left: tabs[i].parentNode.offsetLeft - 8, behavior: reduce ? 'auto' : 'smooth'});
+    step.textContent = 'Шаг ' + (i + 1) + ' из ' + scenes.length + ' · ' + tabs[i].textContent;
+    bar.style.setProperty('--dur', DUR[i] + 'ms'); bar.classList.remove('run'); void bar.offsetWidth;
+    if (!reduce && !user) bar.classList.add('run');
+    schedule();
+  }
+  function schedule() {
+    clearTimeout(timer);
+    if (reduce || user || !visible || hover) return;
+    timer = setTimeout(function () { show(i + 1); }, DUR[i]);
+  }
+  tabs.forEach(function (t, j) {
+    t.addEventListener('click', function () { user = true; show(j); setTimeout(function () { user = false; schedule(); }, 9000); });
+    t.addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) { e.preventDefault(); user = true; show(i + d); tabs[i].focus(); }
+    });
+  });
+  pv.addEventListener('mouseenter', function () { hover = true; pv.classList.add('paused'); clearTimeout(timer); });
+  pv.addEventListener('mouseleave', function () { hover = false; pv.classList.remove('paused'); schedule(); });
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { visible = es[0].isIntersecting; schedule(); }, {threshold: .3}).observe(pv);
+  } else visible = true;
+  show(reduce ? 2 : 0);
+})();
+</script>
+<script>
+(function () {
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!('IntersectionObserver' in window)) return;
+  if (!reduce) {
+    var els = document.querySelectorAll('.band .head, .band .card, .band .steps > li, .band .split > *, .band .ctaline, .band details');
+    document.documentElement.classList.add('js-rv');
+    var o = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); o.unobserve(e.target); } });
+    }, {rootMargin: '0px 0px -8% 0px'});
+    els.forEach(function (el) {
+      if (el.closest('.tabp')) return;
+      var sib = el.parentNode ? [].indexOf.call(el.parentNode.children, el) : 0;
+      el.classList.add('rv'); el.style.setProperty('--rd', Math.min(sib, 5) * 0.07 + 's'); o.observe(el);
+    });
+  }
+  var links = {}; document.querySelectorAll('.navlinks a[href^="#"]').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  var cur = null;
+  var no = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      if (cur) cur.classList.remove('here');
+      cur = links[e.target.id] || null; if (cur) cur.classList.add('here');
+    });
+  }, {rootMargin: '-45% 0px -50% 0px'});
+  document.querySelectorAll('section[id]').forEach(function (el) { no.observe(el); });
+})();
+</script>
+<script>
+(function () {
+  // Подсветка карточки следует за курсором.
+  if (!window.matchMedia || !window.matchMedia('(hover: hover)').matches) return;
+  document.addEventListener('pointermove', function (e) {
+    var c = e.target.closest && e.target.closest('.band .card'); if (!c) return;
+    var r = c.getBoundingClientRect();
+    c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');
+  }, {passive: true});
+})();
+</script>
+<script>
+(function () {
+  // Анимации первого экрана не тратят батарею, когда он прокручен.
+  var h = document.querySelector('.hero');
+  if (!h || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function (es) { h.classList.toggle('off', !es[0].isIntersecting); }).observe(h);
+  document.addEventListener('visibilitychange', function () { h.classList.toggle('off', document.hidden); });
+})();
+</script>
+<div id="ck" role="region" aria-label="Уведомление о cookies" style="position:fixed;left:16px;right:16px;bottom:16px;z-index:60;max-width:560px;margin:0 auto;display:none;gap:14px;align-items:center;flex-wrap:wrap;padding:14px 16px;border-radius:14px;background:rgba(20,20,24,.96);border:1px solid rgba(255,255,255,.12);box-shadow:0 10px 40px rgba(0,0,0,.45);color:#b8bcc5;font:14px/1.5 Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif">
+  <span style="flex:1 1 260px">Сайт не использует cookies для аналитики и рекламы. <a href="/cookies/" style="color:#ff9447">Подробнее</a></span>
+  <button type="button" id="ck-ok" style="cursor:pointer;border:0;border-radius:10px;padding:9px 16px;background:#ff7a1a;color:#140a02;font:600 14px Inter,-apple-system,BlinkMacSystemFont,sans-serif">Понятно</button>
+</div>
+<script>(function(){var k='namedin-cookie-notice',b=document.getElementById('ck');try{if(localStorage.getItem(k))return;}catch(e){}b.style.display='flex';document.getElementById('ck-ok').onclick=function(){b.style.display='none';try{localStorage.setItem(k,'1');}catch(e){}};})();</script>
 </body></html>
