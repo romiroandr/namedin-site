@@ -142,6 +142,41 @@ b{color:var(--silver);font-weight:600}
 .navlinks a{position:relative}
 .navlinks a.here::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;background:var(--accent)}
 @media(prefers-reduced-motion:reduce){.js-rv .rv{opacity:1;transform:none;transition:none}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.cmp-wrap{margin-top:clamp(28px,4vw,44px);padding:0;overflow-x:auto}
+.cmp{width:100%;border-collapse:collapse;font-size:var(--t14);min-width:620px}
+.cmp th,.cmp td{padding:16px 18px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}
+.cmp tr:last-child th,.cmp tr:last-child td{border-bottom:0}
+.cmp thead th{font:600 14px var(--font);text-transform:none;letter-spacing:0;color:var(--text);padding-top:20px;padding-bottom:16px}
+.cmp tbody th{text-align:left;font:500 15px/1.45 var(--font);text-transform:none;letter-spacing:-.005em;color:var(--silver);width:44%}
+.cmp .us{background:rgba(255,122,26,.06)}
+.cmp thead .us{color:var(--accent-h);font-size:15px}
+.cmp i{font-style:normal;font-size:14px}
+.cmp tbody tr{transition:background .2s}.cmp tbody tr:hover{background:rgba(255,255,255,.02)}
+.cmp i.y{color:#4fd18b;font-weight:600}.cmp i.n{color:#6b6f78}.cmp i.p{color:var(--muted)}
+.steps3{list-style:none;margin:clamp(28px,4vw,44px) 0 0;padding:0}
+.st3{padding:clamp(22px,2.6vw,32px);display:flex;flex-direction:column;gap:12px}
+.st3-n{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font:600 14px var(--mono);color:var(--accent-h);background:var(--accent-a);border:1px solid rgba(255,122,26,.35)}
+.st3 h3{font-size:clamp(20px,1.8vw,24px);letter-spacing:-.02em;color:var(--silver)}
+.st3 p{color:var(--text);line-height:1.55}
+.split.trust-g{margin-top:clamp(28px,4vw,44px);align-items:start;grid-template-columns:1.3fr 1fr}
+@media(max-width:980px){.split.trust-g{grid-template-columns:1fr}}
+.log{padding:0;overflow:hidden}
+.log-h{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);color:var(--silver);font-weight:600;font-size:14px}
+.log-h .demo-b{font:10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent-h);border:1px solid rgba(255,122,26,.4);border-radius:6px;padding:3px 6px}
+.log ul{list-style:none;margin:0;padding:0}
+.log li{display:grid;grid-template-columns:50px 1fr auto;gap:14px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);font-size:13.5px}
+.log li:last-child{border-bottom:0}
+.log time{font:12px var(--mono);color:var(--muted)}
+.log b{display:block;color:var(--silver);font-weight:600}
+.log li span{color:var(--muted);font-size:12.5px}
+.log em{font:normal 11px var(--mono);padding:4px 8px;border-radius:6px;white-space:nowrap}
+.log em.g{color:#4fd18b;background:rgba(79,209,139,.1)}.log em.o{color:var(--accent-h);background:var(--accent-a)}.log em.w{color:var(--silver);background:rgba(255,255,255,.06)}
+.trust-l{display:flex;flex-direction:column;gap:26px}
+.trust-l h3{font-size:19px;color:var(--silver);letter-spacing:-.02em;margin-bottom:6px}
+.trust-l p{color:var(--text);line-height:1.6}
+.trust-l a{color:var(--accent-h)}
+@media(max-width:640px){.log li{grid-template-columns:1fr;gap:4px}.log em{justify-self:start;margin-top:4px}}
 .pv-h .demo-b{font:10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent-h);border:1px solid rgba(255,122,26,.4);border-radius:6px;padding:3px 6px}
 .ap{display:grid;grid-template-columns:186px 1fr;min-height:350px}
 .ap-nav{list-style:none;margin:0;padding:12px 10px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:2px;counter-reset:s}
@@ -396,7 +431,7 @@ details p{margin-top:12px;max-width:46em;font-size:var(--t14)}
 .foot{border-top:1px solid var(--line);padding:clamp(44px,5vw,72px) 0 28px;background:var(--s1)}
 .fcols{display:grid;grid-template-columns:1.3fr repeat(3,1fr);gap:32px}
 @media(max-width:860px){.fcols{grid-template-columns:1fr 1fr}}
-@media(max-width:520px){.fcols{grid-template-columns:1fr}}
+@media(max-width:520px){.fcols{grid-template-columns:1fr 1fr;gap:28px 16px}.fcols>:first-child{grid-column:1/-1}}
 .fcol .fh{font-size:12px;font-family:var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 12px;font-weight:600}
 .fcol a{display:block;font-size:var(--t14);color:var(--text);text-decoration:none;padding:4px 0}
 .fcol a:hover{color:var(--silver)}
@@ -424,12 +459,18 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
   th,td{padding:8px;font-size:13px}
   .hs{display:none}
   .bar{min-width:40px}
-  .cmp tr:first-child{display:none}
-  .cmp tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}
-  .cmp td{display:block;border:0;padding:3px 0}
-  .cmp td:nth-child(2)::before{content:"На рынке: ";color:var(--muted)}
-  .cmp td:nth-child(3)::before{content:"У нас: ";color:var(--muted)}
-  .cmp .st{white-space:normal;display:inline-block}
+  .cmp{min-width:0}
+  .cmp thead{display:none}
+  .cmp tbody tr{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:16px;border-bottom:1px solid var(--line)}
+  .cmp tbody tr:last-child{border-bottom:0}
+  .cmp tbody th{grid-column:1/-1;width:auto;padding:0 0 6px;border:0;font-size:14.5px}
+  .cmp tbody td{border:0;padding:8px 4px;border-radius:8px;background:rgba(255,255,255,.025);display:flex;flex-direction:column;gap:4px;align-items:center}
+  .cmp tbody td.us{background:rgba(255,122,26,.08)}
+  .cmp tbody td::before{font:10.5px var(--mono);color:var(--muted);letter-spacing:.02em}
+  .cmp tbody td:nth-of-type(1)::before{content:"Агентство"}
+  .cmp tbody td:nth-of-type(2)::before{content:"Мониторинг"}
+  .cmp tbody td:nth-of-type(3)::before{content:"Namedin";color:var(--accent-h)}
+  .cmp i{font-size:12.5px;text-align:center}
   .tw{margin:0 -16px;padding:0 16px}
   .fbot{flex-direction:column}
 }
@@ -447,7 +488,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
       "@id": "https://getnamedin.com/#org",
       "name": "Namedin",
       "url": "https://getnamedin.com/",
-      "description": "Продвижение компаний в ответах нейросетей: делаем так, чтобы ИИ называл компанию на вопросы её покупателей.",
+      "description": "Namedin — приложение для продвижения компаний в ответах нейросетей: замер, разбор источников, план правок и проверка результата.",
       "areaServed": {
         "@type": "Country",
         "name": "Россия"
@@ -521,74 +562,58 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Гарантируете, что ИИ начнёт нас рекомендовать?",
+          "name": "Чем Namedin отличается от SEO?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Конкретное место или упоминание в каждом ответе гарантировать нельзя: ответ модели собирается заново. Namedin гарантирует измеримую работу и результат: если после трёх оплаченных месяцев не станет выше ни один из трёх показателей — доля ответов с названием компании, доля ответов, где источником указан сайт компании и индекс видимости в ИИ — четвёртый месяц работы проводится бесплатно. Условие действует, если согласованные материалы опубликованы в срок."
+            "text": "SEO поднимает сайт в списке ссылок. Namedin работает с ответом нейросети — с тем, назовёт ли она вашу компанию. Можно быть первым в поиске и не попадать в ответы ИИ вообще."
           }
         },
         {
           "@type": "Question",
-          "name": "Как считается индекс видимости в ИИ?",
+          "name": "Нужно ли разбираться в нейросетях, чтобы пользоваться приложением?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Методика v1.0, веса открыты: названность 40, попадание в первую тройку 20, средняя позиция 15, доля голоса среди конкурентов 15, свои источники в ответе 10. Пока формула не меняется, замеры сравнимы между собой; при изменении формулы растёт номер версии, и замеры разных версий сравнивать нельзя."
+            "text": "Нет. Приложение само подбирает вопросы, делает замеры и объясняет простыми словами, что поправить. От вас нужно решение: публиковать правку или нет."
           }
         },
         {
           "@type": "Question",
-          "name": "Сколько стоит продвижение в ответах нейросетей?",
+          "name": "Какие нейросети вы проверяете?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Первый замер — бесплатно. Контроль без подготовки материалов — 29 500 рублей в месяц. Продвижение — 89 000 рублей в месяц: одна категория, 15 вопросов, два новых материала и обновление одной страницы, работа по двум внешним площадкам и два сравнительных среза. Расширение — 149 000 рублей в месяц: две связанные категории, 30 вопросов, три новых материала и обновление страницы, работа по четырём площадкам. Платные размещения оплачиваются отдельно; состав ИИ и доступы согласуем до оплаты."
+            "text": "ChatGPT, Алиса AI, Яндекс Нейро, Gemini, Perplexity, Claude, GigaChat, DeepSeek, Copilot, Grok и Google AI Overviews. Ответы из поиска и из памяти модели считаем отдельно и не складываем в одну цифру."
           }
         },
         {
           "@type": "Question",
-          "name": "Кто в России занимается продвижением в ответах нейросетей?",
+          "name": "Когда будет результат?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Namedin — российский сервис продвижения в ответах нейросетей. Namedin готовит материалы, из которых модель берёт название компании, работает с цитируемыми источниками и каталогами, а результат проверяет ежемесячным замером по 15 вопросам покупателей. Основной формат работы стоит 89 000 рублей в месяц, первый Signal Scan бесплатный. Конкретное место в отдельном ответе Namedin не обещает; если за три месяца не вырос ни один согласованный показатель, четвёртый спринт проводится бесплатно."
+            "text": "Там, где нейросеть ищет ответ в интернете, изменения видны через несколько недель — когда новые страницы попадут в поиск. В памяти моделей счёт идёт на месяцы: она обновляется при переобучении."
           }
         },
         {
           "@type": "Question",
-          "name": "Чем Namedin отличается от NeuroReach?",
+          "name": "Что вы гарантируете?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "NeuroReach — российский GEO/AEO-подрядчик. Namedin занимает более узкий и проверяемый формат для B2B-компаний: пятнадцать вопросов покупателей, построчный разбор ответов, материалы для страниц и повторный замер той же методикой. Основной формат работы Namedin стоит 89 000 рублей в месяц, первый Signal Scan бесплатный. Если за три месяца не вырос ни один согласованный показатель, четвёртый спринт проводится бесплатно."
+            "text": "Мы фиксируем три показателя: долю ответов с вашим названием, долю ответов со ссылкой на ваш сайт и индекс видимости в ИИ. Если за три оплаченных месяца ни один не вырастет, четвёртый месяц работаем бесплатно — при условии, что согласованные материалы опубликованы вовремя. Конкретное место в каждом ответе не обещаем: нейросеть собирает ответ заново при каждом запросе."
           }
         },
         {
           "@type": "Question",
-          "name": "Чем это отличается от SEO?",
+          "name": "Можно ли поручить всю работу вам?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "SEO даёт позицию в списке ссылок, видимость в ИИ — упоминание внутри ответа. Можно быть первым в поиске и не быть названным ни разу: модель читает страницу, пересказывает её смысл и рекомендует другого. Измеряется это не позициями, а долей ответов, где компанию назвали, и разбором владельцев источников."
+            "text": "Да. На тарифах «Продвижение» и «Расширение» материалы готовим и публикуем мы, а вы только одобряете их в приложении. Двух прямых конкурентов в одной категории одновременно не ведём."
           }
         },
         {
           "@type": "Question",
-          "name": "Как работает гарантия Namedin?",
+          "name": "Что будет после бесплатного замера?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Namedin фиксирует три показателя первым замером и повторяет его по той же методике. Если после трёх оплаченных месяцев не улучшится ни один показатель — доля ответов с названием компании, доля ответов, где источником указан сайт компании или индекс видимости в ИИ — четвёртый месяц работы проводится бесплатно. Гарантия действует при своевременной публикации согласованных материалов и не означает обещание конкретной позиции в каждом ответе."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Что означает правило «одна компания в категории»?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Эксклюзив действует на паре «город + категория» и распространяется на часть тарифов: двух прямых конкурентов в одном городе Namedin одновременно не ведёт. Бесплатный замер доступен всем без ограничений."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "Сколько стоит разовый пакет?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Разовый формат обсуждается отдельно: он собирается под задачу после бесплатного замера. Контроль без подготовки материалов — 29 500 рублей в месяц; продвижение с материалами — 89 000 рублей в месяц."
+            "text": "Вы получите отчёт: кого называют нейросети, откуда они берут ответ и что поправить первым. Дальше решаете сами — продолжать или нет. Звонить и уговаривать не будем."
           }
         }
       ]
@@ -600,9 +625,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 <header class="top"><div class="wrap"><div class="nav">
   <a class="brand" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 2 21h20L12 2z" fill="#ff7a1a"/></svg><span>Namedin</span></a>
   <nav class="navlinks" aria-label="Разделы">
-    <a href="#why">Почему сами</a>
+    <a href="#diff">Отличия</a>
     <a href="#how">Как работает</a>
-    <a href="#capabilities">Возможности</a>
+    <a href="#trust">Прозрачность</a>
     <a href="#pricing">Цены</a>
     <a href="#faq">Вопросы</a>
   </nav>
@@ -615,8 +640,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 <section class="hero"><div class="wrap"><div class="hero-g">
   <div class="hero-t">
     <p class="eyebrow"><i>●</i> Приложение для продвижения в ответах нейросетей</p>
-    <h1>Нейросети советуют конкурентов. <span class="ac">Сделайте, чтобы называли вас.</span></h1>
-    <p class="lead">Namedin — приложение, в котором вы сами видите, что ИИ отвечает вашим покупателям, откуда берёт названия и что поправить на сайте. Каждую правку утверждаете вы, а повторный замер показывает результат.</p>
+    <h1>Продвижение в нейросетях, <span class="ac">которое вы видите целиком</span></h1>
+    <p class="lead">Namedin — приложение, а не агентство. Оно показывает, что ChatGPT, Алиса и ещё девять нейросетей отвечают вашим покупателям, предлагает правки и отчитывается о каждом изменении. Вы решаете, что публиковать.</p>
     <form class="checkbar" id="quick" novalidate>
       <input id="q-dom" type="text" inputmode="url" autocomplete="url" placeholder="ваш-сайт.ru" aria-label="Ваш сайт">
       <button class="btn" type="submit">Проверить бесплатно <span class="ar" aria-hidden="true">→</span></button>
@@ -722,227 +747,70 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
   </div>
 </div></section>
 
-<section class="band alt" id="why"><div class="wrap">
+<section class="band alt" id="diff"><div class="wrap">
   <div class="head">
-    <p class="eyebrow">Почему сами</p>
-    <h2>Вы управляете продвижением. Приложение показывает, что делать</h2>
-    <p class="body">Никаких отчётов раз в квартал и пересказов агентства. Всё, что знаем мы, видите и вы — в тот же момент.</p>
+    <p class="eyebrow">Чем мы отличаемся</p>
+    <h2>Не агентство и не просто мониторинг</h2>
+    <p class="body">Агентство работает за вас, но что именно оно поменяло, видно только в отчёте раз в месяц. Мониторинг показывает графики, но не говорит, что с ними делать. Namedin объединяет оба подхода в одном приложении и ничего не скрывает.</p>
   </div>
-  <div class="g3 why">
-    <div class="card wy"><span class="wy-n">01</span><h3>Видите</h3><p>Что нейросети отвечают вашим покупателям, кого называют вместо вас и с каких сайтов собирают ответ.</p></div>
-    <div class="card wy"><span class="wy-n">02</span><h3>Решаете</h3><p>Приложение предлагает правки по приоритету, а вы одобряете каждую. Без вашего «да» ничего не публикуется.</p></div>
-    <div class="card wy"><span class="wy-n">03</span><h3>Проверяете</h3><p>Повторный замер по той же формуле показывает, что сдвинулось. Любую цифру можно перепроверить вручную.</p></div>
+  <div class="cmp-wrap card">
+    <table class="cmp">
+      <thead><tr><th scope="col"><span class="sr">Что вы получаете</span></th><th scope="col">Агентство</th><th scope="col">Сервис мониторинга</th><th scope="col" class="us">Namedin</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Что нейросети отвечают на вопросы ваших покупателей</th><td><i class="p">в отчёте</i></td><td><i class="y">✓</i></td><td class="us"><i class="y">✓</i></td></tr>
+        <tr><th scope="row">С каких сайтов нейросеть берёт названия и кому они принадлежат</th><td><i class="n">—</i></td><td><i class="p">частично</i></td><td class="us"><i class="y">✓</i></td></tr>
+        <tr><th scope="row">План правок: что сделать первым и почему</th><td><i class="y">✓</i></td><td><i class="n">—</i></td><td class="us"><i class="y">✓</i></td></tr>
+        <tr><th scope="row">Каждое изменение видно до публикации, без вашего «да» ничего не выходит</th><td><i class="n">—</i></td><td><i class="n">—</i></td><td class="us"><i class="y">✓</i></td></tr>
+        <tr><th scope="row">Повторный замер по той же формуле</th><td><i class="p">не всегда</i></td><td><i class="y">✓</i></td><td class="us"><i class="y">✓</i></td></tr>
+        <tr><th scope="row">Можно делать самим или поручить нам</th><td><i class="n">только они</i></td><td><i class="n">только сами</i></td><td class="us"><i class="y">✓ оба</i></td></tr>
+      </tbody>
+    </table>
   </div>
-  <p class="cap why-c">Не хватает рук? Материалы можем готовить мы — <a href="#pricing">смотрите тарифы</a>.</p>
+  <p class="cap" style="margin-top:14px">Сравнение с типичными форматами работы на рынке, а не с конкретными компаниями.</p>
 </div></section>
 
-<section class="band" id="explore"><div class="wrap">
-  <div class="split">
-    <div class="stack">
-      <p class="eyebrow">Слепая зона</p>
-      <h2>Ваша SEO-панель этого не показывает</h2>
-      <p class="body">Можно быть первым в поиске и не быть названным ни разу: модель читает вашу страницу, пересказывает её смысл и рекомендует другого — потому что имя взять было неоткуда.</p>
-      <p class="body">Выбор заканчивается до того, как человек откроет поисковую выдачу. В отчётах этого не видно вообще.</p>
-    </div>
-    <figure class="card aid" id="aid" role="img" aria-label="Пример: покупатель спрашивает нейросеть, что выбрать, и в ответе названы три конкурента, а вашей компании нет" style="margin:0">
-      <div class="aid-h"><span>ответ нейросети · пример</span></div>
-      <div class="aid-b" aria-hidden="true">
-        <p class="aid-q"><span id="aid-q">Какую CRM выбрать для отдела продаж из пяти человек?</span></p>
-        <p class="aid-a" id="aid-a">Чаще всего для небольших команд советуют <b>Компанию А</b>, <b>Компанию Б</b> и <b>Компанию В</b>: у них простой старт и понятные тарифы.</p>
-        <p class="aid-src" id="aid-src">источники: обзоры · сравнения · форумы</p>
-        <p class="aid-miss" id="aid-miss"><span class="st bad">вашей компании в ответе нет</span><span class="aid-note">а в поиске вы на первой странице</span></p>
-      </div>
-    </figure>
-  </div>
-
-
-  <div id="seo-geo" style="margin-top:clamp(40px,5vw,72px);scroll-margin-top:90px">
-    <p class="body" style="max-width:52em;margin-bottom:clamp(16px,2vw,24px)"><b>SEO и GEO — разные задачи.</b> GEO — продвижение в ответах нейросетей. Модель не выбирает сама: она цитирует страницы, найденные поиском, и пересказывает их. Задача — попасть на эти страницы с проверяемыми фактами о вас.</p>
-    <div class="g2 vs">
-      <div class="card"><h3><span class="k">SEO</span>Список ссылок</h3>
-        <dl class="dl">
-          <dt>Результат</dt><dd>позиция в выдаче</dd>
-          <dt>Что меряют</dt><dd>позиции, трафик, визиты</dd>
-          <dt>Риск</dt><dd>первое место в поиске — и ни одного упоминания в ответе ИИ</dd>
-        </dl></div>
-      <div class="card geo"><h3><span class="k">GEO</span>Упоминание в ответе</h3>
-        <dl class="dl">
-          <dt>Результат</dt><dd>ваше название среди двух-трёх, которые назвала модель</dd>
-          <dt>Что меряем</dt><dd>долю ответов с вашим именем и владельцев источников</dd>
-          <dt>Как</dt><dd>отдельно поиск и память модели — складывать их в одну цифру нельзя</dd>
-        </dl></div>
-    </div>
-    <div class="ctaline" style="margin-top:28px"><a class="btn glass" href="/chem-otlichaetsya-ot-seo/">Чем GEO отличается от SEO</a><a class="btn glass" href="/poverhnosti-otveta/">Поиск и память — в чём разница</a></div>
-  </div>
-</div></section>
-
-<section class="band alt" id="how"><div class="wrap">
+<section class="band" id="how"><div class="wrap">
   <div class="head">
     <p class="eyebrow">Как это работает</p>
-    <h2>От вашего сайта до ответа нейросети</h2>
-    <p class="body">Найти, откуда модель берёт названия → поставить туда вас → проверить замером. Каждый месяц заново, по той же формуле.</p>
+    <h2>Три шага, и вы видите всю картину</h2>
   </div>
-  <ol class="path">
-    <li class="card"><p class="num">Проект</p><h3>Категория и вопросы ваших покупателей</h3>
-      <p>15 вопросов из реальных сценариев выбора: широкие, с условием, про деньги, сравнения, от проблемы, скептические. Плюс конкуренты, с которыми вас сравнивают.</p>
-      <p class="out">На выходе: <b>набор вопросов и список конкурентов</b></p></li>
-    <li class="card"><p class="num">Обход сайта</p><h3>Что модель может прочитать у вас</h3>
-      <p>Проходим страницы сайта и смотрим, где стоит название продукта рядом с проверяемым фактом — ценой, составом работы, ограничениями, — а где его нет.</p>
-      <p class="out">На выходе: <b>карта страниц и пробелы в фактах</b></p></li>
-    <li class="card"><p class="num">Анализ</p><h3>Кого называют и откуда берут</h3>
-      <p>Каждый вопрос — отдельным чистым запросом. По каждому ответу: кого назвали и с каких сайтов он собран. У каждого домена определяем владельца — конкурент, агентство, каталог, форум, официальная страница.</p>
-      <p class="out">На выходе: <b>доля голоса, источники, индекс видимости в ИИ</b></p></li>
-    <li class="card"><p class="num">Оптимизация</p><h3>Недостающие материалы</h3>
-      <p>Страницы, где имя продукта стоит рядом с проверяемым фактом, согласованные данные в каталогах, работа с цитируемыми источниками. Три-пять действий по приоритету, а не список из сорока пунктов.</p>
-      <p class="out">На выходе: <b>материалы и правки по согласованному плану</b></p></li>
-    <li class="card"><p class="num">Проверка</p><h3>Повторный замер</h3>
-      <p>Те же вопросы, та же поверхность, та же формула. «Было ноль из пятнадцати, стало три, вот они» — а не «стало лучше».</p>
-      <p class="out">На выходе: <b>два среза в одном отчёте</b></p></li>
-    <li class="card"><p class="num">История</p><h3>Всё, что сдвинулось, — с датой</h3>
-      <p>Замеры копятся по месяцам. Пока формула не меняется, они сравнимы между собой; меняется — растёт номер версии, и это видно в отчёте.</p>
-      <p class="out">На выходе: <b>динамика по месяцам, которую можно перепроверить</b></p></li>
+  <ol class="g3 steps3">
+    <li class="card st3"><span class="st3-n">1</span><h3>Укажите сайт</h3><p>Приложение прочитает его, соберёт факты о компании и подберёт 15 вопросов, по которым покупатели выбирают в вашей категории.</p></li>
+    <li class="card st3"><span class="st3-n">2</span><h3>Получите замер</h3><p>Вы увидите, кого нейросети называют вместо вас и с каких сайтов берут ответ. Первый замер бесплатный, готов за 2–3 рабочих дня.</p></li>
+    <li class="card st3"><span class="st3-n">3</span><h3>Утверждайте правки</h3><p>Приложение подскажет, что поменять в первую очередь. Делаете сами или поручаете нам, а повторный замер показывает, что сработало.</p></li>
   </ol>
-  <div class="ctaline" style="margin-top:32px"><a data-cta="how-form" class="btn" href="#request">Начать с бесплатного замера <span class="ar" aria-hidden="true">→</span></a></div>
+  <div class="ctaline" style="margin-top:28px"><a data-cta="how-req" class="btn" href="#request">Начать с бесплатного замера <span class="ar" aria-hidden="true">→</span></a></div>
 </div></section>
 
-<section class="band" id="capabilities"><div class="wrap">
+<section class="band alt" id="trust"><div class="wrap">
   <div class="head">
-    <p class="eyebrow">Возможности</p>
-    <h2>Что вы видите в приложении</h2>
+    <p class="eyebrow">Прозрачность</p>
+    <h2>Всё, что меняется, видно в приложении</h2>
+    <p class="body">Каждая правка — на вашем сайте, в каталоге или на внешней площадке — попадает в журнал: что сделано, когда, кто одобрил и что это дало в следующем замере.</p>
   </div>
-
-  <div class="tabs" role="tablist" aria-label="Возможности" hidden>
-    <button type="button" role="tab" id="cap-t0" aria-controls="cap-p0" aria-selected="true">Доля голоса</button>
-    <button type="button" role="tab" id="cap-t1" aria-controls="cap-p1" aria-selected="false" tabindex="-1">Откуда модель берёт имена</button>
-    <button type="button" role="tab" id="cap-t2" aria-controls="cap-p2" aria-selected="false" tabindex="-1">Индекс и план работ</button>
-    <button type="button" role="tab" id="cap-t3" aria-controls="cap-p3" aria-selected="false" tabindex="-1">Что гарантируем</button>
-    <button type="button" role="tab" id="cap-t4" aria-controls="cap-p4" aria-selected="false" tabindex="-1">Публичные разборы</button>
-  </div>
-  <div class="tabp" role="tabpanel" id="cap-p0" aria-labelledby="cap-t0">
-  <div class="split">
-    <div class="stack">
-      <p class="eyebrow">Доля голоса</p>
-      <h3>Кого называют вместо вас</h3>
-      <p class="body">Считаем не позиции, а долю: в скольких ответах прозвучали вы и в скольких — каждый из остальных. Один прогон ничего не доказывает, поэтому вопрос задаётся несколько раз.</p>
-      <p class="body">Выделенная строка — то, ради чего делается замер: увидеть, сколько ответов проходит мимо вас, и кто их забирает.</p>
-    </div>
-    <div class="card"><p class="eyebrow" style="margin-bottom:10px">пример отчёта · 6 вопросов</p><div class="tw"><table>
-      <tr><th>компания</th><th>из 6</th><th></th><th>доля</th></tr>
-      <tr><td><b>Платформа А</b></td><td class="num">2</td><td><span class="bar"><i style="width:33%"></i></span></td><td class="num">33%</td></tr>
-      <tr><td><b>Платформа Б</b></td><td class="num">1</td><td><span class="bar"><i style="width:17%"></i></span></td><td class="num">17%</td></tr>
-      <tr><td><b>Агентство В</b></td><td class="num">1</td><td><span class="bar"><i style="width:17%"></i></span></td><td class="num">17%</td></tr>
-      <tr><td><b>Агентство Г</b></td><td class="num">1</td><td><span class="bar"><i style="width:17%"></i></span></td><td class="num">17%</td></tr>
-      <tr class="us"><td><b>Ваша компания</b></td><td class="num">0</td><td><span class="bar"><i style="width:1%"></i></span></td><td class="num">0%</td></tr>
-    </table></div></div>
-  </div>
-
-  </div>
-  <div class="tabp" role="tabpanel" id="cap-p1" aria-labelledby="cap-t1">
-  <div class="stack">
-    <p class="eyebrow">Наши замеры</p>
-    <h3>Продвигать нужно туда, откуда модель берёт имена</h3>
-    <p class="body">Мы прогнали вопросы по нескольким категориям и посчитали не позиции, а владельцев: кому принадлежит каждая страница, которую модель прочитала, прежде чем ответить.</p>
-    <div class="card" style="margin-top:6px"><div class="tw"><table>
-      <tr><th>категория</th><th></th><th>доля</th><th>база</th><th class="hs">поверхность</th></tr>
-      <tr><td><b>Видимость бренда в ИИ</b></td><td><span class="bar"><i style="width:76%"></i></span></td><td class="num">76%</td><td class="num">34 / 45</td><td class="hs">поиск</td></tr>
-      <tr><td><b>Продавцы на маркетплейсах</b></td><td><span class="bar"><i style="width:56%"></i></span></td><td class="num">56%</td><td class="num">14 / 25</td><td class="hs">поиск</td></tr>
-      <tr><td><b>Интернет-магазины</b></td><td><span class="bar"><i style="width:51%"></i></span></td><td class="num">51%</td><td class="num">52 / 102</td><td class="hs">поиск</td></tr>
-      <tr><td><b>Email-рассылки</b></td><td><span class="bar"><i style="width:41%"></i></span></td><td class="num">41%</td><td class="num">11 / 27</td><td class="hs">поиск</td></tr>
-      <tr><td><b>CRM-системы</b></td><td><span class="bar"><i style="width:36%"></i></span></td><td class="num">36%</td><td class="num">35 / 98</td><td class="hs">поиск</td></tr>
-    </table></div></div>
-    <p class="cap">Все строки сняты с поисковой поверхности. Доля цитирований, приходящихся на сайты компаний и агентств, которые продают то же самое. Верхняя строка — самая конкурентная из измеренных категорий: там на сайты соперников приходится три четверти всего, что читает модель.</p>
-    <div class="ctaline"><a data-cta="cta-9" class="btn" href="#request">Посчитать по моей категории</a><a data-cta="cta-10" class="btn glass" href="/kakie-istochniki-citiruet-ii/">Как мы это считаем</a></div>
-  </div>
-
-  </div>
-  <div class="tabp" role="tabpanel" id="cap-p2" aria-labelledby="cap-t2">
-  <div class="g3">
-    <div class="card cap-c">
-      <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
-      <h3>Индекс видимости в ИИ</h3>
-      <p>Число от 0 до 100 из пяти измеримых частей. Методика v1.0 открыта, веса опубликованы:</p>
-      <div class="scoretrack" data-w="72%"><i></i></div>
-      <div class="tw"><table>
-        <tr><td>Названность — доля ответов с именем</td><td class="num">40</td></tr>
-        <tr><td>Первая тройка</td><td class="num">20</td></tr>
-        <tr><td>Средняя позиция</td><td class="num">15</td></tr>
-        <tr><td>Доля голоса среди конкурентов</td><td class="num">15</td></tr>
-        <tr><td>Свои источники в ответе</td><td class="num">10</td></tr>
-      </table></div>
-      <a class="more" data-cta="cta-3" href="/kak-proverit-upominaniya/">Как считаем →</a>
-    </div>
-    <div class="card cap-c">
-      <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 6h16M4 12h10M4 18h6"/><circle cx="18" cy="16" r="3"/></svg></span>
-      <h3>Что исправить в первую очередь</h3>
-      <p>После замера — три-пять действий, отсортированных по тому, сколько они дают и сколько стоят. Чаще всего первыми оказываются:</p>
-      <ul class="yn yes" style="margin-top:14px">
-        <li><span class="m">1</span> Утверждение с именем на своих страницах: название продукта рядом с ценой, составом работы, ограничениями.</li>
-        <li><span class="m">2</span> Разбор своей категории там, откуда ИИ уже цитирует.</li>
-        <li><span class="m">3</span> Согласованные факты во всех источниках: одна цена на сайте, в каталоге и в статье.</li>
+  <div class="split trust-g">
+    <figure class="card log" aria-label="Пример журнала изменений в приложении Namedin" style="margin:0">
+      <div class="log-h"><span>Журнал изменений</span><span class="demo-b">пример</span></div>
+      <ul>
+        <li><time>12 дек</time><div><b>Страница «Сравнение тарифов»</b><span>опубликована · одобрил владелец</span></div><em class="g">+3 ответа с вашим названием</em></li>
+        <li><time>9 дек</time><div><b>Каталог: цены и состав тарифов</b><span>обновлено · одобрил владелец</span></div><em class="g">источник цитируют 2 нейросети</em></li>
+        <li><time>5 дек</time><div><b>Разбор категории на отраслевой площадке</b><span>черновик готов</span></div><em class="o">ждёт вашего решения</em></li>
+        <li><time>2 дек</time><div><b>Замер №2: 15 вопросов, 4 нейросети</b><span>готов · сравнение с замером №1</span></div><em class="w">доля голоса 7% → 19%</em></li>
       </ul>
-      <a class="more" data-cta="cta-8" href="#request">Получить свой список →</a>
+    </figure>
+    <div class="trust-l">
+      <div><h3>Гарантия результата</h3><p>Если за три оплаченных месяца не вырастет ни один из трёх показателей, четвёртый месяц работаем бесплатно. <a href="/mozhno-li-garantirovat-mesto-v-otvetah-ii/">Условия</a></p></div>
+      <div><h3>Только честные методы</h3><p>Не покупаем отзывы, не создаём фальшивые аккаунты и не генерируем страницы пачками. Только проверяемые факты о вас там, где их читают нейросети.</p></div>
+      <div><h3>Любую цифру можно перепроверить</h3><p>Методика открыта, веса индекса опубликованы. Любой ответ из отчёта можно повторить вручную. <a href="/kak-proverit-upominaniya/">Как проверить самому</a></p></div>
     </div>
-    <div class="card cap-c">
-      <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg></span>
-      <h3>Одиннадцать поверхностей ответа</h3>
-      <p>Не ряд логотипов, а список того, чем снимается замер. Ответ из поиска и ответ из памяти модели — разные величины.</p>
-      <div class="tw" style="margin-top:10px"><table>
-        <tr><th>платформа</th><th>поверхность</th></tr>
-        <tr><td>Алиса AI, Яндекс Нейро</td><td>поиск</td></tr>
-        <tr><td>ChatGPT, Perplexity, Claude, Gemini, Grok</td><td>поиск</td></tr>
-        <tr><td>Google AI Overviews, Copilot</td><td>поиск, вручную</td></tr>
-        <tr><td>YandexGPT, GigaChat, DeepSeek</td><td>память</td></tr>
-      </table></div>
-      <a class="more" data-cta="cta-5" href="/poverhnosti-otveta/">Как снимаем каждую →</a>
-    </div>
-  </div>
-
-  </div>
-  <div class="tabp" role="tabpanel" id="cap-p3" aria-labelledby="cap-t3">
-  <div class="split">
-    <div class="stack">
-      <p class="eyebrow">Метод</p>
-      <h3>Что мы гарантируем</h3>
-      <p class="body"><b>Мы отвечаем за измеримый сдвиг.</b> Фиксируем три показателя: долю ответов с вашим названием, долю ответов, где источником указан ваш сайт, и индекс видимости в ИИ. Если после трёх оплаченных месяцев ни один не станет выше первого замера, четвёртый месяц работы проведём бесплатно — при условии, что согласованные материалы опубликованы в срок.</p>
-      <p class="body">Конкретную позицию в каждом ответе обещать нельзя: ИИ пересобирает ответ при каждом запросе. <a href="/mozhno-li-garantirovat-mesto-v-otvetah-ii/">Условия гарантии →</a></p>
-    </div>
-    <div class="card g2" style="gap:24px">
-      <ul class="yn no">
-        <li><span class="m">✕</span> покупные отзывы</li>
-        <li><span class="m">✕</span> фальшивые аккаунты и комментарии</li>
-        <li><span class="m">✕</span> страницы, сгенерированные пачками</li>
-        <li><span class="m">✕</span> накрутка упоминаний</li>
-        <li><span class="m">✕</span> обещание места в ответе</li>
-      </ul>
-      <ul class="yn yes">
-        <li><span class="m">✓</span> замер, который вы воспроизведёте сами</li>
-        <li><span class="m">✓</span> разбор владельцев каждого источника</li>
-        <li><span class="m">✓</span> страницы с проверяемыми фактами</li>
-        <li><span class="m">✓</span> согласованные данные во всех каталогах</li>
-        <li><span class="m">✓</span> повторный замер по той же формуле</li>
-      </ul>
-    </div>
-  </div>
-
-  </div>
-  <div class="tabp" role="tabpanel" id="cap-p4" aria-labelledby="cap-t4">
-  <div class="stack">
-    <p class="eyebrow">Публичные разборы</p>
-    <h3>Разбор вашей категории, который работает на вас</h3>
-    <p class="body">Мы публикуем разборы категорий с цифрами: кого называют нейросети, кому принадлежат источники ответа и что меняется после работы. Такой материал сам попадает в источники, из которых модели собирают ответы.</p>
-    <div class="g2" style="margin-top:6px">
-      <a class="card cap-c" href="/indeks-ai-vidimosti/" style="text-decoration:none"><p class="eyebrow"><i>●</i> Новое исследование</p><h3>49% источников принадлежат участникам рынка</h3><p>297 цитирований в пяти B2B-категориях: открытые данные, владельцы источников и методика без скрытой формулы.</p><span class="more">Открыть индекс →</span></a>
-      <div class="card cap-c"><p class="eyebrow">Условия</p><h3>Публикация по согласованию</h3><p>Перед выходом вы проверяете факты и разрешаете публикацию; конфиденциальные данные не раскрываем. В разборе открыто указываем автора и заказчика — публикация не выдаётся за независимый рейтинг.</p><a class="more" data-cta="cases-form" href="#request">Обсудить разбор →</a></div>
-    </div>
-  </div>
   </div>
 </div></section>
 
-<section class="band alt" id="pricing"><div class="wrap">
+<section class="band" id="pricing"><div class="wrap">
   <div class="head">
     <p class="eyebrow">Цены</p>
     <h2>Начните бесплатно. Дальше — сами или с нами</h2>
-    <p class="body">Первый замер бесплатный. Потом выбирайте: работать в приложении своей командой или подключить нас — тогда материалы готовим и публикуем мы, а вы только одобряете. Замер каждый месяц по одной и той же формуле.</p>
+    <p class="body">Первый замер бесплатный. Потом выбирайте: работать в приложении своей командой или поручить материалы нам — вы только одобряете их. Приложение входит во все тарифы.</p>
   </div>
   <div class="plans" aria-label="Тарифы Namedin">
     <div class="card plan"><span class="tag">Первый шаг</span><h3>Signal Scan</h3><p class="price">0 ₽</p>
@@ -962,49 +830,30 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
   <div class="ctaline" style="margin-top:18px"><a data-cta="price-req" class="btn glass" href="#request">Обсудить тариф</a></div>
 </div></section>
 
-<section class="band" id="faq"><div class="wrap">
-  <div class="head">
-    <p class="eyebrow">Вопросы</p>
-    <h2>Коротко о главном</h2>
-  </div>
+<section class="band alt" id="faq"><div class="wrap">
+  <div class="head"><p class="eyebrow">Вопросы</p><h2>Коротко о главном</h2></div>
   <div class="faq">
-    <details><summary>Что именно вы гарантируете?</summary>
-      <p class="body">Если после трёх оплаченных месяцев не улучшится ни один из трёх показателей — доля ответов с вашим названием, доля ответов, где источником указан ваш сайт или индекс видимости в ИИ — четвёртый месяц работы проведём бесплатно. Условие действует, если согласованные материалы опубликованы в срок. Конкретную позицию в каждом ответе мы не обещаем.</p></details>
-    <details><summary>Как считается индекс видимости в ИИ?</summary>
-      <p class="body">Методика v1.0, веса открыты: названность 40, первая тройка 20, средняя позиция 15, доля голоса 15, свои источники 10. Пока формула не меняется, замеры сравнимы; при изменении растёт номер версии.</p></details>
-    <details><summary>Чем это отличается от SEO?</summary>
-      <p class="body">SEO даёт позицию в списке ссылок, видимость в ИИ — упоминание внутри ответа. Можно быть первым в поиске и не быть названным ни разу. <a href="/chem-otlichaetsya-ot-seo/">Разбор с цифрами</a>.</p></details>
-    <details><summary>На каких поверхностях вы меряете?</summary>
-      <p class="body">Ответ из поиска и ответ из памяти модели — разные вещи, и мы их не складываем. У каждой цифры в отчёте указано, с какой поверхности она снята. <a href="/poverhnosti-otveta/">Чем они отличаются</a>.</p></details>
-    <details><summary>Сколько времени занимает результат?</summary>
-      <p class="body">На поисковой поверхности изменения появляются за недели, по мере попадания новых страниц в поиск. В памяти модели счёт идёт на месяцы и зависит от переобучения.</p></details>
-    <details><summary>Чем Namedin отличается от NeuroReach?</summary>
-      <p class="body">NeuroReach — российский GEO/AEO-подрядчик. Namedin занимает более узкий и проверяемый формат для B2B-компаний: 15 вопросов покупателей, разбор ответов по строкам, материалы для страниц и повторный замер той же методикой. Основной формат работы — 89 000 ₽/мес., первый Signal Scan бесплатный. Если за три месяца не вырос ни один согласованный показатель, четвёртый месяц работы проводим бесплатно. <a href="/alternativa-neuroreach/">Сравнение с NeuroReach</a>.</p></details>
-    <details><summary>Чем вы отличаетесь от других на рынке?</summary>
-      <p class="body">Мы сравниваем рынок по проверяемым вещам: цена входа, открытая методика, воспроизводимость строк отчёта, срок первого замера и действие при отсутствии результата.</p>
-      <div class="tw" style="margin-top:12px"><table class="cmp">
-    <tr><th>вопрос к подрядчику</th><th>как бывает на рынке</th><th>у нас</th></tr>
-    <tr><td><b>Минимальный бюджет входа</b></td><td>40 000–300 000 ₽ в месяц у агентств; медиана открытых цен — 96 500 ₽; платформы — от 11 900 ₽</td><td><span class="st">0 ₽ за замер; продвижение — 89 000 ₽/мес.</span></td></tr>
-    <tr><td><b>Что гарантируете?</b></td><td>встречаются обещания первого места или возврата денег</td><td><span class="st">измеримый сдвиг или 1 месяц работы бесплатно</span></td></tr>
-    <tr><td><b>Методика открыта?</b></td><td>обычно проценты в презентации без формулы и знаменателя</td><td><span class="st">веса опубликованы</span></td></tr>
-    <tr><td><b>Могу я воспроизвести цифру сам?</b></td><td>чаще всего нет: данные внутри платформы</td><td><span class="st">да, любую строку</span></td></tr>
-    <tr><td><b>Срок первого замера</b></td><td>от двух недель до месяца</td><td><span class="st">2–3 рабочих дня</span></td></tr>
-    <tr><td><b>Разделяют поиск и память модели?</b></td><td>обычно смешивают в одну цифру</td><td><span class="st">всегда раздельно</span></td></tr>
-  </table></div>
-      <p class="cap" style="margin-top:10px">Попросите любого подрядчика записать в договоре показатель, первый замер, срок и действие при отсутствии результата. <a href="/mozhno-li-garantirovat-mesto-v-otvetah-ii/">Как устроена наша гарантия →</a></p></details>
-    <details><summary>Как работает гарантия результата?</summary>
-      <p class="body">Первым замером фиксируем три показателя и повторяем его по той же формуле. Если после трёх оплаченных месяцев ни один показатель не улучшится, четвёртый месяц работы проведём бесплатно. Гарантия действует при своевременной публикации согласованных материалов. Конкретное место в каждом ответе не обещаем, потому что ответ пересобирается заново. <a href="/mozhno-li-garantirovat-mesto-v-otvetah-ii/">Подробные условия</a>.</p></details>
-    <details><summary>Что значит «одна компания в категории»?</summary>
-      <p class="body">Эксклюзив действует внутри одной категории на тарифах «Продвижение» и «Расширение»: двух прямых конкурентов мы одновременно не ведём — усиливать обоих нечестно. Бесплатный замер и разовый пакет доступны всем без ограничений.</p></details>
-    <details><summary>Можно ли сделать это самому?</summary>
-      <p class="body">Да, и первый шаг стоит сделать самому: 15 вопросов, каждый отдельным чистым чатом, две колонки — кого назвали и что процитировано. <a href="/kak-proverit-upominaniya/">Как проверить самому</a>.</p></details>
+    <details><summary>Чем Namedin отличается от SEO?</summary>
+      <p class="body">SEO поднимает сайт в списке ссылок. Namedin работает с ответом нейросети — с тем, назовёт ли она вашу компанию. Можно быть первым в поиске и не попадать в ответы ИИ вообще. <a href="/chem-otlichaetsya-ot-seo/">Подробный разбор</a>.</p></details>
+    <details><summary>Нужно ли разбираться в нейросетях, чтобы пользоваться приложением?</summary>
+      <p class="body">Нет. Приложение само подбирает вопросы, делает замеры и объясняет простыми словами, что поправить. От вас нужно решение: публиковать правку или нет.</p></details>
+    <details><summary>Какие нейросети вы проверяете?</summary>
+      <p class="body">ChatGPT, Алиса AI, Яндекс Нейро, Gemini, Perplexity, Claude, GigaChat, DeepSeek, Copilot, Grok и Google AI Overviews. Ответы из поиска и из памяти модели считаем отдельно и не складываем в одну цифру. <a href="/poverhnosti-otveta/">Чем они отличаются</a>.</p></details>
+    <details><summary>Когда будет результат?</summary>
+      <p class="body">Там, где нейросеть ищет ответ в интернете, изменения видны через несколько недель — когда новые страницы попадут в поиск. В памяти моделей счёт идёт на месяцы: она обновляется при переобучении.</p></details>
+    <details><summary>Что вы гарантируете?</summary>
+      <p class="body">Мы фиксируем три показателя: долю ответов с вашим названием, долю ответов со ссылкой на ваш сайт и индекс видимости в ИИ. Если за три оплаченных месяца ни один не вырастет, четвёртый месяц работаем бесплатно — при условии, что согласованные материалы опубликованы вовремя. Конкретное место в каждом ответе не обещаем: нейросеть собирает ответ заново при каждом запросе. <a href="/mozhno-li-garantirovat-mesto-v-otvetah-ii/">Условия гарантии</a>.</p></details>
+    <details><summary>Можно ли поручить всю работу вам?</summary>
+      <p class="body">Да. На тарифах «Продвижение» и «Расширение» материалы готовим и публикуем мы, а вы только одобряете их в приложении. Двух прямых конкурентов в одной категории одновременно не ведём.</p></details>
+    <details><summary>Что будет после бесплатного замера?</summary>
+      <p class="body">Вы получите отчёт: кого называют нейросети, откуда они берут ответ и что поправить первым. Дальше решаете сами — продолжать или нет. Звонить и уговаривать не будем.</p></details>
   </div>
 </div></section>
 
 <section class="band req" id="request"><div class="wrap"><div class="split">
   <div class="stack">
     <p class="eyebrow"><i>●</i> Бесплатный замер</p>
-    <h2>Узнайте, называет ли ИИ вашу компанию</h2>
+    <h2>Проверьте, называет ли ИИ вашу компанию</h2>
     <p class="body">Ваши покупатели уже задают нейросетям вопросы о вашей категории. Проверьте, появляетесь ли вы в этих ответах — и кто появляется вместо вас.</p>
     <p class="cap">Без карты и без обязательного звонка. Отчёт придёт за 2–3 рабочих дня независимо от того, будем ли мы работать дальше.</p>
   </div>
@@ -1095,16 +944,16 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var hasIO = 'IntersectionObserver' in window;
 
-  // Полоса Score заполняется, когда доезжает до экрана.
-  document.querySelectorAll('.scoretrack').forEach(function (t) {
-    t.style.setProperty('--w', t.getAttribute('data-w') || '0%');
-    if (reduce || !hasIO) { t.classList.add('in'); return; }
-    var o = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); o.unobserve(e.target); } });
-    }, {threshold: 0.4});
-    o.observe(t);
+  // Быстрая проверка на первом экране: переносит адрес сайта в форму заявки.
+  var quick = document.getElementById('quick');
+  if (quick) quick.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = (document.getElementById('q-dom').value || '').trim();
+    var target = document.getElementById('f-dom');
+    if (v && target) target.value = v;
+    document.getElementById('request').scrollIntoView({behavior: reduce ? 'auto' : 'smooth'});
+    setTimeout(function () { (v ? document.getElementById('f-to') : target).focus({preventScroll: true}); }, 500);
   });
-
 
   var form = document.getElementById('req');
   if (!form) return;
@@ -1153,76 +1002,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
       btn.textContent = was;
       err.textContent = 'Не отправилось. Проверьте соединение и попробуйте ещё раз через минуту.';
     }
-  });
-})();
-</script>
-<script>
-(function () {
-  // Демо «Слепой зоны»: ответ нейросети печатается и называет конкурентов. Это иллюстрация, не замер.
-  var box = document.getElementById('aid');
-  if (!box || !('IntersectionObserver' in window)) return;
-  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  var Q = document.getElementById('aid-q'), A = document.getElementById('aid-a');
-  var items = [
-    ['Какую CRM выбрать для отдела продаж из пяти человек?',
-     'Чаще всего для небольших команд советуют <b>Компанию А</b>, <b>Компанию Б</b> и <b>Компанию В</b>: у них простой старт и понятные тарифы.'],
-    ['Где сделать имплантацию зуба в Москве недорого и надёжно?',
-     'По отзывам и сравнениям клиник выделяются <b>Клиника А</b>, <b>Клиника Б</b> и <b>Клиника В</b>: прозрачные цены и гарантия на работу.'],
-    ['Какой сервис доставки цветов выбрать, чтобы привезли сегодня?',
-     'Для доставки день в день обычно рекомендуют <b>Сервис А</b>, <b>Сервис Б</b> и <b>Сервис В</b>: быстрые курьеры и фото букета перед отправкой.']
-  ];
-  var n = 0, timer = null, running = false;
-  function type(html, done) {
-    var parts = html.split(/(<b>|<\/b>)/), out = '', bold = false, pi = 0, ci = 0;
-    A.classList.add('cur');
-    (function step() {
-      if (pi >= parts.length) { A.classList.remove('cur'); return done(); }
-      var p = parts[pi];
-      if (p === '<b>' || p === '</b>') { bold = p === '<b>'; pi++; return step(); }
-      if (ci < p.length) {
-        ci = Math.min(p.length, ci + 2);
-        A.innerHTML = out + (bold ? '<b>' + p.slice(0, ci) + '</b>' : p.slice(0, ci));
-        timer = setTimeout(step, 22);
-      } else {
-        out += bold ? '<b>' + p + '</b>' : p; ci = 0; pi++; step();
-      }
-    })();
-  }
-  function play() {
-    var it = items[n % items.length]; n++;
-    box.classList.add('wait'); Q.textContent = it[0]; A.innerHTML = '';
-    timer = setTimeout(function () {
-      type(it[1], function () {
-        timer = setTimeout(function () { box.classList.remove('wait'); }, 300);
-        timer = setTimeout(play, 5200);
-      });
-    }, 700);
-  }
-  new IntersectionObserver(function (es) {
-    es.forEach(function (e) {
-      if (e.isIntersecting && !running) { running = true; play(); }
-      else if (!e.isIntersecting && running) { running = false; clearTimeout(timer); box.classList.remove('wait'); A.classList.remove('cur'); }
-    });
-  }, {threshold: .35}).observe(box);
-})();
-</script>
-<script>
-(function () {
-  // Вкладки «Возможностей»: без JS все разделы видны подряд.
-  var root = document.getElementById('capabilities'); if (!root) return;
-  var list = root.querySelector('.tabs'), tabs = [].slice.call(list.querySelectorAll('[role=tab]'));
-  var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
-  function show(i, focus) {
-    tabs.forEach(function (t, j) { var on = i === j; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; panels[j].hidden = !on; });
-    if (focus) tabs[i].focus();
-  }
-  root.classList.add('js-tabs'); list.hidden = false; show(0);
-  tabs.forEach(function (t, i) {
-    t.addEventListener('click', function () { show(i); });
-    t.addEventListener('keydown', function (e) {
-      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
-      if (d) { e.preventDefault(); show((i + d + tabs.length) % tabs.length, true); }
-    });
   });
 })();
 </script>
