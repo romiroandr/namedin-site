@@ -179,6 +179,14 @@ tr.us td b{color:var(--accent-h)}
 .aid .cur::after{content:"▍";color:var(--accent);animation:aidb 1s steps(1) infinite}
 @keyframes aidb{50%{opacity:0}}
 .aid.wait .aid-src,.aid.wait .aid-miss{opacity:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 clamp(24px,3vw,36px);padding:5px;border:1px solid var(--line);border-radius:14px;background:var(--s1);width:max-content;max-width:100%}
+.tabs button{cursor:pointer;border:0;background:none;color:var(--muted);font:500 var(--t14) var(--font);padding:9px 14px;border-radius:10px;transition:background .2s,color .2s}
+.tabs button:hover{color:var(--silver)}
+.tabs button[aria-selected="true"]{background:var(--s3);color:var(--silver);box-shadow:inset 0 0 0 1px var(--line2)}
+.tabp+.tabp{margin-top:clamp(48px,6vw,80px)}
+.js-tabs .tabp{margin-top:0!important}
+.js-tabs .tabp[hidden]{display:none}
+@media(max-width:640px){.tabs{width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.tabs button{white-space:nowrap}}
 .st{font:11px var(--mono);letter-spacing:.04em;padding:4px 8px;border-radius:6px;white-space:nowrap;border:1px solid var(--line2);color:var(--text)}
 .st.bad{border-color:rgba(255,122,26,.5);color:var(--accent-h);background:var(--accent-a)}
 
@@ -634,6 +642,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
     <h2>Что вы видите и что мы делаем</h2>
   </div>
 
+  <div class="tabs" role="tablist" aria-label="Возможности" hidden>
+    <button type="button" role="tab" id="cap-t0" aria-controls="cap-p0" aria-selected="true">Доля голоса</button>
+    <button type="button" role="tab" id="cap-t1" aria-controls="cap-p1" aria-selected="false" tabindex="-1">Откуда модель берёт имена</button>
+    <button type="button" role="tab" id="cap-t2" aria-controls="cap-p2" aria-selected="false" tabindex="-1">Индекс и план работ</button>
+    <button type="button" role="tab" id="cap-t3" aria-controls="cap-p3" aria-selected="false" tabindex="-1">Что гарантируем</button>
+    <button type="button" role="tab" id="cap-t4" aria-controls="cap-p4" aria-selected="false" tabindex="-1">Публичные разборы</button>
+  </div>
+  <div class="tabp" role="tabpanel" id="cap-p0" aria-labelledby="cap-t0">
   <div class="split">
     <div class="stack">
       <p class="eyebrow">Доля голоса</p>
@@ -651,7 +667,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
     </table></div></div>
   </div>
 
-  <div class="stack" style="margin-top:clamp(48px,6vw,80px)">
+  </div>
+  <div class="tabp" role="tabpanel" id="cap-p1" aria-labelledby="cap-t1">
+  <div class="stack">
     <p class="eyebrow">Наши замеры</p>
     <h3>Продвигать нужно туда, откуда модель берёт имена</h3>
     <p class="body">Мы прогнали вопросы по нескольким категориям и посчитали не позиции, а владельцев: кому принадлежит каждая страница, которую модель прочитала, прежде чем ответить.</p>
@@ -667,7 +685,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
     <div class="ctaline"><a data-cta="cta-9" class="btn" href="#request">Посчитать по моей категории</a><a data-cta="cta-10" class="btn glass" href="/kakie-istochniki-citiruet-ii/">Как мы это считаем</a></div>
   </div>
 
-  <div class="g3" style="margin-top:clamp(48px,6vw,80px)">
+  </div>
+  <div class="tabp" role="tabpanel" id="cap-p2" aria-labelledby="cap-t2">
+  <div class="g3">
     <div class="card cap-c">
       <span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
       <h3>Индекс видимости в ИИ</h3>
@@ -708,7 +728,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
     </div>
   </div>
 
-  <div class="split" style="margin-top:clamp(48px,6vw,80px)">
+  </div>
+  <div class="tabp" role="tabpanel" id="cap-p3" aria-labelledby="cap-t3">
+  <div class="split">
     <div class="stack">
       <p class="eyebrow">Метод</p>
       <h3>Что мы гарантируем</h3>
@@ -733,7 +755,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
     </div>
   </div>
 
-  <div class="stack" style="margin-top:clamp(48px,6vw,80px)">
+  </div>
+  <div class="tabp" role="tabpanel" id="cap-p4" aria-labelledby="cap-t4">
+  <div class="stack">
     <p class="eyebrow">Публичные разборы</p>
     <h3>Разбор вашей категории, который работает на вас</h3>
     <p class="body">Мы публикуем разборы категорий с цифрами: кого называют нейросети, кому принадлежат источники ответа и что меняется после работы. Такой материал сам попадает в источники, из которых модели собирают ответы.</p>
@@ -741,6 +765,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
       <a class="card cap-c" href="/indeks-ai-vidimosti/" style="text-decoration:none"><p class="eyebrow"><i>●</i> Новое исследование</p><h3>49% источников принадлежат участникам рынка</h3><p>297 цитирований в пяти B2B-категориях: открытые данные, владельцы источников и методика без скрытой формулы.</p><span class="more">Открыть индекс →</span></a>
       <div class="card cap-c"><p class="eyebrow">Условия</p><h3>Публикация по согласованию</h3><p>Перед выходом вы проверяете факты и разрешаете публикацию; конфиденциальные данные не раскрываем. В разборе открыто указываем автора и заказчика — публикация не выдаётся за независимый рейтинг.</p><a class="more" data-cta="cases-form" href="#request">Обсудить разбор →</a></div>
     </div>
+  </div>
   </div>
 </div></section>
 
@@ -1031,6 +1056,26 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
       else if (!e.isIntersecting && running) { running = false; clearTimeout(timer); box.classList.remove('wait'); A.classList.remove('cur'); }
     });
   }, {threshold: .35}).observe(box);
+})();
+</script>
+<script>
+(function () {
+  // Вкладки «Возможностей»: без JS все разделы видны подряд.
+  var root = document.getElementById('capabilities'); if (!root) return;
+  var list = root.querySelector('.tabs'), tabs = [].slice.call(list.querySelectorAll('[role=tab]'));
+  var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute('aria-controls')); });
+  function show(i, focus) {
+    tabs.forEach(function (t, j) { var on = i === j; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; panels[j].hidden = !on; });
+    if (focus) tabs[i].focus();
+  }
+  root.classList.add('js-tabs'); list.hidden = false; show(0);
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { show(i); });
+    t.addEventListener('keydown', function (e) {
+      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (d) { e.preventDefault(); show((i + d + tabs.length) % tabs.length, true); }
+    });
+  });
 })();
 </script>
 <div id="ck" role="region" aria-label="Уведомление о cookies" style="position:fixed;left:16px;right:16px;bottom:16px;z-index:60;max-width:560px;margin:0 auto;display:none;gap:14px;align-items:center;flex-wrap:wrap;padding:14px 16px;border-radius:14px;background:rgba(20,20,24,.96);border:1px solid rgba(255,255,255,.12);box-shadow:0 10px 40px rgba(0,0,0,.45);color:#b8bcc5;font:14px/1.5 Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif">
