@@ -338,9 +338,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
       },
       "knowsLanguage": [
         "ru"
-      ],
-      "sameAs": [
-        "https://t.me/mirrnr"
       ]
     },
     {
@@ -740,9 +737,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
     <p class="eyebrow">Публичные разборы</p>
     <h3>Разбор вашей категории, который работает на вас</h3>
     <p class="body">Мы публикуем разборы категорий с цифрами: кого называют нейросети, кому принадлежат источники ответа и что меняется после работы. Такой материал сам попадает в источники, из которых модели собирают ответы.</p>
-    <div class="g3" style="margin-top:6px">
+    <div class="g2" style="margin-top:6px">
       <a class="card cap-c" href="/indeks-ai-vidimosti/" style="text-decoration:none"><p class="eyebrow"><i>●</i> Новое исследование</p><h3>49% источников принадлежат участникам рынка</h3><p>297 цитирований в пяти B2B-категориях: открытые данные, владельцы источников и методика без скрытой формулы.</p><span class="more">Открыть индекс →</span></a>
-      <a class="card cap-c" href="/issledovanie/restorany-kazani/" style="text-decoration:none"><p class="eyebrow">Исследование</p><h3>Кого нейросети советуют в Казани</h3><p>Разбор 45 сценариев выбора: кого называют и с каких сайтов собраны ответы.</p><span class="more">Читать →</span></a>
       <div class="card cap-c"><p class="eyebrow">Условия</p><h3>Публикация по согласованию</h3><p>Перед выходом вы проверяете факты и разрешаете публикацию; конфиденциальные данные не раскрываем. В разборе открыто указываем автора и заказчика — публикация не выдаётся за независимый рейтинг.</p><a class="more" data-cta="cases-form" href="#request">Обсудить разбор →</a></div>
     </div>
   </div>
@@ -769,7 +765,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
       <a data-cta="price-ext" class="btn glass wide" href="#request">Обсудить</a></div>
   </div>
   <p class="cap" style="margin-top:22px">Продвижение и Расширение — план на три месяца с ежемесячной оплатой. Платные размещения — отдельный согласованный бюджет. Перечень ИИ и доступы проверяем до начала оплачиваемого цикла. <a href="/skolko-stoit-prodvizhenie-v-otvetah-ii/">Полный состав и границы тарифов →</a></p>
-  <div class="ctaline" style="margin-top:18px"><a data-cta="price-tg" class="btn glass" href="https://t.me/mirrnr">Обсудить в телеграме</a></div>
+  <div class="ctaline" style="margin-top:18px"><a data-cta="price-req" class="btn glass" href="#request">Обсудить тариф</a></div>
 </div></section>
 
 <section class="band" id="faq"><div class="wrap">
@@ -848,12 +844,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 
         <label class="agree">
           <input id="f-ok" name="ok" type="checkbox" required>
-          <span>Согласен, что мои контакты используют, чтобы прислать аудит и ответить, — и ни для чего больше. <a href="/data/" target="_blank">Что происходит с данными</a>.</span>
+          <span>Согласен, что мои контакты используют, чтобы прислать аудит и ответить, — и ни для чего больше. Даю <a href="/privacy/" target="_blank">согласие на обработку персональных данных</a>.</span>
         </label>
 
         <p class="form-err" id="f-err" role="alert"></p>
         <button class="btn wide" type="submit" id="f-btn" data-cta="form-submit">Получить бесплатный замер</button>
-    <p class="form-note" style="text-align:center">или <a href="https://t.me/mirrnr" data-cta="form-tg">напишите в телеграм</a> — там достаточно прислать ссылку на сайт</p>
 
         <div class="sent" id="f-sent" hidden>
           <p class="body"><b>Заявка принята.</b></p>
@@ -878,7 +873,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
     </div>
     <div class="fcol"><p class="fh">Разобраться</p>
       <a href="/geo-prodvizhenie-v-otvetah-ii/">GEO-продвижение</a>
-      <a href="/issledovanie/restorany-kazani/">Исследование: Казань</a>
       <a href="/kak-popast-v-otvety-ii/">Как попасть в ответы ИИ</a>
       <a href="/chem-otlichaetsya-ot-seo/">Чем это отличается от SEO</a>
       <a href="/poverhnosti-otveta/">Поиск и память</a>
@@ -896,7 +890,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
   </div>
   <div class="fbot">
     <span>© 2026 Namedin · Видимость в ответах ИИ</span>
-    <span><a href="/data/">О данных</a> · <a href="https://t.me/mirrnr">Телеграм</a></span>
+    <span><a href="/privacy/">Политика конфиденциальности</a> · <a href="/cookies/">Cookies</a> · <a href="/data/">О данных</a></span>
   </div>
 </div></footer>
 
@@ -984,7 +978,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
     } catch (ex) {
       btn.disabled = false;
       btn.textContent = was;
-      err.textContent = 'Не отправилось. Напишите, пожалуйста, в телеграм @mirrnr — разберёмся.';
+      err.textContent = 'Не отправилось. Проверьте соединение и попробуйте ещё раз через минуту.';
     }
   });
 })();
@@ -1039,4 +1033,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
   }, {threshold: .35}).observe(box);
 })();
 </script>
+<div id="ck" role="region" aria-label="Уведомление о cookies" style="position:fixed;left:16px;right:16px;bottom:16px;z-index:60;max-width:560px;margin:0 auto;display:none;gap:14px;align-items:center;flex-wrap:wrap;padding:14px 16px;border-radius:14px;background:rgba(20,20,24,.96);border:1px solid rgba(255,255,255,.12);box-shadow:0 10px 40px rgba(0,0,0,.45);color:#b8bcc5;font:14px/1.5 Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif">
+  <span style="flex:1 1 260px">Сайт не использует cookies для аналитики и рекламы. <a href="/cookies/" style="color:#ff9447">Подробнее</a></span>
+  <button type="button" id="ck-ok" style="cursor:pointer;border:0;border-radius:10px;padding:9px 16px;background:#ff7a1a;color:#140a02;font:600 14px Inter,-apple-system,BlinkMacSystemFont,sans-serif">Понятно</button>
+</div>
+<script>(function(){var k='namedin-cookie-notice',b=document.getElementById('ck');try{if(localStorage.getItem(k))return;}catch(e){}b.style.display='flex';document.getElementById('ck-ok').onclick=function(){b.style.display='none';try{localStorage.setItem(k,'1');}catch(e){}};})();</script>
 </body></html>

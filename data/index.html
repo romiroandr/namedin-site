@@ -125,7 +125,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
 
   <h2>Кому передаётся</h2>
   <p><b>Никому.</b> Данные не продаются, не передаются партнёрам и не используются для рекламы.</p>
-  <p>Технически заявка проходит через Cloudflare — она принимает форму и пересылает мне в телеграм. Это единственный посредник, и он видит те же поля, что и я.</p>
+  <p>Технически заявка проходит через Cloudflare — она принимает форму и пересылает её в мессенджер Telegram, где я её читаю. Это единственный посредник, и он видит те же поля, что и я.</p>
 
   <h2>Сколько хранится</h2>
   <p>Заявка лежит, пока по ней идёт разговор, и год после последнего письма. Дальше удаляется.</p>
@@ -137,13 +137,18 @@ a:focus-visible,button:focus-visible,summary:focus-visible{
     <li>Исправить, если что-то не так.</li>
     <li>Удалить всё и отозвать согласие — в любой момент, без объяснений.</li>
   </ul>
-  <p>Всё это делается одним сообщением — <a href="https://t.me/mirrnr">напишите в телеграм</a>.</p>
+  <p>Для этого отправьте <a href="/#request">форму на главной</a>: в поле «Сайт» укажите домен из заявки, в поле контакта — тот же контакт и пометку «удалить мои данные» или «что обо мне записано». Ответим на тот же контакт.</p>
 
   <h2>Кто отвечает</h2>
-  <p>Роман Миронов, автор Namedin. Связь — <a href="https://t.me/mirrnr">телеграм</a>.</p>
+  <p>Оператор персональных данных — Роман Миронов, автор Namedin. Полные сведения об операторе — в <a href="/privacy/">политике обработки персональных данных</a>.</p>
   <p>Отправляя форму, вы соглашаетесь на обработку указанных данных для целей, перечисленных выше, — и ни для каких других.</p>
 
   <p class="note">Namedin · страница обновлена 28 августа 2026</p>
 </div>
+<div id="ck" role="region" aria-label="Уведомление о cookies" style="position:fixed;left:16px;right:16px;bottom:16px;z-index:60;max-width:560px;margin:0 auto;display:none;gap:14px;align-items:center;flex-wrap:wrap;padding:14px 16px;border-radius:14px;background:rgba(20,20,24,.96);border:1px solid rgba(255,255,255,.12);box-shadow:0 10px 40px rgba(0,0,0,.45);color:#b8bcc5;font:14px/1.5 Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif">
+  <span style="flex:1 1 260px">Сайт не использует cookies для аналитики и рекламы. <a href="/cookies/" style="color:#ff9447">Подробнее</a></span>
+  <button type="button" id="ck-ok" style="cursor:pointer;border:0;border-radius:10px;padding:9px 16px;background:#ff7a1a;color:#140a02;font:600 14px Inter,-apple-system,BlinkMacSystemFont,sans-serif">Понятно</button>
+</div>
+<script>(function(){var k='namedin-cookie-notice',b=document.getElementById('ck');try{if(localStorage.getItem(k))return;}catch(e){}b.style.display='flex';document.getElementById('ck-ok').onclick=function(){b.style.display='none';try{localStorage.setItem(k,'1');}catch(e){}};})();</script>
 </body>
 </html>
