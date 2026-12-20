@@ -1,4 +1,6 @@
 <!doctype html><html lang="ru"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://namedin-leads.marywjgkmpjennings.workers.dev; form-action 'self'; base-uri 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Продвижение в ответах нейросетей — Namedin</title>
 <meta name="description" content="Namedin — приложение, в котором компании сами продвигаются в ответах нейросетей: видят, что ИИ отвечает покупателям, откуда берёт названия, утверждают правки и проверяют результат повторным замером. Первый замер бесплатно.">
@@ -10,7 +12,9 @@
 <meta property="og:description" content="Нейросети советуют конкурентов. Сделайте, чтобы называли вас: приложение для продвижения в ответах ИИ с бесплатным первым замером.">
 <meta property="og:url" content="https://getnamedin.com/">
 <meta property="og:type" content="website">
-<meta property="og:image" content="https://getnamedin.com/og.png">
+<meta property="og:image" content="https://getnamedin.com/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <style>
 /* Namedin · публичный сайт. Одна тёмная тема в айдентике продукта:
    глубокий чёрный, графитовые поверхности, серебряный текст и один сдержанный
@@ -153,7 +157,7 @@ b{color:var(--silver);font-weight:600}
 .cmp thead .us{color:var(--accent-h);font-size:15px}
 .cmp i{font-style:normal;font-size:14px}
 .cmp tbody tr{transition:background .2s}.cmp tbody tr:hover{background:rgba(255,255,255,.02)}
-.cmp i.y{color:#4fd18b;font-weight:600}.cmp i.n{color:#6b6f78}.cmp i.p{color:var(--muted)}
+.cmp i.y{color:#4fd18b;font-weight:600}.cmp i.n{color:#8a8e97}.cmp i.p{color:var(--muted)}
 .steps3{list-style:none;margin:clamp(28px,4vw,44px) 0 0;padding:0}
 .st3{padding:clamp(22px,2.6vw,32px);display:flex;flex-direction:column;gap:12px}
 .st3-n{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font:600 14px var(--mono);color:var(--accent-h);background:var(--accent-a);border:1px solid rgba(255,122,26,.35)}
@@ -181,7 +185,8 @@ b{color:var(--silver);font-weight:600}
 @property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
 .hero::before{content:"";position:absolute;inset:-20% -10% auto;height:120%;pointer-events:none;z-index:0;
   background:radial-gradient(38% 30% at 30% 30%,rgba(255,122,26,.16),transparent 70%),radial-gradient(30% 26% at 72% 22%,rgba(255,170,90,.10),transparent 70%),radial-gradient(40% 30% at 55% 70%,rgba(232,80,12,.10),transparent 70%);
-  filter:blur(10px);animation:aur 18s ease-in-out infinite alternate}
+  animation:aur 18s ease-in-out infinite alternate}
+.hero.off::before,.hero.off .pv.app::before,.hero.off .mq-in{animation-play-state:paused}
 .hero::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.5;
   background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px;
   -webkit-mask-image:radial-gradient(60% 50% at 50% 30%,#000,transparent 75%);mask-image:radial-gradient(60% 50% at 50% 30%,#000,transparent 75%)}
@@ -507,6 +512,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{o
 .split>*{min-width:0}
 @media(max-width:380px){.navact .btn.sm{padding:8px 12px;font-size:13px}.brand span{font-size:15px}.brand{gap:7px}}
 html,body{overflow-x:clip}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;padding:10px 14px;border-radius:10px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600}.skip:focus{top:12px}
 </style>
 <script type="application/ld+json">{
   "@context": "https://schema.org",
@@ -650,6 +656,7 @@ html,body{overflow-x:clip}
 }</script>
 </head><body>
 
+<a class="skip" href="#request">Перейти к заявке</a>
 <header class="top"><div class="wrap"><div class="nav">
   <a class="brand" href="/"><svg class="logo-m" viewBox="0 0 32 32" aria-hidden="true" style="width:28px;height:28px;flex:none"><defs><linearGradient id="nmg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc08a"/><stop offset=".55" stop-color="#ff7a1a"/><stop offset="1" stop-color="#e8500c"/></linearGradient></defs><path d="M8 3h16a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6H15.5l-6.2 4.6c-.7.5-1.6 0-1.6-.8V25A6 6 0 0 1 2 19V9a6 6 0 0 1 6-6z" fill="url(#nmg)"/><path d="M10.5 19V9.6l11 9.4V9.6" fill="none" stroke="#1a0b02" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Namedin</span></a>
   <nav class="navlinks" aria-label="Разделы">
@@ -671,7 +678,7 @@ html,body{overflow-x:clip}
     <h1>Продвижение в нейросетях, <span class="ac">которое вы видите целиком</span></h1>
     <p class="lead">Namedin — приложение, а не агентство. Оно показывает, что ChatGPT, Алиса и ещё девять нейросетей отвечают вашим покупателям, предлагает правки и отчитывается о каждом изменении. Вы решаете, что публиковать.</p>
     <form class="checkbar" id="quick" novalidate>
-      <input id="q-dom" type="text" inputmode="url" autocomplete="url" placeholder="ваш-сайт.ru" aria-label="Ваш сайт">
+      <input id="q-dom" maxlength="200" type="text" inputmode="url" autocomplete="url" placeholder="ваш-сайт.ru" aria-label="Ваш сайт">
       <button class="btn" type="submit">Проверить бесплатно <span class="ar" aria-hidden="true">→</span></button>
     </form>
     <div class="assure"><span>Первый замер бесплатно</span><span>Отчёт за 2–3 рабочих дня</span><span>Без карты и обязательного звонка</span></div>
@@ -681,17 +688,17 @@ html,body{overflow-x:clip}
     <div class="pv-h"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Namedin · приложение</span><span class="url">ваш-сайт.ru</span><span class="demo-b">демо</span></div>
     <div class="ap">
       <ol class="ap-nav" role="tablist" aria-label="Шаги работы в приложении">
-        <li><button type="button" role="tab" data-i="0">Понимание бизнеса</button></li>
-        <li><button type="button" role="tab" data-i="1">Вопросы покупателей</button></li>
-        <li><button type="button" role="tab" data-i="2">Замеры</button></li>
-        <li><button type="button" role="tab" data-i="3">Разбор</button></li>
-        <li><button type="button" role="tab" data-i="4">План</button></li>
-        <li><button type="button" role="tab" data-i="5">Изменения на сайте</button></li>
-        <li><button type="button" role="tab" data-i="6">Проверка</button></li>
+        <li><button type="button" role="tab" data-i="0" id="apt0" aria-controls="aps0">Понимание бизнеса</button></li>
+        <li><button type="button" role="tab" data-i="1" id="apt1" aria-controls="aps1">Вопросы покупателей</button></li>
+        <li><button type="button" role="tab" data-i="2" id="apt2" aria-controls="aps2">Замеры</button></li>
+        <li><button type="button" role="tab" data-i="3" id="apt3" aria-controls="aps3">Разбор</button></li>
+        <li><button type="button" role="tab" data-i="4" id="apt4" aria-controls="aps4">План</button></li>
+        <li><button type="button" role="tab" data-i="5" id="apt5" aria-controls="aps5">Изменения на сайте</button></li>
+        <li><button type="button" role="tab" data-i="6" id="apt6" aria-controls="aps6">Проверка</button></li>
       </ol>
       <div class="ap-main">
 
-        <section class="sc" data-i="0" aria-label="Понимание бизнеса">
+        <section class="sc" data-i="0" id="aps0" role="tabpanel" aria-labelledby="apt0">
           <p class="sc-t">Приложение читает ваш сайт и собирает факты о компании</p>
           <div class="kp2"><div><b class="cnt" data-to="148">0</b><span>страниц найдено</span></div><div><b class="cnt" data-to="142">0</b><span>прочитано</span></div><div><b class="cnt" data-to="23">0</b><span>факта о вас</span></div></div>
           <ul class="facts">
@@ -701,7 +708,7 @@ html,body{overflow-x:clip}
           </ul>
         </section>
 
-        <section class="sc" data-i="1" aria-label="Вопросы покупателей">
+        <section class="sc" data-i="1" id="aps1" role="tabpanel" aria-labelledby="apt1">
           <p class="sc-t">Вопросы, которыми покупатели выбирают в вашей категории</p>
           <ul class="qs2">
             <li style="--d:.1s">Какую CRM выбрать для отдела продаж из пяти человек?</li>
@@ -712,7 +719,7 @@ html,body{overflow-x:clip}
           <p class="more2" style="--d:1.7s">+ ещё 11 вопросов · вы можете добавить свои</p>
         </section>
 
-        <section class="sc" data-i="2" aria-label="Замеры">
+        <section class="sc" data-i="2" id="aps2" role="tabpanel" aria-labelledby="apt2">
           <p class="sc-t">Задаём эти вопросы нейросетям и записываем ответы</p>
           <table class="ai">
             <tr style="--d:.1s"><td>ChatGPT</td><td><i class="dot r"></i>назвал 3 конкурентов</td><td class="no">вас нет</td></tr>
@@ -723,7 +730,7 @@ html,body{overflow-x:clip}
           <div class="sov" style="--d:1.5s"><span>Ваша доля голоса</span><b>7%</b><i><s style="width:7%"></s></i></div>
         </section>
 
-        <section class="sc" data-i="3" aria-label="Разбор">
+        <section class="sc" data-i="3" id="aps3" role="tabpanel" aria-labelledby="apt3">
           <p class="sc-t">Откуда нейросети берут названия в вашей категории</p>
           <ul class="src">
             <li style="--d:.1s"><span>Обзоры и подборки</span><i><s style="--w:41%"></s></i><b>41%</b></li>
@@ -734,7 +741,7 @@ html,body{overflow-x:clip}
           <p class="hint" style="--d:1.2s">Вывод: имя берётся из обзоров, где вас нет, и с сайтов конкурентов.</p>
         </section>
 
-        <section class="sc" data-i="4" aria-label="План">
+        <section class="sc" data-i="4" id="aps4" role="tabpanel" aria-labelledby="apt4">
           <p class="sc-t">Что сделать в первую очередь — по эффекту и цене</p>
           <ul class="acts">
             <li style="--d:.1s"><span class="n">1</span><span>Страница сравнения с ценами и составом тарифов</span><em>эффект высокий</em></li>
@@ -743,7 +750,7 @@ html,body{overflow-x:clip}
           </ul>
         </section>
 
-        <section class="sc" data-i="5" aria-label="Изменения на сайте">
+        <section class="sc" data-i="5" id="aps5" role="tabpanel" aria-labelledby="apt5">
           <p class="sc-t">Каждую правку вы видите заранее и утверждаете сами</p>
           <div class="chg">
             <div class="chg-h"><span>Страница «Сравнение тарифов»</span><em class="st5"><b class="s1">Предложено</b><b class="s2">Ждёт вашего решения</b><b class="s3">Опубликовано ✓</b></em></div>
@@ -754,7 +761,7 @@ html,body{overflow-x:clip}
           </div>
         </section>
 
-        <section class="sc" data-i="6" aria-label="Проверка">
+        <section class="sc" data-i="6" id="aps6" role="tabpanel" aria-labelledby="apt6">
           <p class="sc-t">Повторный замер по той же формуле показывает сдвиг</p>
           <div class="ba">
             <div><span>Ответы с вашим названием</span><b><s>7%</s><span class="cnt" data-to="38" data-suf="%">7%</span></b></div>
@@ -889,39 +896,39 @@ html,body{overflow-x:clip}
   <form class="form-card" id="req" novalidate>
         <div class="field">
           <label for="f-name">Как вас зовут <span style="text-transform:none">— необязательно</span></label>
-          <input id="f-name" name="name" type="text" autocomplete="given-name" placeholder="Имя">
+          <input id="f-name" maxlength="80" name="name" type="text" autocomplete="given-name" placeholder="Имя">
         </div>
         <div class="field">
           <label for="f-dom">Ваш сайт</label>
-          <input id="f-dom" name="dom" type="text" inputmode="url" autocomplete="url" placeholder="ваш-сайт.ru" required>
+          <input id="f-dom" maxlength="200" name="dom" type="text" inputmode="url" autocomplete="url" placeholder="ваш-сайт.ru" required>
         </div>
         <div class="field">
           <label for="f-cat">Категория или продукт <span style="text-transform:none">— необязательно</span></label>
-          <input id="f-cat" name="cat" type="text" placeholder="Например: CRM для малого бизнеса">
+          <input id="f-cat" maxlength="160" name="cat" type="text" placeholder="Например: CRM для малого бизнеса">
         </div>
         <div class="field">
           <label for="f-to">Как с вами связаться</label>
-          <input id="f-to" name="to" type="text" autocomplete="email" placeholder="телефон или почта" required>
+          <input id="f-to" maxlength="120" name="to" type="text" autocomplete="email" placeholder="телефон или почта" required>
         </div>
         <div class="field">
           <label for="f-comp">Два конкурента <span style="text-transform:none">— необязательно</span></label>
-          <input id="f-comp" name="comp" type="text" placeholder="Например: Компания А, Компания Б">
+          <input id="f-comp" maxlength="200" name="comp" type="text" placeholder="Например: Компания А, Компания Б">
         </div>
 
         <div class="trap" aria-hidden="true">
           <label for="f-site">Site</label>
-          <input id="f-site" name="site" type="text" tabindex="-1" autocomplete="off">
+          <input id="f-site" maxlength="200" name="site" type="text" tabindex="-1" autocomplete="off">
         </div>
 
         <label class="agree">
           <input id="f-ok" name="ok" type="checkbox" required>
-          <span>Согласен, что мои контакты используют, чтобы прислать аудит и ответить, — и ни для чего больше. Даю <a href="/privacy/" target="_blank">согласие на обработку персональных данных</a>.</span>
+          <span>Согласен, что мои контакты используют, чтобы прислать аудит и ответить, — и ни для чего больше. Даю <a href="/privacy/" target="_blank" rel="noopener">согласие на обработку персональных данных</a>.</span>
         </label>
 
         <p class="form-err" id="f-err" role="alert"></p>
         <button class="btn wide" type="submit" id="f-btn" data-cta="form-submit">Получить бесплатный замер</button>
 
-        <div class="sent" id="f-sent" hidden>
+        <div class="sent" id="f-sent" role="status" hidden>
           <p class="body"><b>Заявка принята.</b></p>
           <p class="form-note">Ответим в течение 48 часов.</p>
         </div>
@@ -1126,6 +1133,15 @@ html,body{overflow-x:clip}
     var r = c.getBoundingClientRect();
     c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');
   }, {passive: true});
+})();
+</script>
+<script>
+(function () {
+  // Анимации первого экрана не тратят батарею, когда он прокручен.
+  var h = document.querySelector('.hero');
+  if (!h || !('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function (es) { h.classList.toggle('off', !es[0].isIntersecting); }).observe(h);
+  document.addEventListener('visibilitychange', function () { h.classList.toggle('off', document.hidden); });
 })();
 </script>
 <div id="ck" role="region" aria-label="Уведомление о cookies" style="position:fixed;left:16px;right:16px;bottom:16px;z-index:60;max-width:560px;margin:0 auto;display:none;gap:14px;align-items:center;flex-wrap:wrap;padding:14px 16px;border-radius:14px;background:rgba(20,20,24,.96);border:1px solid rgba(255,255,255,.12);box-shadow:0 10px 40px rgba(0,0,0,.45);color:#b8bcc5;font:14px/1.5 Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif">
