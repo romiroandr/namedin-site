@@ -3,9 +3,9 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Продвижение в ответах нейросетей — Namedin</title>
-<meta name="description" content="Namedin — приложение, в котором компании сами продвигаются в ответах нейросетей: видят, что ИИ отвечает покупателям, откуда берёт названия, утверждают правки и проверяют результат повторным замером. Первый замер бесплатно.">
-<meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#0a0a0c">
+<meta name="description" content="Приложение для продвижения в ответах нейросетей: видно, кого ИИ советует покупателям, откуда берёт названия и что исправить на сайте. Первый замер бесплатно.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#dfe2e4">
 <link rel="canonical" href="https://getnamedin.com/">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" type="image/svg+xml" href="/logo.svg">
@@ -17,505 +17,9 @@
 <meta property="og:image:alt" content="Namedin — продвижение в нейросетях, которое вы видите целиком">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<style>
-/* Namedin · публичный сайт. Одна тёмная тема в айдентике продукта:
-   глубокий чёрный, графитовые поверхности, серебряный текст и один сдержанный
-   оранжевый акцент. Без веб-шрифтов, без библиотек: страница должна
-   открываться мгновенно и на телефоне. */
-:root{
-  --bg:#0a0a0c; --s1:#0f0f12; --s2:#141418; --s3:#1b1b20;
-  --line:rgba(255,255,255,.08); --line2:rgba(255,255,255,.14); --edge:rgba(214,218,226,.30);
-  --silver:#eceef2; --text:#b8bcc5; --muted:#8c909a;
-  --accent:#ff7a1a; --accent-h:#ff9447; --accent-a:rgba(255,122,26,.14); --accent-l:rgba(255,122,26,.5);
-  --font:Inter,"SF Pro Text","Helvetica Neue",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-  --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,monospace;
-  --t12:clamp(12px,11px + .2vw,14px); --t14:clamp(14px,13px + .25vw,16px);
-  --t16:clamp(15.5px,14px + .3vw,18px); --t20:clamp(18px,16px + .4vw,22px);
-  --t32:clamp(26px,19px + 1.5vw,44px); --t64:clamp(38px,24px + 3.2vw,66px);
-  --r:18px;
-}
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-html{scroll-behavior:smooth;background:var(--bg)}
-body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:var(--t16);
-  line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,3.4vw,48px)}
-h1,h2,h3{color:var(--silver);margin:0;font-weight:650;letter-spacing:-.03em;line-height:1.08;text-wrap:balance}
-h2{font-size:var(--t32)}
-h3{font-size:var(--t20);letter-spacing:-.015em;line-height:1.25}
-p{margin:0}
-a{color:var(--silver);text-decoration-color:var(--accent-l);text-underline-offset:3px}
-a:hover{color:var(--accent-h)}
-b{color:var(--silver);font-weight:600}
-.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.eyebrow i{font-style:normal;color:var(--accent)}
-.lead{font-size:var(--t20);color:var(--text);max-width:34em;line-height:1.55}
-.body{max-width:38em}
-.cap{font-size:var(--t12);color:var(--muted);max-width:52em}
-.stack{display:flex;flex-direction:column;gap:16px}
-.head{display:flex;flex-direction:column;gap:14px;max-width:760px;margin-bottom:clamp(28px,4vw,48px)}
-
-/* Кнопки — «жидкое стекло». Основная — тёмное стекло с оранжевым оттенком,
-   второстепенная — графитовое стекло с серебряной кромкой. Блик — одна
-   внутренняя тень, без свечения вокруг. */
-.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  min-height:48px;padding:12px 22px;border-radius:14px;font:600 var(--t14)/1.1 var(--font);
-  text-decoration:none;white-space:nowrap;cursor:pointer;color:#fff;
-  background:linear-gradient(180deg,rgba(255,122,26,.34),rgba(255,122,26,.16) 55%,rgba(255,122,26,.22));
-  border:1px solid rgba(255,140,60,.62);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 -1px 0 rgba(0,0,0,.35),0 6px 18px -8px rgba(255,122,26,.45);
-  -webkit-backdrop-filter:blur(10px) saturate(140%);backdrop-filter:blur(10px) saturate(140%);
-  transition:background .18s ease,border-color .18s ease,transform .12s ease}
-.btn:hover{color:#fff;border-color:rgba(255,160,90,.85);
-  background:linear-gradient(180deg,rgba(255,122,26,.46),rgba(255,122,26,.24) 55%,rgba(255,122,26,.3));transform:translateY(-1px)}
-.btn:active{transform:none}
-.btn.glass{color:var(--silver);background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.03));
-  border-color:var(--edge);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 -1px 0 rgba(0,0,0,.4)}
-.btn.glass:hover{color:#fff;border-color:rgba(230,233,240,.5);background:linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.05))}
-.btn.sm{min-height:40px;padding:9px 16px;border-radius:12px}
-.btn.wide{width:100%}
-.btn .ar{transition:transform .18s ease}
-.btn:hover .ar{transform:translateX(2px)}
-.ctaline{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-
-/* Навигация */
-.top{position:sticky;top:0;z-index:30;background:rgba(10,10,12,.78);border-bottom:1px solid var(--line);
-  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:64px}
-.brand{display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--silver)}
-.brand svg{width:17px;height:17px}
-.brand span{font-size:17px;font-weight:700;letter-spacing:-.02em}
-.navlinks{display:flex;gap:26px;align-items:center}
-.navlinks a{font-size:14px;color:var(--text);text-decoration:none;padding:10px 0}
-.navlinks a:hover{color:var(--silver)}
-.navact{display:flex;gap:10px;align-items:center}
-@media(max-width:960px){.navlinks{display:none}}
-
-/* Герой */
-.hero{position:relative;padding:clamp(48px,7vw,104px) 0 clamp(56px,7vw,96px);overflow:hidden;
-  background:radial-gradient(900px 480px at 78% 30%,rgba(255,122,26,.07),transparent 70%),
-             radial-gradient(700px 500px at 10% 0%,rgba(255,255,255,.035),transparent 70%)}
-.hero-g{display:grid;grid-template-columns:1fr;gap:clamp(32px,5vw,72px);align-items:center}
-@media(max-width:980px){.hero-g{grid-template-columns:1fr}}
-.hero h1{font-size:clamp(34px,4.6vw,64px);text-wrap:balance;font-weight:650;letter-spacing:-.045em;line-height:1.02;
-  background:linear-gradient(180deg,#f7f8fa 20%,#a7abb4);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero h1 .ac{background:linear-gradient(180deg,#ffb27a,#ff7a1a);-webkit-background-clip:text;background-clip:text}
-.hero-t{display:flex;flex-direction:column;gap:24px}
-.checkbar{display:flex;gap:10px;flex-wrap:wrap;max-width:540px;padding:6px;border-radius:18px;
-  background:rgba(255,255,255,.04);border:1px solid var(--line2)}
-.checkbar input{flex:1 1 220px;min-height:48px;padding:0 14px;border:0;border-radius:12px;background:transparent;
-  color:var(--silver);font:var(--t14) var(--font)}
-.checkbar input::placeholder{color:var(--muted)}
-.checkbar input:focus{outline:2px solid var(--accent-l);outline-offset:0}
-.assure{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:var(--t12);color:var(--muted)}
-.assure span::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--accent);
-  margin-right:8px;vertical-align:middle;opacity:.8}
-
-/* Превью продукта: статичный SVG и пара CSS-анимаций на transform/opacity.
-   Без WebGL и без библиотек: на первом экране ничего тяжелее 6 КБ. */
-.pv{position:relative;border-radius:22px;background:linear-gradient(180deg,#131317,#0d0d10);
-  border:1px solid var(--line2);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 40px 80px -40px rgba(0,0,0,.8);overflow:hidden}
-.pv-h{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);
-  font:12px/1 var(--mono);color:var(--muted);letter-spacing:.04em}
-.pv-h .dots{display:flex;gap:6px}
-.pv-h .dots i{width:9px;height:9px;border-radius:50%;background:#2a2a30}
-.pv-h .url{margin-left:auto;padding:5px 10px;border-radius:8px;background:rgba(255,255,255,.04);color:var(--text)}
-/* Первый экран: текст по центру, под ним окно приложения во всю ширину. */
-.hero{padding-top:clamp(40px,6vw,88px)}
-.hero-t{min-width:0;align-items:center;text-align:center;max-width:900px;margin:0 auto;gap:20px}
-.hero-t .lead{max-width:40em;font-size:clamp(16px,15px + .35vw,20px)}
-.hero-t .checkbar{width:100%;margin:4px auto 0}
-.hero-t .assure{justify-content:center}
-.hero .pv.app{width:100%;max-width:1060px;margin:clamp(8px,2vw,24px) auto 0!important;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 50px 120px -50px rgba(255,122,26,.35),0 40px 80px -40px rgba(0,0,0,.85)}
-.hero .ap{grid-template-columns:220px 1fr;min-height:380px}
-.hero .ap-main{padding:22px 28px}
-.hero .sc{inset:22px 28px}
-.hero .sc-t{font-size:16px}
-.surf{justify-content:center}
-@media(max-width:640px){.hero .ap{grid-template-columns:1fr}.hero .ap-main{padding:14px;min-height:360px}.hero .sc{inset:14px}.hero-t{text-align:left;align-items:stretch}.hero-t .assure{justify-content:flex-start}}
-
-
-
-
-
-
-
-/* Плавное появление блоков при прокрутке и подсветка текущего раздела в меню. */
-.js-rv .rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1) var(--rd,0s),transform .7s cubic-bezier(.2,.7,.2,1) var(--rd,0s)}
-.js-rv .rv.in{opacity:1;transform:none}
-.navlinks a.here{color:var(--silver)}
-.navlinks a{position:relative}
-.navlinks a.here::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;border-radius:2px;background:var(--accent)}
-@media(prefers-reduced-motion:reduce){.js-rv .rv{opacity:1;transform:none;transition:none}}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-.cmp-wrap{margin-top:clamp(28px,4vw,44px);padding:0;overflow-x:auto}
-.cmp{width:100%;border-collapse:collapse;font-size:var(--t14);min-width:620px}
-.cmp th,.cmp td{padding:16px 18px;border-bottom:1px solid var(--line);text-align:center;vertical-align:middle}
-.cmp tr:last-child th,.cmp tr:last-child td{border-bottom:0}
-.cmp thead th{font:600 14px var(--font);text-transform:none;letter-spacing:0;color:var(--text);padding-top:20px;padding-bottom:16px}
-.cmp tbody th{text-align:left;font:500 15px/1.45 var(--font);text-transform:none;letter-spacing:-.005em;color:var(--silver);width:44%}
-.cmp .us{background:rgba(255,122,26,.06)}
-.cmp thead .us{color:var(--accent-h);font-size:15px}
-.cmp i{font-style:normal;font-size:14px}
-.cmp tbody tr{transition:background .2s}.cmp tbody tr:hover{background:rgba(255,255,255,.02)}
-.cmp i.y{color:#4fd18b;font-weight:600}.cmp i.n{color:#8a8e97}.cmp i.p{color:var(--muted)}
-.steps3{list-style:none;margin:clamp(28px,4vw,44px) 0 0;padding:0}
-.st3{padding:clamp(22px,2.6vw,32px);display:flex;flex-direction:column;gap:12px}
-.st3-n{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font:600 14px var(--mono);color:var(--accent-h);background:var(--accent-a);border:1px solid rgba(255,122,26,.35)}
-.st3 h3{font-size:clamp(20px,1.8vw,24px);letter-spacing:-.02em;color:var(--silver)}
-.st3 p{color:var(--text);line-height:1.55}
-.split.trust-g{margin-top:clamp(28px,4vw,44px);align-items:start;grid-template-columns:1.3fr 1fr}
-@media(max-width:980px){.split.trust-g{grid-template-columns:1fr}}
-.log{padding:0;overflow:hidden}
-.log-h{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);color:var(--silver);font-weight:600;font-size:14px}
-.log-h .demo-b{font:10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent-h);border:1px solid rgba(255,122,26,.4);border-radius:6px;padding:3px 6px}
-.log ul{list-style:none;margin:0;padding:0}
-.log li{display:grid;grid-template-columns:50px 1fr auto;gap:14px;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);font-size:13.5px}
-.log li:last-child{border-bottom:0}
-.log time{font:12px var(--mono);color:var(--muted)}
-.log b{display:block;color:var(--silver);font-weight:600}
-.log li span{color:var(--muted);font-size:12.5px}
-.log em{font:normal 11px var(--mono);padding:4px 8px;border-radius:6px;white-space:nowrap}
-.log em.g{color:#4fd18b;background:rgba(79,209,139,.1)}.log em.o{color:var(--accent-h);background:var(--accent-a)}.log em.w{color:var(--silver);background:rgba(255,255,255,.06)}
-.trust-l{display:flex;flex-direction:column;gap:26px}
-.trust-l h3{font-size:19px;color:var(--silver);letter-spacing:-.02em;margin-bottom:6px}
-.trust-l p{color:var(--text);line-height:1.6}
-.trust-l a{color:var(--accent-h)}
-@media(max-width:640px){.log li{grid-template-columns:1fr;gap:4px}.log em{justify-self:start;margin-top:4px}}
-/* ── Живость: свечение первого экрана, бегущая строка, подсветка карточек ── */
-@property --ang{syntax:"<angle>";inherits:false;initial-value:0deg}
-.hero::before{content:"";position:absolute;inset:-20% -10% auto;height:120%;pointer-events:none;z-index:0;
-  background:radial-gradient(38% 30% at 30% 30%,rgba(255,122,26,.16),transparent 70%),radial-gradient(30% 26% at 72% 22%,rgba(255,170,90,.10),transparent 70%),radial-gradient(40% 30% at 55% 70%,rgba(232,80,12,.10),transparent 70%);
-  animation:aur 18s ease-in-out infinite alternate}
-.hero.off::before,.hero.off .pv.app::before,.hero.off .mq-in{animation-play-state:paused}
-.hero::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.5;
-  background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px;
-  -webkit-mask-image:radial-gradient(60% 50% at 50% 30%,#000,transparent 75%);mask-image:radial-gradient(60% 50% at 50% 30%,#000,transparent 75%)}
-.hero>.wrap{position:relative;z-index:1}
-@keyframes aur{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(4%,3%,0) scale(1.08)}100%{transform:translate3d(-4%,1%,0) scale(1.02)}}
-.hero .pv.app{position:relative;isolation:isolate}
-.hero .pv.app::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;z-index:-1;pointer-events:none;
-  background:conic-gradient(from var(--ang),transparent 0 70%,rgba(255,150,70,.9) 80%,transparent 90%);
-  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 6s linear infinite}
-@keyframes spin{to{--ang:360deg}}
-.mq-wrap{margin-top:clamp(36px,5vw,60px);text-align:center}
-.mq-t{font:12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:14px}
-.mq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
-.mq-in{display:flex;gap:10px;width:max-content;animation:mq 38s linear infinite}
-.mq:hover .mq-in{animation-play-state:paused}
-.mq-in span{font-size:14px;color:var(--silver);padding:9px 16px;border-radius:999px;border:1px solid var(--line2);background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.015));white-space:nowrap}
-@keyframes mq{to{transform:translateX(calc(-50% - 5px))}}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;width:fit-content;max-width:100%;padding:6px 12px;border-radius:999px;border:1px solid var(--line2);background:rgba(255,255,255,.03);color:var(--text)}
-.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
-.eyebrow i{display:none}
-.head h2 .ac,.req h2 .ac{background:linear-gradient(180deg,#ffc08a,#ff7a1a);-webkit-background-clip:text;background-clip:text;color:transparent}
-.band .card{position:relative;transition:border-color .3s,transform .35s cubic-bezier(.2,.7,.2,1)}
-.band .card::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .3s;
-  background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(255,140,60,.10),transparent 60%)}
-.band .card:hover::after{opacity:1}
-.band .card:hover{border-color:rgba(255,140,60,.28)}
-.st3:hover,.plan:hover{transform:translateY(-4px)}
-.plan.main{box-shadow:0 30px 80px -40px rgba(255,122,26,.55)}
-.steps3{position:relative}
-@media(min-width:981px){.steps3::before{content:"";position:absolute;left:10%;right:10%;top:52px;height:1px;z-index:0;background:linear-gradient(90deg,transparent,rgba(255,122,26,.45),transparent)}}
-.st3{z-index:1}
-@media(prefers-reduced-motion:reduce){.hero::before,.hero .pv.app::before,.mq-in{animation:none}.mq-in{flex-wrap:wrap;justify-content:center;width:auto}.mq-in span:nth-child(n+12){display:none}.mq{-webkit-mask-image:none;mask-image:none}}
-.pv-h .demo-b{font:10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent-h);border:1px solid rgba(255,122,26,.4);border-radius:6px;padding:3px 6px}
-.ap{display:grid;grid-template-columns:186px 1fr;min-height:350px}
-.ap-nav{list-style:none;margin:0;padding:12px 10px;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:2px;counter-reset:s}
-.ap-nav li{counter-increment:s}
-.ap-nav button{all:unset;box-sizing:border-box;cursor:pointer;width:100%;display:flex;align-items:center;gap:9px;padding:8px 10px;border-radius:9px;font-size:13px;color:var(--muted);transition:background .25s,color .25s}
-.ap-nav button::before{content:"0" counter(s);font:10.5px var(--mono);color:#5d616b;transition:color .25s}
-.ap-nav button:hover{color:var(--silver)}
-.ap-nav button:focus-visible{outline:2px solid var(--accent-l)}
-.ap-nav button.done::before{content:"✓";color:#4fd18b}
-.ap-nav button[aria-selected="true"]{background:rgba(255,122,26,.1);color:var(--silver);box-shadow:inset 0 0 0 1px rgba(255,122,26,.4)}
-.ap-nav button[aria-selected="true"]::before{color:var(--accent-h)}
-.ap-main{position:relative;padding:18px 20px;overflow:hidden}
-.sc{position:absolute;inset:18px 20px;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .45s ease,transform .45s ease,visibility 0s .45s}
-.sc.on{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .45s ease}
-.sc-t{color:var(--silver);font-size:14.5px;font-weight:600;letter-spacing:-.01em;margin-bottom:16px}
-.sc [style*="--d"]{opacity:0;transform:translateY(6px)}
-.sc.on [style*="--d"]{animation:apIn .5s cubic-bezier(.2,.7,.2,1) var(--d) both}
-@keyframes apIn{to{opacity:1;transform:none}}
-.kp2{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
-.kp2 div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:rgba(255,255,255,.02)}
-.kp2 b{display:block;color:var(--silver);font-size:22px;font-weight:650;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.kp2 span{font-size:11.5px;color:var(--muted)}
-.facts,.qs2,.src,.acts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
-.facts li,.acts li{display:flex;align-items:center;gap:10px;justify-content:space-between;font-size:13px;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.02)}
-.facts em,.acts em{font:normal 10.5px var(--mono);letter-spacing:.03em;white-space:nowrap;padding:3px 7px;border-radius:6px}
-.facts em.ok{color:#4fd18b;background:rgba(79,209,139,.1)}
-.facts em.wait,.acts em{color:var(--accent-h);background:var(--accent-a)}
-.qs2 li{font-size:13px;color:var(--text);padding:9px 12px;border-radius:12px 12px 12px 4px;background:var(--s3);border:1px solid var(--line2);width:max-content;max-width:100%}
-.more2{font-size:12px;color:var(--muted);margin-top:12px}
-.ai{width:100%;border-collapse:collapse;font-size:13px}
-.ai td{padding:9px 6px;border-bottom:1px solid var(--line)}
-.ai td:first-child{color:var(--silver);font-weight:600;width:28%}
-.ai td.no{color:var(--accent-h);text-align:right;font:11px var(--mono)}
-.ai td.yes{color:#4fd18b;text-align:right;font:11px var(--mono)}
-.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:8px;vertical-align:middle}
-.dot.r{background:var(--accent)}.dot.g{background:#4fd18b}
-.sov{display:grid;grid-template-columns:auto auto 1fr;gap:12px;align-items:center;margin-top:16px;font-size:13px}
-.sov b{color:var(--silver);font-size:20px}
-.sov i,.src i{display:block;height:8px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
-.sov s{display:block;height:100%;background:var(--accent);border-radius:99px}
-.src li{display:grid;grid-template-columns:150px 1fr 42px;gap:12px;align-items:center;font-size:13px}
-.src s{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#8c909a,#d9dce3);transition:width .9s cubic-bezier(.2,.7,.2,1)}
-.sc.on .src s{width:var(--w);transition-delay:.4s}
-.src li.you span,.src li.you b{color:var(--accent-h)}
-.src li.you s{background:var(--accent)}
-.src b{text-align:right;color:var(--silver);font-variant-numeric:tabular-nums}
-.hint{font-size:12.5px;color:var(--muted);margin-top:14px}
-.acts li{justify-content:flex-start}
-.acts li em{margin-left:auto}
-.acts .n{font:11px var(--mono);color:var(--accent-h);width:16px}
-.chg{border:1px solid var(--line2);border-radius:14px;overflow:hidden;background:rgba(255,255,255,.02)}
-.chg-h{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line);font-size:13px;color:var(--silver)}
-.st5{position:relative;font:normal 10.5px var(--mono);white-space:nowrap}
-.st5 b{font-weight:400;padding:3px 7px;border-radius:6px;display:none}
-.st5 .s1{color:var(--text);background:rgba(255,255,255,.06)}
-.st5 .s2{color:var(--accent-h);background:var(--accent-a)}
-.st5 .s3{color:#4fd18b;background:rgba(79,209,139,.1)}
-.sc.on .st5 .s1{display:inline-block;animation:st1 4.6s steps(1) both}
-.sc.on .st5 .s2{animation:st2 4.6s steps(1) both}
-.sc.on .st5 .s3{animation:st3 4.6s steps(1) both}
-@keyframes st1{0%{display:inline-block}22%{display:none}100%{display:none}}
-@keyframes st2{0%{display:none}22%{display:inline-block}62%{display:none}100%{display:none}}
-@keyframes st3{0%{display:none}62%{display:inline-block}100%{display:inline-block}}
-.diff{margin:0;padding:12px;font:12px/1.7 var(--mono);white-space:pre-wrap}
-.diff .m{color:#ff8a7a;text-decoration:line-through;opacity:.8}
-.diff .p{color:#7fe0a8}
-.chg-a{display:flex;justify-content:flex-end;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
-.btn2{position:relative;font-size:12.5px;font-weight:600;padding:7px 14px;border-radius:9px}
-.btn2.ghost{color:var(--text);border:1px solid var(--line2)}
-.btn2.go{color:#fff;background:linear-gradient(180deg,rgba(255,122,26,.5),rgba(255,122,26,.3));border:1px solid rgba(255,140,60,.7)}
-.sc.on .btn2.go{animation:press 4.6s both}
-@keyframes press{0%,52%{transform:none;filter:none}56%{transform:scale(.94);filter:brightness(1.4)}62%,100%{transform:none;filter:none;opacity:.55}}
-.cur{position:absolute;right:-14px;bottom:-16px;width:18px;height:18px;opacity:0;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 3l14 8-6 2-3 6z' fill='%23fff' stroke='%23000' stroke-width='1.2'/%3E%3C/svg%3E")}
-.sc.on .cur{animation:curm 4.6s both}
-@keyframes curm{0%,20%{opacity:0;transform:translate(40px,30px)}34%{opacity:1;transform:translate(40px,30px)}50%,58%{opacity:1;transform:none}70%,100%{opacity:0;transform:none}}
-.ba{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.ba div{border:1px solid var(--line);border-radius:14px;padding:14px;background:rgba(255,255,255,.02)}
-.ba div>span{font-size:12.5px;color:var(--muted);display:block;margin-bottom:8px}
-.ba b{display:flex;align-items:baseline;gap:10px;font-weight:650}
-.ba s{color:var(--muted);font-size:14px}
-.ba .cnt{color:#4fd18b;font-size:28px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.ap-foot{display:flex;align-items:center;gap:14px;padding:10px 16px;border-top:1px solid var(--line);font:11px var(--mono);color:var(--muted)}
-.ap-bar{flex:1;height:3px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
-.ap-bar i{display:block;height:100%;width:0;background:var(--accent)}
-.ap-bar i.run{animation:apbar var(--dur,5s) linear both}
-@keyframes apbar{to{width:100%}}
-.pv.paused .ap-bar i{animation-play-state:paused}
-@media(max-width:640px){
-  .ap{grid-template-columns:1fr;min-height:0}
-  .ap-nav{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line);scrollbar-width:none;padding:8px}
-  .ap-nav button{white-space:nowrap;padding:7px 10px}
-  .ap-main{min-height:330px;padding:14px}
-  .sc{inset:14px}
-  .src li{grid-template-columns:110px 1fr 36px}
-  .ap-hint{display:none}
-  .pv-h .url{display:none}
-}
-@media(prefers-reduced-motion:reduce){
-  .sc,.sc.on{transition:none}
-  .sc [style*="--d"]{opacity:1;transform:none}
-  .sc.on [style*="--d"],.sc.on .btn2.go,.sc.on .cur,.ap-bar i.run{animation:none}
-  .sc.on .src s{transition:none}
-}
-@keyframes beam{0%{transform:translateX(-100%)}70%,100%{transform:translateX(560%)}}
-@keyframes hl{0%,13%{transform:none}17%,30%{transform:translateY(42px)}34%,46%{transform:translateY(84px)}
-  50%,63%{transform:translateY(126px)}67%,80%{transform:translateY(168px)}84%,96%{transform:translateY(210px)}100%{transform:none}}
-
-/* Полосы */
-.band{scroll-margin-top:40px;padding:clamp(64px,8vw,120px) 0;border-top:1px solid var(--line)}
-.band.alt{background:linear-gradient(180deg,var(--s1),var(--bg))}
-.surf{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
-.surf span{font-size:13px;color:var(--text);padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.02)}
-
-/* Карточки и сетки */
-.card{border:1px solid var(--line);border-radius:var(--r);background:linear-gradient(180deg,var(--s2),var(--s1));
-  padding:clamp(20px,2.4vw,30px);box-shadow:inset 0 1px 0 rgba(255,255,255,.04)}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2vw,24px)}
-.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,24px)}
-.split{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(28px,5vw,72px);align-items:center}
-@media(max-width:980px){.g3{grid-template-columns:1fr 1fr}.g3>:nth-child(3):last-child{grid-column:1/-1}.split{grid-template-columns:1fr}}
-@media(max-width:680px){.g2,.g3{grid-template-columns:1fr}}
-
-
-table{border-collapse:collapse;width:100%;font-size:var(--t14)}
-th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
-th{font:600 11px var(--mono);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
-td b{color:var(--silver)}
-
-tr.us td{background:rgba(255,122,26,.07)}
-tr.us td b{color:var(--accent-h)}
-.bar{display:block;height:6px;background:rgba(255,255,255,.06);border-radius:3px;overflow:hidden;min-width:56px}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,#8d919b,#d8dbe2)}
-
-
-
-
-
-
-
-
-
-
-@keyframes aidb{50%{opacity:0}}
-
-
-
-
-
-
-
-
-.st{font:11px var(--mono);letter-spacing:.04em;padding:4px 8px;border-radius:6px;white-space:nowrap;border:1px solid var(--line2);color:var(--text)}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-/* Тарифы */
-.plans{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(12px,1.6vw,20px);align-items:stretch}
-@media(max-width:1100px){.plans{grid-template-columns:1fr 1fr}}
-@media(max-width:620px){.plans{grid-template-columns:1fr}}
-.plan{display:flex;flex-direction:column;gap:14px}
-.plan .tag{align-self:flex-start;font:11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);
-  padding:4px 9px;border-radius:6px;border:1px solid var(--line2)}
-.plan .price{font-size:clamp(26px,20px + 1vw,36px);font-weight:650;color:var(--silver);letter-spacing:-.03em;line-height:1}
-.plan .price small{font-size:var(--t14);font-weight:500;color:var(--muted);letter-spacing:0}
-.plan ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:var(--t14)}
-.plan li{display:flex;gap:10px}
-.plan li::before{content:"—";color:var(--muted);flex:none}
-.plan .btn{margin-top:auto}
-.plan.main{border-color:rgba(255,122,26,.42);background:linear-gradient(180deg,rgba(255,122,26,.09),var(--s1) 55%)}
-.plan.main .tag{border-color:var(--accent-l);color:var(--accent-h)}
-
-/* Вопросы */
-.faq{max-width:900px}
-details{border-top:1px solid var(--line);padding:18px 0}
-details:last-child{border-bottom:1px solid var(--line)}
-details summary{cursor:pointer;color:var(--silver);font-size:var(--t16);font-weight:600;list-style:none;
-  display:flex;justify-content:space-between;gap:16px}
-details summary::-webkit-details-marker{display:none}
-details summary::after{content:"+";font-family:var(--mono);color:var(--accent);flex:none}
-details[open] summary::after{content:"\2013"}
-details p{margin-top:12px;max-width:46em;font-size:var(--t14)}
-
-/* Форма */
-.req{background:radial-gradient(700px 400px at 85% 20%,rgba(255,122,26,.06),transparent 70%),var(--bg)}
-.form-card{border:1px solid var(--line2);border-radius:22px;padding:clamp(20px,2.4vw,28px);display:flex;flex-direction:column;gap:12px;
-  background:linear-gradient(180deg,var(--s2),var(--s1));box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
-.field{display:flex;flex-direction:column;gap:6px}
-.field label{font-size:var(--t12);color:var(--muted);font-weight:500}
-.field input{min-height:48px;padding:0 14px;border:1px solid var(--line2);border-radius:12px;background:rgba(0,0,0,.25);
-  color:var(--silver);font:var(--t14) var(--font)}
-.field input::placeholder{color:#6d717b}
-.field input:focus{outline:2px solid var(--accent-l);outline-offset:1px;border-color:transparent}
-.agree{display:flex;gap:10px;align-items:flex-start;font-size:var(--t12);color:var(--muted)}
-.agree input{margin-top:3px;accent-color:var(--accent)}
-.trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
-.form-err{color:var(--accent-h);font-size:var(--t12);min-height:1em}
-.form-note{font-size:var(--t12);color:var(--muted)}
-.sent{border:1px solid var(--edge);border-radius:12px;padding:12px}
-
-/* Футер */
-.foot{border-top:1px solid var(--line);padding:clamp(44px,5vw,72px) 0 28px;background:var(--s1)}
-.fcols{display:grid;grid-template-columns:1.3fr repeat(3,1fr);gap:32px}
-@media(max-width:860px){.fcols{grid-template-columns:1fr 1fr}}
-@media(max-width:520px){.fcols{grid-template-columns:1fr 1fr;gap:28px 16px}.fcols>:first-child{grid-column:1/-1}}
-.fcol .fh{font-size:12px;font-family:var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 12px;font-weight:600}
-.fcol a{display:block;font-size:var(--t14);color:var(--text);text-decoration:none;padding:4px 0}
-.fcol a:hover{color:var(--silver)}
-.fbot{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px;
-  justify-content:space-between;font-size:var(--t12);color:var(--muted)}
-.fbot a{color:var(--text);display:inline-block;padding:8px 0}
-
-/* Появление при прокрутке — без JS, на scroll-driven animations: анимация идёт
-   на композиторе и не трогает основной поток. Где не поддерживается — всё
-   просто видно сразу. Первый экран не анимируется: это LCP. */
-@supports (animation-timeline: view()){
-  @media (prefers-reduced-motion: no-preference){
-    .band .head,.band .card,.band .split>*,.kpis{animation:rise linear both;animation-timeline:view();animation-range:entry 0% entry 40%}
-  }
-}
-@keyframes rise{from{transform:translateY(28px)}to{transform:none}}
-@media print{*{animation:none!important}}
-
-a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:8px}
-
-@media(max-width:640px){
-  .hero-t{gap:20px}
-  .checkbar{flex-direction:column}
-  .checkbar input,.checkbar .btn{width:100%;flex:0 0 auto}
-  th,td{padding:8px;font-size:13px}
-  
-  .bar{min-width:40px}
-  .cmp{min-width:0}
-  .cmp thead{display:none}
-  .cmp tbody tr{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:16px;border-bottom:1px solid var(--line)}
-  .cmp tbody tr:last-child{border-bottom:0}
-  .cmp tbody th{grid-column:1/-1;width:auto;padding:0 0 6px;border:0;font-size:14.5px}
-  .cmp tbody td{border:0;padding:8px 4px;border-radius:8px;background:rgba(255,255,255,.025);display:flex;flex-direction:column;gap:4px;align-items:center}
-  .cmp tbody td.us{background:rgba(255,122,26,.08)}
-  .cmp tbody td::before{font:10.5px var(--mono);color:var(--muted);letter-spacing:.02em}
-  .cmp tbody td:nth-of-type(1)::before{content:"Агентство"}
-  .cmp tbody td:nth-of-type(2)::before{content:"Мониторинг"}
-  .cmp tbody td:nth-of-type(3)::before{content:"Namedin";color:var(--accent-h)}
-  .cmp i{font-size:12.5px;text-align:center}
-  
-  .fbot{flex-direction:column}
-}
-@media (prefers-reduced-motion: reduce){
-  html{scroll-behavior:auto}
-  .btn,.btn:hover{transform:none}
-}
-@view-transition{navigation:auto}
-.split>*{min-width:0}
-@media(max-width:380px){.navact .btn.sm{padding:8px 12px;font-size:13px}.brand span{font-size:15px}.brand{gap:7px}}
-html,body{overflow-x:clip}
-.skip{position:absolute;left:12px;top:-60px;z-index:100;padding:10px 14px;border-radius:10px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600}.skip:focus{top:12px}
-</style>
+<link rel="preload" href="/assets/fonts/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/steel.css">
+<link rel="stylesheet" href="/assets/home.css">
 <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@graph": [
@@ -596,6 +100,8 @@ html,body{overflow-x:clip}
       "@id": "https://getnamedin.com/#faq",
       "inLanguage": "ru",
       "mainEntity": [
+        {"@type": "Question", "name": "Нужен ли вам доступ к моему сайту?", "acceptedAnswer": {"@type": "Answer", "text": "Для замера — нет: мы читаем только открытые страницы, как обычный посетитель. Если правки вносите сами, доступ не нужен вообще. Если поручаете их нам, договоримся о доступе до начала платной работы."}},
+        {"@type": "Question", "name": "Как проходит оплата?", "acceptedAnswer": {"@type": "Answer", "text": "Сначала бесплатный замер. Если решите продолжать, мы выставим счёт на выбранный тариф. После оплаты на вашу почту придёт ссылка для создания пароля, и вы войдёте в приложение. Карту на сайте мы не просим."}},
         {
           "@type": "Question",
           "name": "Чем Namedin отличается от SEO?",
@@ -660,43 +166,60 @@ html,body{overflow-x:clip}
 
 <a class="skip" href="#request">Перейти к заявке</a>
 <header class="top"><div class="wrap"><div class="nav">
-  <a class="brand" href="/"><svg class="logo-m" viewBox="0 0 32 32" aria-hidden="true" style="width:28px;height:28px;flex:none"><defs><linearGradient id="nmg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc08a"/><stop offset=".55" stop-color="#ff7a1a"/><stop offset="1" stop-color="#e8500c"/></linearGradient></defs><path d="M8 3h16a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6H15.5l-6.2 4.6c-.7.5-1.6 0-1.6-.8V25A6 6 0 0 1 2 19V9a6 6 0 0 1 6-6z" fill="url(#nmg)"/><path d="M10.5 19V9.6l11 9.4V9.6" fill="none" stroke="#1a0b02" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Namedin</span></a>
+  <a class="brand" href="/"><svg class="logo-m" viewBox="0 0 32 32" aria-hidden="true"><path class="lb" d="M8 3h16a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6H15.5l-6.2 4.6c-.7.5-1.6 0-1.6-.8V25A6 6 0 0 1 2 19V9a6 6 0 0 1 6-6z"/><path class="ln" d="M10.5 19V9.6l11 9.4V9.6"/></svg><span>Namedin</span></a>
   <nav class="navlinks" aria-label="Разделы">
     <a href="#diff">Отличия</a>
     <a href="#how">Как работает</a>
+    <a href="#report">Пример отчёта</a>
     <a href="#trust">Прозрачность</a>
     <a href="#pricing">Цены</a>
     <a href="#faq">Вопросы</a>
   </nav>
   <div class="navact">
-    <a class="btn sm" data-cta="cta-1" href="#request">Проверить бесплатно</a>
+    <a class="btn sm" data-cta="cta-1" href="#request">Проверить<span class="w"> бесплатно</span></a>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Открыть меню"><i></i><i></i></button>
   </div>
-</div></div></header>
+</div></div>
+<nav class="menu" id="menu" aria-label="Меню" hidden>
+  <a href="#diff">Отличия</a>
+  <a href="#how">Как работает</a>
+  <a href="#report">Пример отчёта</a>
+  <a href="#trust">Прозрачность</a>
+  <a href="#pricing">Цены</a>
+  <a href="#faq">Вопросы</a>
+  <a class="btn" href="#request">Получить бесплатный замер</a>
+</nav>
+</header>
 
+<div class="scene" id="scene" aria-hidden="true"></div>
 <main>
-<section class="hero"><div class="wrap"><div class="hero-g">
-  <div class="hero-t">
-    <p class="eyebrow"><i>●</i> Приложение для продвижения в ответах нейросетей</p>
-    <h1>Продвижение в нейросетях, <span class="ac">которое вы видите целиком</span></h1>
-    <p class="lead">Namedin — приложение, а не агентство. Оно показывает, что ChatGPT, Алиса и ещё девять нейросетей отвечают вашим покупателям, предлагает правки и отчитывается о каждом изменении. Вы решаете, что публиковать.</p>
-    <form class="checkbar" id="quick" novalidate>
-      <input id="q-dom" maxlength="200" type="text" inputmode="url" autocomplete="url" placeholder="ваш-сайт.ru" aria-label="Ваш сайт">
-      <button class="btn" type="submit">Проверить бесплатно <span class="ar" aria-hidden="true">→</span></button>
-    </form>
-    <div class="assure"><span>Первый замер бесплатно</span><span>Отчёт за 2–3 рабочих дня</span><span>Без карты и обязательного звонка</span></div>
+<section class="hero">
+  <div class="wrap hero-g">
+    <h1>Продвижение в&nbsp;нейросетях, которое вы видите целиком</h1>
+    <div class="wave"><span class="wps" aria-hidden="true"><i class="wp d" style="--x:-9%;--y:90%"></i><i class="wp d" style="--x:8%;--y:68%"></i><i class="wp d" style="--x:27%;--y:36%"></i><i class="wp d" style="--x:50%;--y:54%"></i><i class="wp d" style="--x:71%;--y:30%;--z:0" data-glass></i><i class="wp d" style="--x:90%;--y:50%"></i><i class="wp d" style="--x:109%;--y:86%"></i><i class="wp m" style="--x:-26%;--y:72%"></i><i class="wp m" style="--x:14%;--y:46%"></i><i class="wp m" style="--x:46%;--y:58%"></i><i class="wp m" style="--x:78%;--y:40%;--z:0" data-glass></i><i class="wp m" style="--x:126%;--y:62%"></i></span></div>
+    <div class="hero-c">
+      <p class="lead">Namedin показывает, что ChatGPT, Алиса и ещё девять нейросетей отвечают вашим покупателям, предлагает правки и отчитывается о каждом изменении. Это приложение, а не агентство: что публиковать, решаете вы.</p>
+      <form class="checkbar" id="quick" novalidate>
+        <input id="q-dom" maxlength="200" type="text" inputmode="url" autocomplete="url" placeholder="ваш-сайт.ru" aria-label="Ваш сайт">
+        <button class="btn" type="submit">Проверить бесплатно</button>
+      </form>
+      <p class="assure">Первый замер бесплатно, отчёт за 2–3 рабочих дня. Без карты и обязательного звонка.</p>
+    </div>
   </div>
+</section>
 
-  <figure class="pv app" id="pv" aria-label="Демо приложения Namedin: семь шагов от понимания бизнеса до проверки результата" style="margin:0">
+<section class="band demo" aria-label="Демо приложения"><div class="wrap">
+  <figure class="pv app" id="pv" data-fan="left" aria-label="Демо приложения Namedin: семь шагов от понимания бизнеса до проверки результата">
     <div class="pv-h"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>Namedin · приложение</span><span class="url">ваш-сайт.ru</span><span class="demo-b">демо</span></div>
     <div class="ap">
       <ol class="ap-nav" role="tablist" aria-label="Шаги работы в приложении">
-        <li><button type="button" role="tab" data-i="0" id="apt0" aria-controls="aps0">Понимание бизнеса</button></li>
-        <li><button type="button" role="tab" data-i="1" id="apt1" aria-controls="aps1">Вопросы покупателей</button></li>
-        <li><button type="button" role="tab" data-i="2" id="apt2" aria-controls="aps2">Замеры</button></li>
-        <li><button type="button" role="tab" data-i="3" id="apt3" aria-controls="aps3">Разбор</button></li>
-        <li><button type="button" role="tab" data-i="4" id="apt4" aria-controls="aps4">План</button></li>
-        <li><button type="button" role="tab" data-i="5" id="apt5" aria-controls="aps5">Изменения на сайте</button></li>
-        <li><button type="button" role="tab" data-i="6" id="apt6" aria-controls="aps6">Проверка</button></li>
+        <li role="presentation"><button type="button" role="tab" data-port data-i="0" id="apt0" aria-controls="aps0">Понимание бизнеса</button></li>
+        <li role="presentation"><button type="button" role="tab" data-port data-i="1" id="apt1" aria-controls="aps1">Вопросы покупателей</button></li>
+        <li role="presentation"><button type="button" role="tab" data-port data-i="2" id="apt2" aria-controls="aps2">Замеры</button></li>
+        <li role="presentation"><button type="button" role="tab" data-port data-i="3" id="apt3" aria-controls="aps3">Разбор</button></li>
+        <li role="presentation"><button type="button" role="tab" data-port data-i="4" id="apt4" aria-controls="aps4">План</button></li>
+        <li role="presentation"><button type="button" role="tab" data-port data-i="5" id="apt5" aria-controls="aps5">Изменения на сайте</button></li>
+        <li role="presentation"><button type="button" role="tab" data-port data-i="6" id="apt6" aria-controls="aps6">Проверка</button></li>
       </ol>
       <div class="ap-main">
 
@@ -776,57 +299,81 @@ html,body{overflow-x:clip}
     </div>
     <div class="ap-foot"><span class="ap-step" aria-live="polite">Шаг 1 из 7</span><span class="ap-bar"><i></i></span><span class="ap-hint">нажмите на шаг, чтобы посмотреть</span></div>
   </figure>
-</div>
-
-  <div class="mq-wrap">
-    <p class="mq-t">Проверяем ответы 11 нейросетей</p>
-    <div class="mq" aria-label="Нейросети, которые мы проверяем: ChatGPT, Алиса AI, Яндекс Нейро, Gemini, Perplexity, Claude, GigaChat, DeepSeek, Copilot, Grok, AI Overviews"><div class="mq-in" aria-hidden="true"><span>ChatGPT</span><span>Алиса AI</span><span>Яндекс Нейро</span><span>Gemini</span><span>Perplexity</span><span>Claude</span><span>GigaChat</span><span>DeepSeek</span><span>Copilot</span><span>Grok</span><span>AI Overviews</span><span>ChatGPT</span><span>Алиса AI</span><span>Яндекс Нейро</span><span>Gemini</span><span>Perplexity</span><span>Claude</span><span>GigaChat</span><span>DeepSeek</span><span>Copilot</span><span>Grok</span><span>AI Overviews</span></div></div>
-  </div>
 </div></section>
 
-<section class="band alt" id="diff"><div class="wrap">
+<section class="ais"><span class="wps" aria-hidden="true"><i class="wp m" style="--x:124%;--y:20%"></i><i class="wp m" style="--x:124%;--y:90%"></i></span><div class="wrap side">
+  <p class="ais-t">Проверяем ответы одиннадцати нейросетей</p>
+  <ul class="ais-l"><li>ChatGPT</li><li>Алиса AI</li><li>Яндекс Нейро</li><li>Gemini</li><li>Perplexity</li><li>Claude</li><li>GigaChat</li><li>DeepSeek</li><li>Copilot</li><li>Grok</li><li>AI Overviews</li></ul>
+</div></section>
+
+<section class="band" id="diff"><span class="wps" aria-hidden="true"><i class="wp d" style="--x:117%;--y:6%"></i><i class="wp m" style="--x:124%;--y:6%"></i></span><div class="wrap">
   <div class="head">
-    <p class="eyebrow">Чем мы отличаемся</p>
-    <h2>Не агентство и <span class="ac">не просто мониторинг</span></h2>
+    <h2>Не агентство и не просто мониторинг</h2>
     <p class="body">Агентство работает за вас, но что именно оно поменяло, видно только в отчёте раз в месяц. Мониторинг показывает графики, но не говорит, что с ними делать. Namedin объединяет оба подхода в одном приложении и ничего не скрывает.</p>
+    <span class="wps" aria-hidden="true"><i class="wp m" style="--x:132%;--y:100%"></i></span>
   </div>
-  <div class="cmp-wrap card">
+  <div class="cmp-wrap">
+    <div class="sheet" data-fan="right">
     <table class="cmp">
       <thead><tr><th scope="col"><span class="sr">Что вы получаете</span></th><th scope="col">Агентство</th><th scope="col">Сервис мониторинга</th><th scope="col" class="us">Namedin</th></tr></thead>
       <tbody>
-        <tr><th scope="row">Что нейросети отвечают на вопросы ваших покупателей</th><td><i class="p">в отчёте</i></td><td><i class="y">✓</i></td><td class="us"><i class="y">✓</i></td></tr>
-        <tr><th scope="row">С каких сайтов нейросеть берёт названия и кому они принадлежат</th><td><i class="n">—</i></td><td><i class="p">частично</i></td><td class="us"><i class="y">✓</i></td></tr>
-        <tr><th scope="row">План правок: что сделать первым и почему</th><td><i class="y">✓</i></td><td><i class="n">—</i></td><td class="us"><i class="y">✓</i></td></tr>
-        <tr><th scope="row">Каждое изменение видно до публикации, без вашего «да» ничего не выходит</th><td><i class="n">—</i></td><td><i class="n">—</i></td><td class="us"><i class="y">✓</i></td></tr>
-        <tr><th scope="row">Повторный замер по той же формуле</th><td><i class="p">не всегда</i></td><td><i class="y">✓</i></td><td class="us"><i class="y">✓</i></td></tr>
-        <tr><th scope="row">Можно делать самим или поручить нам</th><td><i class="n">только они</i></td><td><i class="n">только сами</i></td><td class="us"><i class="y">✓ оба</i></td></tr>
+        <tr data-port><th scope="row">Что нейросети отвечают на вопросы ваших покупателей</th><td><i class="p">в отчёте</i></td><td><i class="y">✓</i></td><td class="us"><i class="y">✓</i></td></tr>
+        <tr data-port><th scope="row">С каких сайтов нейросеть берёт названия и кому они принадлежат</th><td><i class="n">—</i></td><td><i class="p">частично</i></td><td class="us"><i class="y">✓</i></td></tr>
+        <tr data-port><th scope="row">План правок: что сделать первым и почему</th><td><i class="y">✓</i></td><td><i class="n">—</i></td><td class="us"><i class="y">✓</i></td></tr>
+        <tr data-port><th scope="row">Каждое изменение видно до публикации, без вашего «да» ничего не выходит</th><td><i class="n">—</i></td><td><i class="n">—</i></td><td class="us"><i class="y">✓</i></td></tr>
+        <tr data-port><th scope="row">Повторный замер по той же формуле</th><td><i class="p">не всегда</i></td><td><i class="y">✓</i></td><td class="us"><i class="y">✓</i></td></tr>
+        <tr data-port><th scope="row">Можно делать самим или поручить нам</th><td><i class="n">только они</i></td><td><i class="n">только сами</i></td><td class="us"><i class="y">✓ оба</i></td></tr>
       </tbody>
     </table>
+    <p class="cap">Сравнение с типичными форматами работы на рынке, а не с конкретными компаниями.</p>
+    </div>
   </div>
-  <p class="cap" style="margin-top:14px">Сравнение с типичными форматами работы на рынке, а не с конкретными компаниями.</p>
 </div></section>
 
-<section class="band" id="how"><div class="wrap">
+<section class="band" id="how"><span class="wps" aria-hidden="true"><i class="wp d" style="--x:-12%;--y:3%"></i><i class="wp m" style="--x:-24%;--y:8%"></i><i class="wp m" style="--x:-24%;--y:92%"></i></span><div class="wrap">
   <div class="head">
-    <p class="eyebrow">Как это работает</p>
-    <h2>Три шага, и вы <span class="ac">видите всю картину</span></h2>
+    <h2>Три шага, и вы видите всю картину</h2>
   </div>
-  <ol class="g3 steps3">
-    <li class="card st3"><span class="st3-n">1</span><h3>Укажите сайт</h3><p>Приложение прочитает его, соберёт факты о компании и подберёт 15 вопросов, по которым покупатели выбирают в вашей категории.</p></li>
-    <li class="card st3"><span class="st3-n">2</span><h3>Получите замер</h3><p>Вы увидите, кого нейросети называют вместо вас и с каких сайтов берут ответ. Первый замер бесплатный, готов за 2–3 рабочих дня.</p></li>
-    <li class="card st3"><span class="st3-n">3</span><h3>Утверждайте правки</h3><p>Приложение подскажет, что поменять в первую очередь. Делаете сами или поручаете нам, а повторный замер показывает, что сработало.</p></li>
+  <ol class="steps3">
+    <li class="st3"><span class="wps" aria-hidden="true"><i class="wp d" style="--x:8%;--y:-10%"></i><i class="wp d" style="--x:15%;--y:30%"></i><i class="wp d" style="--x:34%;--y:66%"></i></span><div class="st3-b"><span class="st3-n">1</span><h3>Укажите сайт</h3><p>Приложение прочитает его, соберёт факты о компании и подберёт 15 вопросов, по которым покупатели выбирают в вашей категории.</p></div></li>
+    <li class="st3"><span class="wps" aria-hidden="true"><i class="wp d" style="--x:62%;--y:6%"></i><i class="wp d" style="--x:80%;--y:22%"></i><i class="wp d" style="--x:86%;--y:46%"></i><i class="wp d" style="--x:72%;--y:74%"></i></span><div class="st3-b"><span class="st3-n">2</span><h3>Получите замер</h3><p>Вы увидите, кого нейросети называют вместо вас и с каких сайтов берут ответ. Первый замер бесплатный, готов за 2–3 рабочих дня.</p></div></li>
+    <li class="st3"><span class="wps" aria-hidden="true"><i class="wp d" style="--x:38%;--y:-2%"></i><i class="wp d" style="--x:18%;--y:14%"></i><i class="wp d" style="--x:12%;--y:40%"></i><i class="wp d" style="--x:24%;--y:74%"></i></span><div class="st3-b"><span class="st3-n">3</span><h3>Утверждайте правки</h3><p>Приложение подскажет, что поменять в первую очередь. Делаете сами или поручаете нам, а повторный замер показывает, что сработало.</p><a data-cta="how-req" class="btn" href="#request">Начать с бесплатного замера</a></div></li>
   </ol>
-  <div class="ctaline" style="margin-top:28px"><a data-cta="how-req" class="btn" href="#request">Начать с бесплатного замера <span class="ar" aria-hidden="true">→</span></a></div>
 </div></section>
 
-<section class="band alt" id="trust"><div class="wrap">
+<section class="band" id="report"><span class="wps" aria-hidden="true"><i class="wp d" style="--x:62%;--y:1%"></i><i class="wp d" style="--x:118%;--y:9%"></i><i class="wp m" style="--x:-24%;--y:3%"></i></span><div class="wrap">
   <div class="head">
-    <p class="eyebrow">Прозрачность</p>
-    <h2>Всё, что меняется, <span class="ac">видно в приложении</span></h2>
+    <h2>Вот что придёт вам после замера</h2>
+    <p class="body">Короткий отчёт, который понятен без специалиста: кого называет ИИ, откуда он это взял и что поправить первым. Он остаётся у вас, даже если вы решите не продолжать.</p>
+    <span class="wps" aria-hidden="true"><i class="wp m" style="--x:-26%;--y:116%"></i></span>
+  </div>
+  <article class="rep" data-fan="right" aria-label="Пример отчёта Namedin">
+    <header class="rep-h"><b>Отчёт · ваш-сайт.ru</b><span>CRM для малого бизнеса · 15 вопросов</span><span class="demo-b">пример, цифры условные</span></header>
+    <section data-port class="rep-r"><div><h3>Кого называет ИИ</h3><p>Вас назвали в одном ответе из пятнадцати. Чаще всего покупателю советуют компанию А.</p></div>
+      <ul class="bars"><li><span>Компания А</span><i style="--w:60%"></i><b>9 из 15</b></li><li><span>Компания Б</span><i style="--w:40%"></i><b>6 из 15</b></li><li><span>Компания В</span><i style="--w:27%"></i><b>4 из 15</b></li><li class="you"><span>Вы</span><i style="--w:7%"></i><b>1 из 15</b></li></ul></section>
+    <section data-port class="rep-r"><div><h3>Откуда он это берёт</h3><p>Из обзоров, где вас нет, и с сайтов конкурентов. Ваш сайт нейросети почти не читают.</p></div>
+      <ul class="bars"><li><span>Обзоры и подборки</span><i style="--w:41%"></i><b>41%</b></li><li><span>Сайты конкурентов</span><i style="--w:27%"></i><b>27%</b></li><li><span>Каталоги и рейтинги</span><i style="--w:18%"></i><b>18%</b></li><li class="you"><span>Ваш сайт</span><i style="--w:2%"></i><b>2%</b></li></ul></section>
+    <section data-port class="rep-r"><div><h3>Что исправить первым</h3><p>Правки идут по порядку: сначала те, от которых больше пользы.</p></div>
+      <ol class="todo"><li>Сделать страницу сравнения с ценами и составом тарифов</li><li>Выровнять факты о компании в трёх каталогах</li><li>Попасть в обзор, который цитируют четыре нейросети</li></ol></section>
+    <section data-port class="rep-r"><div><h3>Как это проверить</h3><p>К каждой цифре приложены вопрос, дата и полный ответ нейросети.</p></div>
+      <blockquote><span>Вопрос покупателя</span>«CRM с интеграцией с 1С — что недорого?»<span>Дата, нейросеть и ответ целиком — в отчёте</span></blockquote></section>
+    <footer class="rep-n">Хотите увидеть настоящие данные? Откройте наш <a href="/report/crm-rossiya/">разбор категории «CRM»</a>: все вопросы, ответы и источники.</footer>
+  </article>
+</div><span class="wps" aria-hidden="true"><i class="wp d" style="--x:-14%;--y:86%"></i><i class="wp d" style="--x:14%;--y:97.5%"></i></span></section>
+
+<section class="band" id="trust"><span class="wps" aria-hidden="true"><i class="wp d" style="--x:58%;--y:-4%"></i><i class="wp d" style="--x:84%;--y:8%"></i><i class="wp d" style="--x:76%;--y:46%"></i><i class="wp d" style="--x:96%;--y:70%"></i><i class="wp d" style="--x:116%;--y:90%"></i><i class="wp m" style="--x:50%;--y:0%"></i><i class="wp m" style="--x:124%;--y:8%"></i><i class="wp m" style="--x:124%;--y:92%"></i></span><div class="wrap trust-g">
+  <div class="trust-t">
+  <div class="head">
+    <h2>Всё, что меняется, видно в приложении</h2>
     <p class="body">Каждая правка — на вашем сайте, в каталоге или на внешней площадке — попадает в журнал: что сделано, когда, кто одобрил и что это дало в следующем замере.</p>
   </div>
-  <div class="split trust-g">
-    <figure class="card log" aria-label="Пример журнала изменений в приложении Namedin" style="margin:0">
+    <div class="trust-l">
+      <div><h3>Гарантия результата</h3><p>Если за три оплаченных месяца не вырастет ни один из трёх показателей, четвёртый месяц работаем бесплатно. <a href="/mozhno-li-garantirovat-mesto-v-otvetah-ii/">Условия</a></p></div>
+      <div><h3>Только честные методы</h3><p>Не покупаем отзывы, не создаём фальшивые аккаунты и не генерируем страницы пачками. Только проверяемые факты о вас там, где их читают нейросети.</p></div>
+      <div><h3>Любую цифру можно перепроверить</h3><p>Методика открыта, веса индекса опубликованы. Любой ответ из отчёта можно повторить вручную. <a href="/kak-proverit-upominaniya/">Как проверить самому</a></p></div>
+    </div>
+  </div>
+    <figure class="card log" aria-label="Пример журнала изменений в приложении Namedin">
       <div class="log-h"><span>Журнал изменений</span><span class="demo-b">пример</span></div>
       <ul>
         <li><time>12 дек</time><div><b>Страница «Сравнение тарифов»</b><span>опубликована · одобрил владелец</span></div><em class="g">+3 ответа с вашим названием</em></li>
@@ -835,40 +382,33 @@ html,body{overflow-x:clip}
         <li><time>2 дек</time><div><b>Замер №2: 15 вопросов, 4 нейросети</b><span>готов · сравнение с замером №1</span></div><em class="w">доля голоса 7% → 19%</em></li>
       </ul>
     </figure>
-    <div class="trust-l">
-      <div><h3>Гарантия результата</h3><p>Если за три оплаченных месяца не вырастет ни один из трёх показателей, четвёртый месяц работаем бесплатно. <a href="/mozhno-li-garantirovat-mesto-v-otvetah-ii/">Условия</a></p></div>
-      <div><h3>Только честные методы</h3><p>Не покупаем отзывы, не создаём фальшивые аккаунты и не генерируем страницы пачками. Только проверяемые факты о вас там, где их читают нейросети.</p></div>
-      <div><h3>Любую цифру можно перепроверить</h3><p>Методика открыта, веса индекса опубликованы. Любой ответ из отчёта можно повторить вручную. <a href="/kak-proverit-upominaniya/">Как проверить самому</a></p></div>
-    </div>
-  </div>
 </div></section>
 
-<section class="band" id="pricing"><div class="wrap">
+<section class="band" id="pricing"><span class="wps" aria-hidden="true"><i class="wp d" style="--x:117%;--y:6%"></i><i class="wp m" style="--x:124%;--y:4%"></i></span><div class="wrap">
   <div class="head">
-    <p class="eyebrow">Цены</p>
-    <h2><span class="ac">Начните бесплатно.</span> Дальше — сами или с нами</h2>
+    <h2>Начните бесплатно. Дальше — сами или с нами</h2>
     <p class="body">Первый замер бесплатный. Потом выбирайте: работать в приложении своей командой или поручить материалы нам — вы только одобряете их. Приложение входит во все тарифы.</p>
+    <span class="wps" aria-hidden="true"><i class="wp m" style="--x:132%;--y:100%"></i></span>
   </div>
-  <div class="plans" aria-label="Тарифы Namedin">
-    <div class="card plan"><span class="tag">Первый шаг</span><h3>Signal Scan</h3><p class="price">0 ₽</p>
+  <div class="plans" data-fan="right" aria-label="Тарифы Namedin">
+    <div data-port class="plan"><span class="tag">Первый шаг</span><h3>Signal Scan</h3><p class="price">0 ₽</p>
       <ul><li>Однократный замер: 15 вопросов в одной категории</li><li>Реальные ответы ИИ и список источников</li><li>Отчёт за 2–3 рабочих дня, без карты</li></ul>
       <a data-cta="price-form" class="btn glass wide" href="#request">Получить бесплатно</a></div>
-    <div class="card plan"><span class="tag">Сами, своей командой</span><h3>Контроль</h3><p class="price">29 500 ₽ <small>/ мес.</small></p>
+    <div data-port class="plan"><span class="tag">Сами, своей командой</span><h3>Контроль</h3><p class="price">29 500 ₽ <small>/ мес.</small></p>
       <ul><li>Одна категория, 15 вопросов, два среза</li><li>Конкуренты, источники и план правок в приложении</li><li>Материалы готовит и публикует ваша команда</li></ul>
-      <a data-cta="price-control" class="btn glass wide" href="#request">Обсудить</a></div>
-    <div class="card plan main"><span class="tag">Вместе с нами</span><h3>Продвижение</h3><p class="price">89 000 ₽ <small>/ мес.</small></p>
+      <a data-cta="price-control" data-plan="Контроль" class="btn glass wide" href="#request">Обсудить</a></div>
+    <div data-port class="plan main"><span class="tag">Вместе с нами</span><h3>Продвижение</h3><p class="price">89 000 ₽ <small>/ мес.</small></p>
       <ul><li>Одна категория, 15 вопросов</li><li>Два новых материала и обновление страницы, внедрение согласованных изменений</li><li>Работа по двум внешним площадкам и два среза</li></ul>
-      <a data-cta="price-main" class="btn wide" href="#request">Начать с замера</a></div>
-    <div class="card plan"><span class="tag">Две категории, вместе с нами</span><h3>Расширение</h3><p class="price">149 000 ₽ <small>/ мес.</small></p>
+      <a data-cta="price-main" data-plan="Продвижение" class="btn wide" href="#request">Начать с замера</a></div>
+    <div data-port class="plan"><span class="tag">Две категории, вместе с нами</span><h3>Расширение</h3><p class="price">149 000 ₽ <small>/ мес.</small></p>
       <ul><li>Один бренд, 30 вопросов</li><li>Три новых материала и обновление страницы</li><li>Работа по четырём внешним площадкам и два среза</li></ul>
-      <a data-cta="price-ext" class="btn glass wide" href="#request">Обсудить</a></div>
+      <a data-cta="price-ext" data-plan="Расширение" class="btn glass wide" href="#request">Обсудить</a></div>
+    <p class="cap plan-note">Продвижение и Расширение — план на три месяца с ежемесячной оплатой. Платные размещения — отдельный согласованный бюджет. Перечень ИИ и доступы проверяем до начала оплачиваемого цикла. <a href="/skolko-stoit-prodvizhenie-v-otvetah-ii/">Полный состав и границы тарифов →</a></p>
   </div>
-  <p class="cap" style="margin-top:22px">Продвижение и Расширение — план на три месяца с ежемесячной оплатой. Платные размещения — отдельный согласованный бюджет. Перечень ИИ и доступы проверяем до начала оплачиваемого цикла. <a href="/skolko-stoit-prodvizhenie-v-otvetah-ii/">Полный состав и границы тарифов →</a></p>
-  <div class="ctaline" style="margin-top:18px"><a data-cta="price-req" class="btn glass" href="#request">Обсудить тариф</a></div>
 </div></section>
 
-<section class="band alt" id="faq"><div class="wrap">
-  <div class="head"><p class="eyebrow">Вопросы</p><h2>Коротко о главном</h2></div>
+<section class="band" id="faq"><span class="wps" aria-hidden="true"><i class="wp d" style="--x:-9%;--y:14%"></i><i class="wp d" style="--x:9%;--y:46%"></i><i class="wp d" style="--x:6%;--y:72%"></i><i class="wp d" style="--x:-13%;--y:97%"></i><i class="wp m" style="--x:-24%;--y:8%"></i><i class="wp m" style="--x:-24%;--y:92%"></i></span><div class="wrap side">
+  <div class="head"><h2>Коротко о главном</h2></div>
   <div class="faq">
     <details><summary>Чем Namedin отличается от SEO?</summary>
       <p class="body">SEO поднимает сайт в списке ссылок. Namedin работает с ответом нейросети — с тем, назовёт ли она вашу компанию. Можно быть первым в поиске и не попадать в ответы ИИ вообще. <a href="/chem-otlichaetsya-ot-seo/">Подробный разбор</a>.</p></details>
@@ -882,38 +422,49 @@ html,body{overflow-x:clip}
       <p class="body">Мы фиксируем три показателя: долю ответов с вашим названием, долю ответов со ссылкой на ваш сайт и индекс видимости в ИИ. Если за три оплаченных месяца ни один не вырастет, четвёртый месяц работаем бесплатно — при условии, что согласованные материалы опубликованы вовремя. Конкретное место в каждом ответе не обещаем: нейросеть собирает ответ заново при каждом запросе. <a href="/mozhno-li-garantirovat-mesto-v-otvetah-ii/">Условия гарантии</a>.</p></details>
     <details><summary>Можно ли поручить всю работу вам?</summary>
       <p class="body">Да. На тарифах «Продвижение» и «Расширение» материалы готовим и публикуем мы, а вы только одобряете их в приложении. Двух прямых конкурентов в одной категории одновременно не ведём.</p></details>
+    <details><summary>Нужен ли вам доступ к моему сайту?</summary>
+      <p>Для замера — нет: мы читаем только открытые страницы, как обычный посетитель. Если правки вносите сами, доступ не нужен вообще. Если поручаете их нам, договоримся о доступе до начала платной работы.</p></details>
+    <details><summary>Как проходит оплата?</summary>
+      <p>Сначала бесплатный замер. Если решите продолжать, мы выставим счёт на выбранный тариф. После оплаты на вашу почту придёт ссылка для создания пароля, и вы войдёте в приложение. Карту на сайте мы не просим.</p></details>
     <details><summary>Что будет после бесплатного замера?</summary>
       <p class="body">Вы получите отчёт: кого называют нейросети, откуда они берут ответ и что поправить первым. Дальше решаете сами — продолжать или нет. Звонить и уговаривать не будем.</p></details>
   </div>
 </div></section>
 
-<section class="band req" id="request"><div class="wrap"><div class="split">
+<section class="band req" id="request"><span class="wps" aria-hidden="true"><i class="wp d" style="--x:-15%;--y:16%"></i><i class="wp m" style="--x:50%;--y:0%"></i><i class="wp m" style="--x:124%;--y:8%"></i></span><div class="wrap"><div class="split">
   <div class="stack">
-    <p class="eyebrow"><i>●</i> Бесплатный замер</p>
-    <h2>Проверьте, <span class="ac">называет ли ИИ</span> вашу компанию</h2>
+    <h2>Проверьте, называет ли ИИ вашу компанию</h2>
     <p class="body">Ваши покупатели уже задают нейросетям вопросы о вашей категории. Проверьте, появляетесь ли вы в этих ответах — и кто появляется вместо вас.</p>
-    <p class="cap">Без карты и без обязательного звонка. Отчёт придёт за 2–3 рабочих дня независимо от того, будем ли мы работать дальше.</p>
+    <p class="cap">Без карты и без обязательного звонка.</p>
+    <ol class="after" aria-label="Что будет после заявки">
+      <li><b>Сейчас</b>Вы оставляете сайт и контакт. Это занимает минуту.</li>
+      <li><b>До 48 часов</b>Отвечаем и, если нужно, уточняем категорию.</li>
+      <li><b>2–3 рабочих дня</b>Присылаем отчёт с ответами нейросетей и планом правок.</li>
+      <li><b>Дальше решаете вы</b>Если продолжаем, выставляем счёт и после оплаты открываем доступ в приложение.</li>
+    </ol>
+    <span class="wps" aria-hidden="true"><i class="wp m" style="--x:132%;--y:100%"></i></span>
   </div>
 
-  <form class="form-card" id="req" novalidate>
-        <div class="field">
-          <label for="f-name">Как вас зовут <span style="text-transform:none">— необязательно</span></label>
+  <form class="form-card" id="req" data-fan="left" novalidate>
+        <p class="picked" id="f-plan" hidden><span>Вас интересует тариф <b></b></span><button type="button">Убрать</button></p>
+        <div class="field" data-port>
+          <label for="f-name">Как вас зовут <span>— необязательно</span></label>
           <input id="f-name" maxlength="80" name="name" type="text" autocomplete="given-name" placeholder="Имя">
         </div>
-        <div class="field">
+        <div class="field" data-port>
           <label for="f-dom">Ваш сайт</label>
           <input id="f-dom" maxlength="200" name="dom" type="text" inputmode="url" autocomplete="url" placeholder="ваш-сайт.ru" required>
         </div>
-        <div class="field">
-          <label for="f-cat">Категория или продукт <span style="text-transform:none">— необязательно</span></label>
+        <div class="field" data-port>
+          <label for="f-cat">Категория или продукт <span>— необязательно</span></label>
           <input id="f-cat" maxlength="160" name="cat" type="text" placeholder="Например: CRM для малого бизнеса">
         </div>
-        <div class="field">
+        <div class="field" data-port>
           <label for="f-to">Как с вами связаться</label>
           <input id="f-to" maxlength="120" name="to" type="text" autocomplete="email" placeholder="телефон или почта" required>
         </div>
-        <div class="field">
-          <label for="f-comp">Два конкурента <span style="text-transform:none">— необязательно</span></label>
+        <div class="field" data-port>
+          <label for="f-comp">Два конкурента <span>— необязательно</span></label>
           <input id="f-comp" maxlength="200" name="comp" type="text" placeholder="Например: Компания А, Компания Б">
         </div>
 
@@ -932,7 +483,8 @@ html,body{overflow-x:clip}
 
         <div class="sent" id="f-sent" role="status" hidden>
           <p class="body"><b>Заявка принята.</b></p>
-          <p class="form-note">Ответим в течение 48 часов.</p>
+          <p class="form-note">Ответим в течение 48 часов на контакт, который вы оставили. Отчёт пришлём за 2–3 рабочих дня.</p>
+          <p class="form-note">А пока посмотрите <a href="/report/crm-rossiya/">настоящий разбор категории «CRM»</a>.</p>
         </div>
       </form>
 </div></div></section>
@@ -941,7 +493,7 @@ html,body{overflow-x:clip}
 <footer class="foot"><div class="wrap">
   <div class="fcols">
     <div class="fcol">
-      <a class="brand" href="/" style="margin-bottom:12px"><svg class="logo-m" viewBox="0 0 32 32" aria-hidden="true" style="width:28px;height:28px;flex:none"><defs><linearGradient id="nmg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc08a"/><stop offset=".55" stop-color="#ff7a1a"/><stop offset="1" stop-color="#e8500c"/></linearGradient></defs><path d="M8 3h16a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6H15.5l-6.2 4.6c-.7.5-1.6 0-1.6-.8V25A6 6 0 0 1 2 19V9a6 6 0 0 1 6-6z" fill="url(#nmg2)"/><path d="M10.5 19V9.6l11 9.4V9.6" fill="none" stroke="#1a0b02" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Namedin</span></a>
+      <a class="brand" href="/" style="margin-bottom:12px"><svg class="logo-m" viewBox="0 0 32 32" aria-hidden="true"><path class="lb" d="M8 3h16a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6H15.5l-6.2 4.6c-.7.5-1.6 0-1.6-.8V25A6 6 0 0 1 2 19V9a6 6 0 0 1 6-6z"/><path class="ln" d="M10.5 19V9.6l11 9.4V9.6"/></svg><span>Namedin</span></a>
       <p class="cap">Приложение, в котором компании сами продвигают себя в ответах нейросетей: замер, разбор источников, план правок и проверка результата.</p>
     </div>
     <div class="fcol"><p class="fh">Продукт</p>
@@ -978,9 +530,9 @@ html,body{overflow-x:clip}
 
 
 
-<div id="ck" role="region" aria-label="Уведомление о cookies" style="position:fixed;left:16px;right:16px;bottom:16px;z-index:60;max-width:560px;margin:0 auto;display:none;gap:14px;align-items:center;flex-wrap:wrap;padding:14px 16px;border-radius:14px;background:rgba(20,20,24,.96);border:1px solid rgba(255,255,255,.12);box-shadow:0 10px 40px rgba(0,0,0,.45);color:#b8bcc5;font:14px/1.5 Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif">
-  <span style="flex:1 1 260px">Сайт не использует cookies для аналитики и рекламы. <a href="/cookies/" style="color:#ff9447">Подробнее</a></span>
-  <button type="button" id="ck-ok" style="cursor:pointer;border:0;border-radius:10px;padding:9px 16px;background:#ff7a1a;color:#140a02;font:600 14px Inter,-apple-system,BlinkMacSystemFont,sans-serif">Понятно</button>
+<div id="ck" role="region" aria-label="Уведомление о cookies" class="ck">
+  <span>Сайт не использует cookies для аналитики и рекламы. <a href="/cookies/">Подробнее</a></span>
+  <button type="button" id="ck-ok">Понятно</button>
 </div>
 <script src="/assets/site.js"></script>
 </body></html>

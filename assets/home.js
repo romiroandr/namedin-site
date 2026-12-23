@@ -12,11 +12,31 @@ try {
   if (quick) quick.addEventListener('submit', function (e) {
     e.preventDefault();
     var v = (document.getElementById('q-dom').value || '').trim();
+    window.dispatchEvent(new Event('namedin:flow'));
     var target = document.getElementById('f-dom');
     if (v && target) target.value = v;
     document.getElementById('request').scrollIntoView({behavior: reduce ? 'auto' : 'smooth'});
     setTimeout(function () { (v ? document.getElementById('f-to') : target).focus({preventScroll: true}); }, 500);
   });
+
+  // Меню на телефоне и планшете.
+  var burger = document.getElementById('burger'), menu = document.getElementById('menu');
+  function toggle(open) {
+    menu.hidden = !open; burger.setAttribute('aria-expanded', open);
+    burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+  }
+  if (burger && menu) {
+    burger.addEventListener('click', function () { toggle(menu.hidden); });
+    menu.addEventListener('click', function (e) { if (e.target.closest('a')) toggle(false); });
+    document.addEventListener('click', function (e) { if (!menu.hidden && !e.target.closest('.top')) toggle(false); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !menu.hidden) { toggle(false); burger.focus(); } });
+  }
+
+  // Тариф, который человек выбрал в ценах, приходит в форму и уходит вместе с заявкой.
+  var plan = '', picked = document.getElementById('f-plan');
+  function choose(name) { plan = name; picked.hidden = !name; picked.querySelector('b').textContent = name ? '«' + name + '»' : ''; }
+  document.querySelectorAll('[data-plan]').forEach(function (a) { a.addEventListener('click', function () { choose(a.getAttribute('data-plan')); }); });
+  if (picked) picked.querySelector('button').addEventListener('click', function () { choose(''); });
 
   var form = document.getElementById('req');
   if (!form) return;
@@ -31,7 +51,7 @@ try {
     var data = {
       name: form.name.value.trim(),
       dom: form.dom.value.trim(),
-      cat: form.cat.value.trim(),
+      cat: ((plan ? '[Тариф: ' + plan + '] ' : '') + form.cat.value.trim()).slice(0, 160),
       to: form.to.value.trim(),
       comp: form.comp.value.trim(),
       site: form.site.value.trim()
@@ -39,8 +59,11 @@ try {
 
     // Обязательны только сайт и контакт: чем короче первый шаг, тем больше
     // людей его проходят. Имя и категорию спрашиваем уже в переписке.
-    if (!data.dom || !data.to) {
-      err.textContent = 'Нужны только сайт и способ связи — остальное необязательно.';
+    var bad = !/^[^\s@]+\.[^\s@.]{2,}/.test(data.dom) ? [form.dom, 'Укажите адрес сайта, например: ваш-сайт.ru']
+      : !(/\S+@\S+\.\S+/.test(data.to) || /^@\w{4,}/.test(data.to) || data.to.replace(/\D/g, '').length >= 7) ? [form.to, 'Укажите телефон или почту, чтобы мы могли прислать отчёт.'] : null;
+    [form.dom, form.to].forEach(function (f) { f.removeAttribute('aria-invalid'); });
+    if (bad) {
+      err.textContent = bad[1]; bad[0].setAttribute('aria-invalid', 'true'); bad[0].focus();
       return;
     }
     if (!document.getElementById('f-ok').checked) {
@@ -133,7 +156,7 @@ try {
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!('IntersectionObserver' in window)) return;
   if (!reduce) {
-    var els = document.querySelectorAll('.band .head, .band .card, .band .steps > li, .band .split > *, .band .ctaline, .band details');
+    var els = document.querySelectorAll('.band .head, .log, .st3-b, .faq, .trust-l > div, .band .split > .stack');
     document.documentElement.classList.add('js-rv');
     var o = new IntersectionObserver(function (es) {
       es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); o.unobserve(e.target); } });
@@ -160,23 +183,53 @@ try {
 /* Блок 4 — отдельно, чтобы ошибка в одном не останавливала остальные. */
 try {
 (function () {
-  // Подсветка карточки следует за курсором.
-  if (!window.matchMedia || !window.matchMedia('(hover: hover)').matches) return;
-  document.addEventListener('pointermove', function (e) {
-    var c = e.target.closest && e.target.closest('.band .card'); if (!c) return;
-    var r = c.getBoundingClientRect();
-    c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px');
-  }, {passive: true});
-})();
-} catch (e) { console.error(e); }
-
-/* Блок 5 — отдельно, чтобы ошибка в одном не останавливала остальные. */
-try {
-(function () {
-  // Анимации первого экрана не тратят батарею, когда он прокручен.
-  var h = document.querySelector('.hero');
-  if (!h || !('IntersectionObserver' in window)) return;
-  new IntersectionObserver(function (es) { h.classList.toggle('off', !es[0].isIntersecting); }).observe(h);
-  document.addEventListener('visibilitychange', function () { h.classList.toggle('off', document.hidden); });
+  // Линия через всю страницу. Трёхмерная версия — assets/scene.js; если она недоступна
+  // (нет WebGL, экономия трафика, отключены анимации), та же линия рисуется плоской.
+  var main = document.querySelector('main'), NS = 'http://www.w3.org/2000/svg', svg = null, timer;
+  function draw() {
+    var w = document.documentElement.clientWidth, h = main.offsetHeight, top = main.getBoundingClientRect().top, small = w < 860;
+    var wave = [], rest = [];
+    [].slice.call(main.querySelectorAll('.wp,[data-fan]')).forEach(function (e) {
+      if (getComputedStyle(e).display === 'none') return;
+      var r = e.getBoundingClientRect(), f = e.getAttribute('data-fan'), y = r.top - top, m = y + r.height / 2;
+      if (e.closest('.hero')) wave.push([r.left, y]);
+      else if (!f) rest.push([r.left, y]);
+      else if (small && e.id !== 'pv') rest.push([w / 2, y - 60], [w / 2, r.bottom - top + 60]);
+      else if (f === 'right') rest.push([r.right + 90, m], [r.left - 90, m]);
+      else rest.push([r.left - 90, m], [r.right + 90, m]);
+    });
+    if (!svg) { svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'flatline'); svg.setAttribute('aria-hidden', 'true'); main.prepend(svg); }
+    svg.setAttribute('width', w); svg.setAttribute('height', h); svg.textContent = '';
+    [wave, rest].forEach(function (p) { ribbon(p, small ? 12 : 18, small ? 4.4 : 6.6); });
+  }
+  function ribbon(p, N, gap) {
+    if (p.length < 2) return;
+    var pts = [], lanes = [], i, k, run = 0;
+    for (i = 0; i < p.length - 1; i++) for (k = 0; k < 24; k++) {
+      var u = k / 24, a = p[Math.max(0, i - 1)], b = p[i], c = p[i + 1], d = p[Math.min(p.length - 1, i + 2)];
+      pts.push([0, 1].map(function (q) { return .5 * (2 * b[q] + (c[q] - a[q]) * u + (2 * a[q] - 5 * b[q] + 4 * c[q] - d[q]) * u * u + (3 * b[q] - a[q] - 3 * c[q] + d[q]) * u * u * u); }));
+    }
+    for (i = 0; i < N; i++) lanes.push([]);
+    pts.forEach(function (q, n) {
+      var e = pts[Math.min(pts.length - 1, n + 1)], s = pts[Math.max(0, n - 1)], dx = e[0] - s[0], dy = e[1] - s[1], l = Math.hypot(dx, dy) || 1;
+      run += l / 2; var tw = .74 + .26 * Math.cos(run / 330);
+      for (i = 0; i < N; i++) { var o = (i - (N - 1) / 2) * gap * tw; lanes[i].push((q[0] - dy / l * o).toFixed(1) + ' ' + (q[1] + dx / l * o).toFixed(1)); }
+    });
+    lanes.forEach(function (ln, j) {
+      var e = document.createElementNS(NS, 'path');
+      e.setAttribute('d', 'M' + ln.join('L')); e.setAttribute('stroke-width', gap * .8);
+      if (j % 7 === 2 || j % 7 === 3) e.setAttribute('class', 'v');
+      svg.appendChild(e);
+    });
+  }
+  function flat() {
+    draw();
+    if ('ResizeObserver' in window) new ResizeObserver(function () { clearTimeout(timer); timer = setTimeout(draw, 150); }).observe(main);
+  }
+  var net = navigator.connection || {}, probe = document.createElement('canvas');
+  var able = !matchMedia('(prefers-reduced-motion: reduce)').matches && !net.saveData && !/2g/.test(net.effectiveType || '') && (navigator.deviceMemory || 8) > 2 && !!probe.getContext('webgl2');
+  if (!able) { flat(); return; }
+  function load() { import('/assets/scene.js').then(function (m) { return m.ready; }).catch(function (e) { console.warn('3D недоступно', e); flat(); }); }
+  if (document.readyState === 'complete') load(); else addEventListener('load', load);
 })();
 } catch (e) { console.error(e); }
