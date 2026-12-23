@@ -229,7 +229,7 @@ try {
   var net = navigator.connection || {}, probe = document.createElement('canvas');
   var able = !matchMedia('(prefers-reduced-motion: reduce)').matches && !net.saveData && !/2g/.test(net.effectiveType || '') && (navigator.deviceMemory || 8) > 2 && !!probe.getContext('webgl2');
   if (!able) { flat(); return; }
-  function load() { import('/assets/scene.js').then(function (m) { return m.ready; }).catch(function (e) { console.warn('3D недоступно', e); flat(); }); }
+  function load() { import('/assets/scene.js?v=2c96ae1d44').then(function (m) { return m.ready; }).catch(function (e) { console.warn('3D недоступно', e); flat(); }); }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
 })();
 } catch (e) { console.error(e); }
