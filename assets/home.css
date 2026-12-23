@@ -1,8 +1,11 @@
 /* Главная страница. Общие цвета, шрифт и кнопки — в steel.css.
    Сквозь все блоки идёт одна линия кабелей (assets/scene.js). Её путь — метки .wp:
    .d для широкого экрана, .m для телефона; --x и --y в процентах от своего блока. */
-.scene{position:fixed;inset:0 0 auto;height:100vh;height:100lvh;z-index:0;pointer-events:none}
-.scene canvas{display:block;width:100%;height:100%}
+/* Слой с линией лежит на странице и прокручивается вместе с ней: так она не дрожит на телефоне. */
+body{position:relative}
+.scene{position:absolute;inset:0;overflow:hidden;z-index:0;pointer-events:none}
+.scene canvas{position:absolute;top:0;left:0;will-change:transform}
+.scene-view{position:absolute;inset:0 0 auto;height:100vh;height:100lvh;visibility:hidden}
 main,.foot{position:relative;z-index:1}
 .flatline{position:absolute;left:0;top:0;z-index:-1;pointer-events:none}
 .flatline path{fill:none;stroke:#17191c;stroke-linejoin:round}.flatline .v{stroke:var(--accent)}
@@ -155,7 +158,8 @@ h3{font-size:24px;font-weight:550;letter-spacing:-.03em}
 #diff .body,#pricing .body,#report .body{align-self:end}
 .sheet,.plans,.rep{width:80%}
 /* --open ведёт прокрутка: провода раздвигаются, блок проявляется между ними */
-.live [data-fan]{opacity:calc(var(--open,1)*3 - 1.5);transform:scale(calc(.9 + .1*var(--open,1)))}
+@property --open{syntax:"<number>";inherits:false;initial-value:1}
+.live [data-fan]{opacity:calc(var(--open,1)*3 - 1.5);transform:scale(calc(.94 + .06*var(--open,1)));will-change:transform,opacity}
 /* Волна проходит под текстом: он уступает ей место, пока она едет к демо */
 .live .hero-c{opacity:calc(1 - var(--gone,0)*3.4)}.live .hero-c:focus-within{opacity:1}
 .live [data-fan]:focus-within{opacity:1}

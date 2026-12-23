@@ -4,6 +4,10 @@
    сама подстраивается под высоту блоков и под телефон. Мерка сцены — пиксели страницы,
    камера едет вместе с прокруткой. По линии скользит стеклянное облачко ответа.
 
+   Холст лежит на самой странице, а не висит поверх экрана: телефон прокручивает его вместе
+   с текстом, поэтому линия не дрожит, даже если скрипт отстал на несколько кадров. Холст выше
+   экрана и сдвинут по ходу прокрутки, чтобы запаса хватало и на резкий свайп.
+
    Блок с data-fan раскрывает жгут. Сначала линия идёт насквозь целой, а пока человек листает,
    провода раздвигаются, и между ними проявляется блок: каждый провод приходит в свою строку
    (data-port), строка загорается классом lit. Степень раскрытия (0–1) — переменная --open блока.
@@ -243,7 +247,10 @@ async function start(host, main) {
   scene.add(line, glass);
 
   const hero = main.querySelector('.hero');
-  let W = 0, H = 0, tall = 0, way = null, home = 0;
+  // Высота экрана без учёта панелей браузера: они прячутся при прокрутке и не должны менять холст.
+  const view = document.createElement('i');
+  view.className = 'scene-view'; host.append(view);
+  let W = 0, H = 0, C = 0, spare = 0, tall = 0, way = null, home = 0;
   function build() {
     performance.mark('line-start');
     const y0 = scrollY, slim = small(), items = [], wave = [], before = way?.fans;
@@ -272,8 +279,9 @@ async function start(host, main) {
     performance.measure('line', 'line-start');
   }
   function layout() {
-    W = host.clientWidth; H = host.clientHeight;
-    renderer.setPixelRatio(dpr); renderer.setSize(W, H, false);
+    W = host.clientWidth; H = view.clientHeight;
+    spare = Math.round(H * (small() ? 0.36 : 0.22)); C = H + spare * 2;
+    renderer.setPixelRatio(dpr); renderer.setSize(W, C);
     const distance = H / 2 / Math.tan((FOV * Math.PI) / 360);
     camera.aspect = W / H; camera.position.z = distance; camera.near = distance / 20; camera.far = distance * 3;
     camera.updateProjectionMatrix();
@@ -284,7 +292,7 @@ async function start(host, main) {
 
   const mouse = { x: 0, y: 0 };
   addEventListener('pointermove', (e) => { if (e.pointerType !== 'touch') { mouse.x = e.clientX / innerWidth - 0.5; mouse.y = e.clientY / innerHeight - 0.5; } }, { passive: true });
-  let boost = 0, rush = 1, travel = 0, head = 0, ride = -1, time = 0, prev = 0, shown = false, slow = 0, frames = 0, last = scrollY, raf = 0;
+  let boost = 0, rush = 1, travel = 0, head = 0, ride = -1, time = 0, prev = 0, shown = false, slow = 0, frames = 0, last = scrollY, pace = 0, raf = 0;
   addEventListener('namedin:flow', () => { boost = 2.6; });
 
   function frame(now) {
@@ -293,29 +301,35 @@ async function start(host, main) {
     // Слабое устройство: снижаем чёткость, чтобы прокрутка не тормозила.
     if (prev && time > 2.5) {
       frames += 1; slow += now - prev;
-      if (frames === 50) { if (slow / frames > 34 && dpr > 1) { dpr = Math.max(1, dpr * 0.7); renderer.setPixelRatio(dpr); renderer.setSize(W, H, false); } frames = 0; slow = 0; }
+      if (frames === 50) { if (slow / frames > 36 && dpr > 1.25) { dpr = Math.max(1.25, dpr * 0.8); renderer.setPixelRatio(dpr); renderer.setSize(W, C); } frames = 0; slow = 0; }
     }
     prev = now; time += dt; boost = Math.max(0, boost - dt);
-    const moved = Math.abs(y - last); last = y;
-    rush += ((boost > 0 ? 6 : 1 + Math.min(4, moved * 0.08)) - rush) * Math.min(1, dt * 4);
+    pace += (clamp((y - last) / dt, -9000, 9000) - pace) * (1 - Math.exp(-dt * 14)); last = y;
+    rush += ((boost > 0 ? 6 : 1 + Math.min(1, Math.abs(pace) / 3000)) - rush) * (1 - Math.exp(-dt * 3));
     travel += dt * 0.2 * rush;
 
-    const bottom = y + innerHeight > tall - 8, goal = bottom ? way.S[way.S.length - 1] + 600 : way.S[indexAt(y + H * 0.92)];
-    // Линия догоняет прокрутку с заметным разгоном, но никогда не отстаёт больше чем на экран.
-    head = Math.max(head, way.S[indexAt(y + H * 0.12)]);
+    // Верх холста на странице: запас сверху и снизу, при движении большая часть — впереди.
+    const top = Math.round(clamp(y - spare + clamp(pace * 0.09, -spare, spare), 0, Math.max(0, tall - C)));
+    const bottom = y + innerHeight > tall - 8, goal = bottom ? way.S[way.S.length - 1] + 600 : way.S[indexAt(top + C)];
+    // На первом экране линия рисуется на глазах; дальше она всегда готова ещё до того, как её увидят.
+    if (y > H * 0.25) head = Math.max(head, goal);
     if (goal > head) head = Math.min(goal, head + Math.max(1100, (goal - head) * 2.2) * dt);
     wire.uniforms.uTravel.value = travel; wire.uniforms.uHead.value = head;
     way.fans.forEach((f, i) => {
       const want = bottom ? 1 : smooth((y - f.start) / (f.end - f.start));
-      f.open += (want - f.open) * (1 - Math.exp(-dt * 9));
-      if (Math.abs(want - f.open) < 0.002) f.open = want;
+      // Два шага сглаживания: раскрытие и начинается, и заканчивается без толчка.
+      // Чем резче свайп, тем оно быстрее, чтобы блок не остался пустым местом.
+      const ease = 1 - Math.exp(-dt * (13 + Math.min(27, Math.abs(pace) / 160)));
+      f.aim = (f.aim ?? f.open) + (want - (f.aim ?? f.open)) * ease;
+      f.open += (f.aim - f.open) * ease;
+      if (Math.abs(want - f.open) < 0.002 && Math.abs(want - f.aim) < 0.002) f.open = f.aim = want;
       wire.uniforms.uOpen.value[i] = f.open;
       if (f.open === f.set) return;
       f.set = f.open; f.el.style.setProperty('--open', f.open.toFixed(3));
       if (f.first) hero.style.setProperty('--gone', f.open.toFixed(3));
       f.rows.forEach((el, r) => el.classList.toggle('lit', f.open > 0.5 + (0.45 * r) / f.rows.length));
     });
-    const path = way.path, from = Math.max(0, find(way.keep, y - 260) - 60), to = Math.min(path.length - 1, find(way.S, head) + 1);
+    const path = way.path, from = Math.max(0, find(way.keep, top - 260) - 60), to = Math.min(path.length - 1, find(way.S, head) + 1);
     line.geometry.setDrawRange(from * line.geometry.userData.perSegment, Math.max(0, to - from) * line.geometry.userData.perSegment);
 
 
@@ -331,23 +345,29 @@ async function start(host, main) {
     glass.scale.setScalar(Math.max(0.01, size * born));
 
     camera.position.x = mouse.x * 30; camera.position.y = -(y + H / 2);
+    // Камера смотрит на экран, а рисуем и запас вокруг него: перспектива от запаса не меняется.
+    camera.setViewOffset(W, H, 0, top - y, W, C);
+    renderer.domElement.style.transform = `translate3d(0,${top}px,0)`;
     renderer.render(scene, camera);
     if (!shown) { shown = true; host.append(renderer.domElement); document.documentElement.classList.add('live'); }
     if (!document.hidden) raf = requestAnimationFrame(frame);
   }
   const wake = () => { if (!raf && !document.hidden) { prev = 0; raf = requestAnimationFrame(frame); } };
   await document.fonts.ready;
-  layout(); wake();
+  layout();
+  // Шейдеры готовим до показа, чтобы первый скролл не споткнулся.
+  await renderer.compileAsync(scene, camera).catch(() => {});
+  wake();
   document.addEventListener('visibilitychange', wake);
   let timer = 0;
   // Поворот телефона меняет и окно, и высоту страницы. Решение одно на оба события,
   // иначе перестройка линии отменяла бы пересчёт размеров холста.
   const refit = () => {
-    if (host.clientWidth !== W || Math.abs(host.clientHeight - H) > 120) layout();
+    if (host.clientWidth !== W || Math.abs(view.clientHeight - H) > 120) layout();
     else if (Math.abs(document.documentElement.scrollHeight - tall) > 2) build();
   };
   const later = () => { clearTimeout(timer); timer = setTimeout(refit, 140); };
-  new ResizeObserver(later).observe(host);
+  new ResizeObserver(later).observe(view);
   // Раскрытый вопрос меняет высоту страницы: линия перестраивается под новое место блоков.
   new ResizeObserver(later).observe(main);
   renderer.domElement.addEventListener('webglcontextlost', () => { document.documentElement.classList.remove('live'); cancelAnimationFrame(raf); raf = 1; });
