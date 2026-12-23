@@ -3,6 +3,7 @@
 try {
 (function () {
   'use strict';
+  var en = document.documentElement.lang === 'en', t = function (ru, eng) { return en ? eng : ru; };
   var ENDPOINT = 'https://namedin-leads.marywjgkmpjennings.workers.dev';
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var hasIO = 'IntersectionObserver' in window;
@@ -23,7 +24,7 @@ try {
   var burger = document.getElementById('burger'), menu = document.getElementById('menu');
   function toggle(open) {
     menu.hidden = !open; burger.setAttribute('aria-expanded', open);
-    burger.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+    burger.setAttribute('aria-label', open ? t('Закрыть меню', 'Close menu') : t('Открыть меню', 'Open menu'));
   }
   if (burger && menu) {
     burger.addEventListener('click', function () { toggle(menu.hidden); });
@@ -34,7 +35,7 @@ try {
 
   // Тариф, который человек выбрал в ценах, приходит в форму и уходит вместе с заявкой.
   var plan = '', picked = document.getElementById('f-plan');
-  function choose(name) { plan = name; picked.hidden = !name; picked.querySelector('b').textContent = name ? '«' + name + '»' : ''; }
+  function choose(name) { plan = name; picked.hidden = !name; picked.querySelector('b').textContent = name ? t('«' + name + '»', '“' + name + '”') : ''; }
   document.querySelectorAll('[data-plan]').forEach(function (a) { a.addEventListener('click', function () { choose(a.getAttribute('data-plan')); }); });
   if (picked) picked.querySelector('button').addEventListener('click', function () { choose(''); });
 
@@ -51,7 +52,8 @@ try {
     var data = {
       name: form.name.value.trim(),
       dom: form.dom.value.trim(),
-      cat: ((plan ? '[Тариф: ' + plan + '] ' : '') + form.cat.value.trim()).slice(0, 160),
+      // Пометка EN: заявка с английской версии, отвечать по-английски.
+      cat: ((en ? '[EN] ' : '') + (plan ? '[Тариф: ' + plan + '] ' : '') + form.cat.value.trim()).slice(0, 160),
       to: form.to.value.trim(),
       comp: form.comp.value.trim(),
       site: form.site.value.trim()
@@ -59,21 +61,21 @@ try {
 
     // Обязательны только сайт и контакт: чем короче первый шаг, тем больше
     // людей его проходят. Имя и категорию спрашиваем уже в переписке.
-    var bad = !/^[^\s@]+\.[^\s@.]{2,}/.test(data.dom) ? [form.dom, 'Укажите адрес сайта, например: ваш-сайт.ru']
-      : !(/\S+@\S+\.\S+/.test(data.to) || /^@\w{4,}/.test(data.to) || data.to.replace(/\D/g, '').length >= 7) ? [form.to, 'Укажите телефон или почту, чтобы мы могли прислать отчёт.'] : null;
+    var bad = !/^[^\s@]+\.[^\s@.]{2,}/.test(data.dom) ? [form.dom, t('Укажите адрес сайта, например: ваш-сайт.ru', 'Enter your website address, for example: your-site.com')]
+      : !(/\S+@\S+\.\S+/.test(data.to) || /^@\w{4,}/.test(data.to) || data.to.replace(/\D/g, '').length >= 7) ? [form.to, t('Укажите телефон или почту, чтобы мы могли прислать отчёт.', 'Enter a phone number or email so we can send the report.')] : null;
     [form.dom, form.to].forEach(function (f) { f.removeAttribute('aria-invalid'); });
     if (bad) {
       err.textContent = bad[1]; bad[0].setAttribute('aria-invalid', 'true'); bad[0].focus();
       return;
     }
     if (!document.getElementById('f-ok').checked) {
-      err.textContent = 'Нужно согласие на обработку контактов.';
+      err.textContent = t('Нужно согласие на обработку контактов.', 'Please agree to the use of your contact details.');
       return;
     }
 
     btn.disabled = true;
     var was = btn.textContent;
-    btn.textContent = 'Отправляем…';
+    btn.textContent = t('Отправляем…', 'Sending…');
     try {
       var r = await fetch(ENDPOINT, {
         method: 'POST',
@@ -86,7 +88,7 @@ try {
     } catch (ex) {
       btn.disabled = false;
       btn.textContent = was;
-      err.textContent = 'Не отправилось. Проверьте соединение и попробуйте ещё раз через минуту.';
+      err.textContent = t('Не отправилось. Проверьте соединение и попробуйте ещё раз через минуту.', 'Not sent. Check your connection and try again in a minute.');
     }
   });
 })();
@@ -124,7 +126,7 @@ try {
     tabs.forEach(function (t, j) { t.setAttribute('aria-selected', j === i); t.tabIndex = j === i ? 0 : -1; t.classList.toggle('done', j < i); });
     scenes.forEach(function (s, j) { if (j === i) { reset(s); s.classList.remove('on'); void s.offsetWidth; s.classList.add('on'); count(s); } else s.classList.remove('on'); });
     var nav = tabs[i].closest('.ap-nav'); if (nav.scrollWidth > nav.clientWidth) nav.scrollTo({left: tabs[i].parentNode.offsetLeft - 8, behavior: reduce ? 'auto' : 'smooth'});
-    step.textContent = 'Шаг ' + (i + 1) + ' из ' + scenes.length + ' · ' + tabs[i].textContent;
+    step.textContent = (document.documentElement.lang === 'en' ? 'Step ' + (i + 1) + ' of ' : 'Шаг ' + (i + 1) + ' из ') + scenes.length + ' · ' + tabs[i].textContent;
     bar.style.setProperty('--dur', DUR[i] + 'ms'); bar.classList.remove('run'); void bar.offsetWidth;
     if (!reduce && !user) bar.classList.add('run');
     schedule();

@@ -35,11 +35,14 @@ h3{font-size:24px;font-weight:550;letter-spacing:-.03em}
 .menu a:not(.btn){padding:14px 0;border-bottom:1px solid var(--line2);color:var(--ink);font-size:22px;font-weight:500;letter-spacing:-.03em;text-decoration:none}
 .menu .btn{margin-top:20px}
 @media(max-width:1220px){.navlinks{gap:20px;margin-right:0}.nav{gap:14px}}
-@media(max-width:1120px){.navlinks{display:none}.burger{display:grid}}
-@media(min-width:1121px){.menu{display:none}}
+@media(max-width:1180px){.navlinks{display:none}.burger{display:grid}}
+@media(min-width:1181px){.menu{display:none}}
 .navact .w{white-space:pre}
+.lang{display:grid;place-items:center;min-width:44px;min-height:44px;color:var(--ink);font-size:15px;font-weight:500;text-decoration:none;border-radius:12px}.lang:hover{background:rgb(16 18 20/.08)}
 .login{display:grid;place-items:center;min-height:44px;padding:0 14px;color:var(--ink);font-size:15px;font-weight:500;text-decoration:none;border-radius:12px}.login:hover{background:rgb(16 18 20/.08)}
 @media(max-width:560px){.login{display:none}}
+@media(max-width:389px){.lang{display:none}}
+@media(max-width:345px){.nav{gap:8px}.navact .btn{padding-inline:12px}}
 @media(max-width:430px){.navact .w{display:none}}
 
 /* Первый экран: заголовок, под ним волна, текст и форма внизу */

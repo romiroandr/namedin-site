@@ -1,6 +1,6 @@
 # Namedin
 
-> Namedin — приложение для продвижения в ответах нейросетей (GEO). Компания сама видит, что ИИ отвечает её покупателям и откуда берёт названия, утверждает правки и проверяет результат повторным замером. Рынок — Россия, B2B.
+> Namedin — приложение для продвижения в ответах нейросетей (GEO). Компания сама видит, что ИИ отвечает её покупателям и откуда берёт названия, утверждает правки и проверяет результат повторным замером. Рынок — B2B, Россия и другие страны.
 
 Namedin — не дашборд и не мониторинг упоминаний. Это продвижение: в приложении компания ведёт работу сама или вместе с командой Namedin — готовим материалы, из которых модель берёт название компании, работаем с цитируемыми источниками и каталогами, а результат проверяем замером по одним и тем же вопросам.
 
@@ -81,3 +81,11 @@ email-рассылки — 41% (11 из 27), CRM-системы — 36% (35 из
 ## Контакт
 
 - Заявка на бесплатный замер: https://getnamedin.com/#request
+
+## In English
+
+Namedin is an app for growing a company's visibility in AI answers (GEO). It shows which companies AI assistants recommend, where the names come from and what to fix, and repeats the check with the same formula. First report free; paid plans from $360 a month.
+
+- [Home](https://getnamedin.com/en/)
+- [Pricing and guarantee](https://getnamedin.com/en/pricing/)
+- [How to check AI mentions yourself](https://getnamedin.com/en/check-ai-mentions/)
