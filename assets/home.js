@@ -4,7 +4,7 @@ try {
 (function () {
   'use strict';
   var en = document.documentElement.lang === 'en', t = function (ru, eng) { return en ? eng : ru; };
-  var ENDPOINT = 'https://namedin-leads.marywjgkmpjennings.workers.dev';
+  var ENDPOINT = '/api/lead';
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var hasIO = 'IntersectionObserver' in window;
 
@@ -45,9 +45,38 @@ try {
   var btn = document.getElementById('f-btn');
   var sent = document.getElementById('f-sent');
 
+  // Проверка «Подтвердите, что вы не робот» (Cloudflare Turnstile). Грузится, когда
+  // человек подходит к форме. Если не загрузилась, форма всё равно отправляется.
+  var box = document.getElementById('f-check'), widget = null, token = '', asked = false;
+  function guard() {
+    if (asked || !box) return;
+    asked = true;
+    var s = document.createElement('script');
+    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    s.async = true;
+    s.onload = function () {
+      box.hidden = false;
+      widget = window.turnstile.render(box, {
+        sitekey: box.getAttribute('data-key'), language: en ? 'en' : 'ru', theme: 'light', size: 'flexible',
+        callback: function (v) { token = v; if (err.dataset.why === 'check') { err.textContent = ''; err.dataset.why = ''; } },
+        'expired-callback': function () { token = ''; },
+        'error-callback': function () { token = ''; widget = null; box.hidden = true; return true; }
+      });
+    };
+    document.head.appendChild(s);
+  }
+  function again() { token = ''; if (widget !== null) window.turnstile.reset(widget); }
+  form.addEventListener('focusin', guard);
+  if (hasIO) {
+    var near = new IntersectionObserver(function (es) {
+      if (es.some(function (x) { return x.isIntersecting; })) { near.disconnect(); guard(); }
+    }, {rootMargin: '600px 0px'});
+    near.observe(form);
+  } else guard();
+
   form.addEventListener('submit', async function (e) {
     e.preventDefault();
-    err.textContent = '';
+    err.textContent = ''; err.dataset.why = '';
 
     var data = {
       name: form.name.value.trim(),
@@ -73,6 +102,13 @@ try {
       return;
     }
 
+    if (widget !== null && !token) {
+      err.dataset.why = 'check';
+      err.textContent = t('Подтвердите, что вы не робот: отметьте поле над кнопкой.', 'Please confirm you are human using the check above the button.');
+      return;
+    }
+    data.token = token;
+
     btn.disabled = true;
     var was = btn.textContent;
     btn.textContent = t('Отправляем…', 'Sending…');
@@ -82,13 +118,16 @@ try {
         headers: {'Content-Type': 'application/json'},
         body: JSON.stringify(data)
       });
-      if (!r.ok) throw new Error('bad status ' + r.status);
+      if (!r.ok) { var why = new Error('bad status ' + r.status); why.code = r.status; throw why; }
       form.querySelectorAll('.field, .agree, #f-btn').forEach(function (n) { n.hidden = true; });
       sent.hidden = false;
     } catch (ex) {
       btn.disabled = false;
       btn.textContent = was;
-      err.textContent = t('Не отправилось. Проверьте соединение и попробуйте ещё раз через минуту.', 'Not sent. Check your connection and try again in a minute.');
+      again();
+      err.textContent = ex.code === 403 ? t('Проверка «не робот» не прошла. Отметьте поле ещё раз и отправьте.', 'The human check did not pass. Please complete it again and resend.')
+        : ex.code === 429 ? t('С вашего адреса уже пришло несколько заявок. Попробуйте через час.', 'We already have several requests from you. Please try again in an hour.')
+        : t('Не отправилось. Проверьте соединение и попробуйте ещё раз через минуту.', 'Not sent. Check your connection and try again in a minute.');
     }
   });
 })();

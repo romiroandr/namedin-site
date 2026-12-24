@@ -267,6 +267,7 @@ details p{padding:0 0 28px;max-width:40em}
 .field input{min-height:50px;padding:0 14px;border:1px solid #858c92;border-radius:12px;background:#fff;color:var(--ink);font:17px var(--font);width:100%}
 .agree{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.5}.agree input{flex:none;width:22px;height:22px;margin:1px 0 0;accent-color:var(--ink)}
 .trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.check{margin:4px 0 14px;min-height:65px}.check[hidden]{display:none}
 .form-err{min-height:1.4em;font-size:15px;font-weight:600;color:var(--accent-h)}.form-err:empty{min-height:0}
 .form-note{font-size:15px}.sent{padding:16px;border-radius:14px;background:#d5ebdf}
 
