@@ -336,3 +336,5 @@ details p{padding:0 0 28px;max-width:40em}
   .js-rv .rv{opacity:1;transform:none}
 }
 @media print{.scene,.flat,.ck{display:none!important}.js-rv .rv{opacity:1;transform:none}}
+
+.flegal{max-width:none;margin:32px 0 0;font-size:14px;line-height:1.5}

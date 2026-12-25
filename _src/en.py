@@ -19,6 +19,7 @@ LINKS = {
     "/mozhno-li-garantirovat-mesto-v-otvetah-ii/": "/en/pricing/#guarantee",
     "/kak-proverit-upominaniya/": "/en/check-ai-mentions/",
     "/privacy/": "/en/privacy/",
+    "/soglasie/": "/en/consent/",
     "/cookies/": "/en/cookies/",
 }
 
@@ -43,7 +44,7 @@ Namedin — продвижение в нейросетях, которое вы 
 Войти в приложение ⇒ Log in to the app
 Получить бесплатный замер ⇒ Get my free report
 Продвижение в нейросетях, которое вы видите целиком ⇒ Get found in AI answers and see every step
-Namedin показывает, что ChatGPT, Алиса и ещё девять нейросетей отвечают вашим покупателям, предлагает правки и отчитывается о каждом изменении. Это приложение, а не агентство: что публиковать, решаете вы. ⇒ Namedin shows what ChatGPT, Gemini and nine other AI assistants tell your buyers, suggests fixes and reports on every change. It’s an app, not an agency: you decide what gets published.
+Namedin показывает, что ChatGPT, Алиса, Gemini и Perplexity отвечают вашим покупателям, предлагает правки и отчитывается о каждом изменении. Это приложение, а не агентство: что публиковать, решаете вы. ⇒ Namedin shows what ChatGPT, Gemini, Perplexity and Alice AI tell your buyers, suggests fixes and reports on every change. It’s an app, not an agency: you decide what gets published.
 ваш-сайт.ru ⇒ your-site.com
 Ваш сайт ⇒ Your website
 Проверить бесплатно ⇒ Check for free
@@ -113,26 +114,25 @@ CRM с интеграцией с 1С — что недорого? ⇒ What’s a
 Цифры в демо условные. Ваши — после бесплатного первого замера. ⇒ Demo figures are illustrative. You’ll see your own after the free first report.
 Шаг 1 из 7 ⇒ Step 1 of 7
 нажмите на шаг, чтобы посмотреть ⇒ select a step to see it
-Проверяем ответы одиннадцати нейросетей ⇒ We check answers from eleven AI assistants
+Проверяем ответы четырёх нейросетей ⇒ We check answers from four AI assistants
 Яндекс Нейро ⇒ Yandex Neuro
 Не агентство и не просто мониторинг ⇒ Not an agency, and more than monitoring
-Агентство работает за вас, но что именно оно поменяло, видно только в отчёте раз в месяц. Мониторинг показывает графики, но не говорит, что с ними делать. Namedin объединяет оба подхода в одном приложении и ничего не скрывает. ⇒ An agency does the work for you, but you only see what it changed in a monthly report. Monitoring tools show charts but don’t tell you what to do about them. Namedin brings both together in one app and hides nothing.
+Агентство делает работу за вас и обычно присылает отчёт. Сервис мониторинга показывает графики, а выводы оставляет вам. В Namedin и цифры, и план правок, и журнал изменений собраны в одном приложении. ⇒ An agency does the work for you and usually sends a report. A monitoring tool shows charts and leaves the conclusions to you. Namedin keeps the numbers, the action plan and the change log in one app.
 Что вы получаете ⇒ What you get
 Агентство ⇒ Agency
 Сервис мониторинга ⇒ Monitoring tool
 Что нейросети отвечают на вопросы ваших покупателей ⇒ What AI answers when your buyers ask
 в отчёте ⇒ in a report
 С каких сайтов нейросеть берёт названия и кому они принадлежат ⇒ Which sites AI takes the names from, and who owns them
-частично ⇒ partly
+по-разному ⇒ it varies
 План правок: что сделать первым и почему ⇒ An action plan: what to do first, and why
 Каждое изменение видно до публикации, без вашего «да» ничего не выходит ⇒ Every change is visible before it’s published, and nothing goes live without your yes
 Повторный замер по той же формуле ⇒ Repeat checks with the same formula
-не всегда ⇒ not always
 Можно делать самим или поручить нам ⇒ Do it yourself or hand it to us
-только они ⇒ them only
-только сами ⇒ you only
+обычно они ⇒ usually them
+обычно сами ⇒ usually you
 ✓ оба ⇒ ✓ both
-Сравнение с типичными форматами работы на рынке, а не с конкретными компаниями. ⇒ This compares typical ways of working, not specific companies.
+Это наше обобщение типичных форматов, а не сравнение с конкретными компаниями. Условия каждой компании уточняйте у неё. ⇒ This is our summary of typical ways of working, not a comparison with specific companies. Check each company’s terms with them.
 Три шага, и вы видите всю картину ⇒ Three steps to the full picture
 Укажите сайт ⇒ Enter your website
 Приложение прочитает его, соберёт факты о компании и подберёт 15 вопросов, по которым покупатели выбирают в вашей категории. ⇒ The app reads it, collects facts about your company and picks 15 questions buyers ask when choosing in your category.
@@ -232,14 +232,14 @@ SEO поднимает сайт в списке ссылок. Namedin работ
 Нужно ли разбираться в нейросетях, чтобы пользоваться приложением? ⇒ Do I need to understand AI to use the app?
 Нет. Приложение само подбирает вопросы, делает замеры и объясняет простыми словами, что поправить. От вас нужно решение: публиковать правку или нет. ⇒ No. The app picks the questions, runs the checks and explains in plain words what to fix. You decide whether to publish each change.
 Какие нейросети вы проверяете? ⇒ Which AI assistants do you check?
-ChatGPT, Алиса AI, Яндекс Нейро, Gemini, Perplexity, Claude, GigaChat, DeepSeek, Copilot, Grok и Google AI Overviews. Ответы из поиска и из памяти модели считаем отдельно и не складываем в одну цифру. ⇒ ChatGPT, Gemini, Perplexity, Claude, Copilot, Grok, Google AI Overviews, DeepSeek, Alice AI, Yandex Neuro and GigaChat. We count answers based on web search and answers from the model’s memory separately and never blend them into one figure.
+ChatGPT, Алису AI, Gemini и Perplexity. Какие из них войдут в ваш отчёт, пишем в самом отчёте, а для платной работы согласуем до оплаты. Ответы из поиска и из памяти модели считаем отдельно и не складываем в одну цифру. ⇒ ChatGPT, Gemini, Perplexity and Alice AI. The report says which of them it covers, and for paid work we agree on the list before you pay. We count answers based on web search and answers from the model’s memory separately and never add them into one figure.
 Когда будет результат? ⇒ When will I see results?
 Там, где нейросеть ищет ответ в интернете, изменения видны через несколько недель — когда новые страницы попадут в поиск. В памяти моделей счёт идёт на месяцы: она обновляется при переобучении. ⇒ Where AI searches the web, changes show within a few weeks, once new pages get into search. Model memory takes months, because it updates only when the model is retrained.
 Что вы гарантируете? ⇒ What do you guarantee?
 Место в ответе и рост показателей не гарантируем: нейросеть собирает ответ заново при каждом запросе. Обещаем то, что зависит от нас: задать те же вопросы до и после правок, показать каждый ответ с датой и источниками и прямо сказать, если ничего не изменилось. ⇒ We don’t guarantee a place in the answers or growth in the numbers, because AI builds each answer from scratch. We promise what depends on us: to ask the same questions before and after the changes, show you every answer with its date and sources, and tell you plainly if nothing has changed.
 Что можно обещать ⇒ What can be promised
 Можно ли поручить всю работу вам? ⇒ Can you do all the work for us?
-Да. Тогда материалы готовим и публикуем мы, а вы только одобряете их в приложении. Двух прямых конкурентов в одной категории одновременно не ведём. ⇒ Yes. We prepare and publish the content, and you simply approve it in the app. We don’t work with two direct competitors in the same category at the same time.
+Да. Тогда материалы готовим и публикуем мы, а вы только одобряете их в приложении. Условия работы с вашими прямыми конкурентами согласуем отдельно. ⇒ Yes. We prepare and publish the content, and you simply approve it in the app. We agree separately on how we work with your direct competitors.
 Нужен ли вам доступ к моему сайту? ⇒ Do you need access to my site?
 Для замера — нет: мы читаем только открытые страницы, как обычный посетитель. Если правки вносите сами, доступ не нужен вообще. Если поручаете их нам, договоримся о доступе до начала платной работы. ⇒ Not for the report: we only read public pages, like any visitor. If you make the changes yourself, we never need access. If you hand them to us, we’ll agree on access before paid work starts.
 Как проходит оплата? ⇒ How does payment work?
@@ -275,9 +275,10 @@ ChatGPT, Алиса AI, Яндекс Нейро, Gemini, Perplexity, Claude, Gig
 Ответим в течение 48 часов на контакт, который вы оставили. Отчёт пришлём за 2–3 рабочих дня. ⇒ We’ll reply within 48 hours using the contact you left. The report will follow in 2–3 business days.
 А пока посмотрите ⇒ In the meantime, see
 настоящий разбор категории «CRM» ⇒ a real analysis of the CRM category (in Russian)
+Сведения на сайте не являются публичной офертой. Названия нейросетей и других компаний принадлежат их правообладателям, Namedin с ними не связан. ⇒ Information on this site is not a public offer. Names of AI assistants and other companies belong to their owners, and Namedin is not affiliated with them.
 © 2026 Namedin · Видимость в ответах ИИ ⇒ © 2026 Namedin · Visibility in AI answers
 Политика конфиденциальности ⇒ Privacy policy
-Приложение, в котором компании сами продвигают себя в ответах нейросетей: замер, разбор источников, план правок и проверка результата. ⇒ An app companies use to grow their own visibility in AI answers: checks, source analysis, an action plan and proof of results.
+Приложение, в котором компании сами продвигают себя в ответах нейросетей: замер, разбор источников, план правок и проверка результата. ⇒ An app companies use to grow their own visibility in AI answers: checks, source analysis, an action plan and repeat checks.
 Продукт ⇒ Product
 Бесплатный замер ⇒ Free report
 Уведомление о cookies ⇒ Cookie notice
@@ -325,10 +326,9 @@ page = page.replace(' · <a href="/data/">О данных</a>', "")
 # Ссылки на русские статьи внутри ответов.
 page = re.sub(r' <a href="/(?:chem-otlichaetsya-ot-seo|poverhnosti-otveta)/">[^<]*</a>\.', "", page)
 # В демо показываем нейросети, которые знают везде.
-page = swap(page, "<td>Алиса AI</td>", "<td>Gemini</td>")
-page = swap(page, "<td>GigaChat</td>", "<td>Claude</td>")
+page = swap(page, "<td>Алиса AI</td>", "<td>Alice AI</td>")
 page = re.sub(r'(<ul class="ais-l">).*?(</ul>)', lambda m: m[1] + "".join(f"<li>{n}</li>" for n in (
-    "ChatGPT", "Gemini", "Perplexity", "Claude", "Copilot", "Grok", "AI Overviews", "DeepSeek", "Alice AI", "Yandex Neuro", "GigaChat")) + m[2], page, flags=re.S)
+    "ChatGPT", "Gemini", "Perplexity", "Alice AI")) + m[2], page, flags=re.S)
 # Кабинет пока на русском: говорим об этом до оплаты.
 faq_end = '<details><summary>Что будет после бесплатного замера?</summary>'
 page = swap(page, faq_end, '<details><summary>Is the app available in English?</summary>\n      <p class="body">Not yet: the app interface is currently in Russian. You don’t need the app to get the free report.</p></details>\n    ' + faq_end)

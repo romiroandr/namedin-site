@@ -125,7 +125,7 @@ footer{border-top:1px solid var(--line);padding:var(--s24) 0 var(--s36);font-siz
           "name": "На каких ИИ проверяется GEO-продвижение?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Namedin считает поверхности отдельно: API-модели, поисковые ответы и ручные интерфейсы не смешиваются в одну цифру. В матрицу могут входить ChatGPT, Gemini, Яндекс Нейро, Алиса AI, GigaChat, Perplexity, Claude, Copilot, Grok и DeepSeek, если для них есть воспроизводимый способ снять ответ."
+            "text": "На ChatGPT, Алисе AI, Gemini и Perplexity. Ответы из поиска и ответы из памяти модели считаются отдельно и не смешиваются в одну цифру."
           }
         }
       ]
@@ -171,12 +171,11 @@ footer{border-top:1px solid var(--line);padding:var(--s24) 0 var(--s36);font-siz
 
 <section><div class="wrap"><div class="stack">
 <h2>Какие ИИ проверяем</h2>
-<p class="body">Мы не складываем разные поверхности в одну красивую цифру. Ответ из поиска и ответ из памяти модели живут по разным правилам, поэтому в каждой строке отчёта указано, где снят ответ.</p>
+<p class="body">Мы не складываем разные поверхности в одну красивую цифру. Ответ из поиска и ответ из памяти модели живут по разным правилам, поэтому в каждой строке отчёта указано, где снят ответ. Вопросы задаём через программный доступ, поэтому ответ в обычном приложении может отличаться.</p>
 <div class="tw" tabindex="0"><table>
-<tr><th>Поверхность</th><th>Примеры</th><th>Что важно</th></tr>
-<tr><td><b>Поиск</b></td><td>ChatGPT с поиском, Gemini, Google AI Overviews, Perplexity, Copilot, Grok</td><td>Можно увидеть источники и быстрее повлиять через страницы, каталоги и статьи.</td></tr>
-<tr><td><b>Память модели</b></td><td>YandexGPT API, GigaChat API, ChatGPT без поиска, Gemini без поиска</td><td>Источников обычно нет, поэтому изменения медленнее и проверяются повторными замерами.</td></tr>
-<tr><td><b>Ручные интерфейсы</b></td><td>Яндекс Нейро, Алиса AI, веб-версии моделей</td><td>Снимаются отдельно, потому что поведение интерфейса может отличаться от API.</td></tr>
+<tr><th>Поверхность</th><th>Нейросети</th><th>Что важно</th></tr>
+<tr><td><b>Поиск</b></td><td>ChatGPT, Алиса AI, Perplexity</td><td>Можно увидеть источники и быстрее повлиять через страницы, каталоги и статьи.</td></tr>
+<tr><td><b>Память модели</b></td><td>Gemini</td><td>Источников обычно нет, поэтому изменения медленнее и проверяются повторными замерами.</td></tr>
 </table></div>
 </div></div></section>
 
@@ -203,7 +202,6 @@ footer{border-top:1px solid var(--line);padding:var(--s24) 0 var(--s36);font-siz
 <p class="body"><b>Исследование Namedin: сайт в источниках и название в ответе — разные показатели.</b> В срезе по Shopify-приложениям мы разобрали 15 вопросов и 102 пары «вопрос — домен источника». Подробности: <a href="/report/shopify-upsell-apps/">таблица и методика</a> и <a href="https://vc.ru/marketing/3122116-otvety-ii-o-shopify-prilozheniyakh-istochniki-i-rekomendatsii">разбор Namedin на vc.ru</a>. Это исследование ответов в одной категории, а не кейс роста после продвижения.</p>
 <p class="label">Связанные страницы</p>
 <ul class="qs">
-<li><a href="/alternativa-neuroreach/">Альтернатива NeuroReach</a></li>
 <li><a href="/skolko-stoit-prodvizhenie-v-otvetah-ii/">Сколько стоит продвижение в ответах нейросетей</a></li>
 <li><a href="/podryadchik-po-ai-vidimosti/">Как выбрать подрядчика по AI-видимости</a></li>
 <li><a href="/kogo-sovetuyut-neyroseti-geo/">Кого нейросети советуют для GEO: замер 24 декабря 2026</a></li>
@@ -212,7 +210,7 @@ footer{border-top:1px solid var(--line);padding:var(--s24) 0 var(--s36);font-siz
 </ul>
 </div></div></section></main>
 
-<div class="wrap"><footer>Namedin · <a href="/">Главная</a> · <a href="/alternativa-neuroreach/">Альтернатива NeuroReach</a> · <a href="/data/">О данных</a> · <a href="/privacy/">Конфиденциальность</a> · <a href="/cookies/">Cookies</a></footer></div>
+<div class="wrap"><footer>Namedin · <a href="/">Главная</a> · <a href="/data/">О данных</a> · <a href="/privacy/">Конфиденциальность</a> · <a href="/cookies/">Cookies</a><br>Сведения на сайте не являются публичной офертой. Названия нейросетей и других компаний принадлежат их правообладателям, Namedin с ними не связан.</footer></div>
 <div id="ck" role="region" aria-label="Уведомление о cookies" class="ck">
   <span>Сайт не использует cookies для аналитики и рекламы. <a href="/cookies/">Подробнее</a></span>
   <button type="button" id="ck-ok">Понятно</button>
