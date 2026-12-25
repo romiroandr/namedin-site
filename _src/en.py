@@ -173,9 +173,9 @@ CRM для малого бизнеса · 15 вопросов ⇒ CRM for small 
 : все вопросы, ответы и источники. ⇒ : every question, answer and source (in Russian).
 Всё, что меняется, видно в приложении ⇒ Every change is visible in the app
 Каждая правка — на вашем сайте, в каталоге или на внешней площадке — попадает в журнал: что сделано, когда, кто одобрил и что это дало в следующем замере. ⇒ Every edit, whether on your site, in a directory or on a third-party site, goes into a log: what was done, when, who approved it and what the next check showed.
-Гарантия результата ⇒ Results guarantee
-Если за три оплаченных месяца не вырастет ни один из трёх показателей, четвёртый месяц работаем бесплатно. ⇒ If none of the three metrics grows over three paid months, we work the fourth month for free.
-Условия ⇒ Terms
+Честный результат ⇒ Honest results
+Повторяем те же вопросы и показываем, что изменилось, — даже если роста нет. Место в ответах не обещаем. ⇒ We ask the same questions again and show what changed, even if nothing grew. We don’t promise a place in the answers.
+Почему ⇒ Why
 Только честные методы ⇒ Honest methods only
 Не покупаем отзывы, не создаём фальшивые аккаунты и не генерируем страницы пачками. Только проверяемые факты о вас там, где их читают нейросети. ⇒ We don’t buy reviews, create fake accounts or mass-produce pages. Just verifiable facts about you in the places AI reads.
 Любую цифру можно перепроверить ⇒ You can double-check any figure
@@ -236,8 +236,8 @@ ChatGPT, Алиса AI, Яндекс Нейро, Gemini, Perplexity, Claude, Gig
 Когда будет результат? ⇒ When will I see results?
 Там, где нейросеть ищет ответ в интернете, изменения видны через несколько недель — когда новые страницы попадут в поиск. В памяти моделей счёт идёт на месяцы: она обновляется при переобучении. ⇒ Where AI searches the web, changes show within a few weeks, once new pages get into search. Model memory takes months, because it updates only when the model is retrained.
 Что вы гарантируете? ⇒ What do you guarantee?
-Мы фиксируем три показателя: долю ответов с вашим названием, долю ответов со ссылкой на ваш сайт и индекс видимости в ИИ. Если за три оплаченных месяца ни один не вырастет, четвёртый месяц работаем бесплатно — при условии, что согласованные материалы опубликованы вовремя. Конкретное место в каждом ответе не обещаем: нейросеть собирает ответ заново при каждом запросе. ⇒ We record three metrics: the share of answers that name you, the share that link to your site and your AI visibility index. If none of them grows over three paid months, we work the fourth month for free, provided the agreed content was published on time. We don’t promise a specific position in every answer, because AI builds each answer from scratch.
-Условия гарантии ⇒ Guarantee terms
+Место в ответе и рост показателей не гарантируем: нейросеть собирает ответ заново при каждом запросе. Обещаем то, что зависит от нас: задать те же вопросы до и после правок, показать каждый ответ с датой и источниками и прямо сказать, если ничего не изменилось. ⇒ We don’t guarantee a place in the answers or growth in the numbers, because AI builds each answer from scratch. We promise what depends on us: to ask the same questions before and after the changes, show you every answer with its date and sources, and tell you plainly if nothing has changed.
+Что можно обещать ⇒ What can be promised
 Можно ли поручить всю работу вам? ⇒ Can you do all the work for us?
 Да. Тогда материалы готовим и публикуем мы, а вы только одобряете их в приложении. Двух прямых конкурентов в одной категории одновременно не ведём. ⇒ Yes. We prepare and publish the content, and you simply approve it in the app. We don’t work with two direct competitors in the same category at the same time.
 Нужен ли вам доступ к моему сайту? ⇒ Do you need access to my site?
@@ -312,8 +312,8 @@ page = re.sub(r"<!--.*?-->", "", src, flags=re.S)
 # Подвал: статьи есть только на русском, поэтому колонки свои.
 page = re.sub(r'<div class="fcol"><p class="fh">Разобраться</p>.*?</div>\s*<div class="fcol"><p class="fh">Ответы</p>.*?</div>', """<div class="fcol"><p class="fh">Learn</p>
       <a href="/en/check-ai-mentions/">How to check AI mentions yourself</a>
-      <a href="/en/pricing/">Pricing and guarantee</a>
-      <a href="/en/pricing/#guarantee">Guarantee terms</a>
+      <a href="/en/pricing/">Pricing</a>
+      <a href="/en/pricing/#guarantee">What we promise</a>
     </div>
     <div class="fcol"><p class="fh">Legal</p>
       <a href="/en/privacy/">Privacy policy</a>
@@ -364,7 +364,7 @@ data = {"@context": "https://schema.org", "@graph": [
     {"@type": "Service", "@id": f"{SITE}/en/#service", "name": "AI visibility (GEO)", "serviceType": "Generative engine optimization: growing brand visibility in AI answers", "provider": org, "areaServed": "Worldwide",
      "offers": [{"@type": "Offer", "name": n, **({"price": "0", "priceCurrency": "USD"} if p == "$0" else {}), "description": ". ".join(plain(x) for x in re.findall(r"<li>(.*?)</li>", li)) + "."} for n, p, li in cards]},
     {"@type": "FAQPage", "@id": f"{SITE}/en/#faq", "inLanguage": "en", "mainEntity": [
-        {"@type": "Question", "name": plain(q), "acceptedAnswer": {"@type": "Answer", "text": re.sub(r" (Guarantee terms)\.$", "", plain(a))}} for q, a in faq]},
+        {"@type": "Question", "name": plain(q), "acceptedAnswer": {"@type": "Answer", "text": re.sub(r" (What can be promised)\.$", "", plain(a))}} for q, a in faq]},
 ]}
 page = swap(page, "@@LD@@", '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False, indent=2) + "</script>")
 

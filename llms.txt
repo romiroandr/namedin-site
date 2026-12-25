@@ -35,9 +35,9 @@ SaaS, B2B-сервисы, интернет-магазины, агентства.
 
 Платные размещения и подписки СМИ оплачиваются отдельно по согласованному бюджету. Перечень ИИ и рабочий доступ к ним проверяем до начала оплачиваемого цикла.
 
-## Гарантия и границы
+## Что обещаем и чего не обещаем
 
-Если после трёх оплаченных месяцев не улучшится ни один из трёх показателей — доля ответов с названием компании, доля ответов, где источником указан сайт компании или индекс видимости в ИИ — Namedin проводит четвёртый месяц работы бесплатно. Гарантия действует при своевременной публикации согласованных материалов. Конкретное место или упоминание в каждом ответе не обещаем.
+Рост показателей не гарантируется. Namedin повторяет те же вопросы после правок и показывает, что изменилось: долю ответов с названием компании, долю ответов, где источником указан сайт компании, и индекс видимости в ИИ. Конкретное место или упоминание в каждом ответе не обещаем.
 
 ## Правила работы
 
@@ -86,5 +86,5 @@ email-рассылки — 41% (11 из 27), CRM-системы — 36% (35 из
 Namedin is an app for growing a company's visibility in AI answers (GEO). It shows which companies AI assistants recommend, where the names come from and what to fix, and repeats the check with the same formula. First report free; paid work is priced on request.
 
 - [Home](https://getnamedin.com/en/)
-- [Pricing and guarantee](https://getnamedin.com/en/pricing/)
+- [Pricing](https://getnamedin.com/en/pricing/)
 - [How to check AI mentions yourself](https://getnamedin.com/en/check-ai-mentions/)
