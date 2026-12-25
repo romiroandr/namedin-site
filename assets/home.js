@@ -164,7 +164,9 @@ try {
     i = (n + scenes.length) % scenes.length;
     tabs.forEach(function (t, j) { t.setAttribute('aria-selected', j === i); t.tabIndex = j === i ? 0 : -1; t.classList.toggle('done', j < i); });
     scenes.forEach(function (s, j) { if (j === i) { reset(s); s.classList.remove('on'); void s.offsetWidth; s.classList.add('on'); count(s); } else s.classList.remove('on'); });
-    var nav = tabs[i].closest('.ap-nav'); if (nav.scrollWidth > nav.clientWidth) nav.scrollTo({left: tabs[i].parentNode.offsetLeft - 8, behavior: reduce ? 'auto' : 'smooth'});
+    // Прокрутка до первого показа страницы обрывает измерение LCP, поэтому первый шаг не трогаем.
+    var nav = tabs[i].closest('.ap-nav'), left = i ? tabs[i].parentNode.offsetLeft - 8 : 0;
+    if (nav.scrollWidth > nav.clientWidth && Math.abs(nav.scrollLeft - left) > 1) nav.scrollTo({left: left, behavior: reduce ? 'auto' : 'smooth'});
     step.textContent = (document.documentElement.lang === 'en' ? 'Step ' + (i + 1) + ' of ' : 'Шаг ' + (i + 1) + ' из ') + scenes.length + ' · ' + tabs[i].textContent;
     bar.style.setProperty('--dur', DUR[i] + 'ms'); bar.classList.remove('run'); void bar.offsetWidth;
     if (!reduce && !user) bar.classList.add('run');

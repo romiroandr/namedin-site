@@ -283,7 +283,7 @@ ChatGPT, Алису AI, Gemini и Perplexity. Какие из них войду�
 Бесплатный замер ⇒ Free report
 Уведомление о cookies ⇒ Cookie notice
 Сайт не использует cookies для аналитики и рекламы. ⇒ This site doesn’t use cookies for analytics or advertising.
-Подробнее ⇒ Learn more
+Подробнее ⇒ About cookies
 Понятно ⇒ Got it
 """.strip().splitlines())
 
