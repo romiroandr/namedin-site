@@ -227,10 +227,14 @@ function ropeMaterial() {
 
 async function start(host, main) {
   const small = () => innerWidth < 860;
+  // «Уменьшение движения»: линии живые, но спокойные — без рывков за прокруткой и мышью.
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Мало памяти: та же сцена с меньшей чёткостью.
+  const lite = (navigator.deviceMemory || 8) <= 2;
   const renderer = new WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
   renderer.toneMapping = NoToneMapping;
   renderer.setClearColor(color('--bg'));
-  let dpr = Math.min(devicePixelRatio || 1, 2);
+  let dpr = Math.min(devicePixelRatio || 1, lite ? 1.25 : 2);
   const scene = new Scene(), camera = new PerspectiveCamera(FOV, 1, 1, 10000);
   const env = await new HDRLoader().loadAsync('/assets/studio.hdr');
   env.mapping = EquirectangularReflectionMapping;
@@ -291,7 +295,7 @@ async function start(host, main) {
   const indexAt = (y) => find(way.reach, y);
 
   const mouse = { x: 0, y: 0 };
-  addEventListener('pointermove', (e) => { if (e.pointerType !== 'touch') { mouse.x = e.clientX / innerWidth - 0.5; mouse.y = e.clientY / innerHeight - 0.5; } }, { passive: true });
+  addEventListener('pointermove', (e) => { if (!calm && e.pointerType !== 'touch') { mouse.x = e.clientX / innerWidth - 0.5; mouse.y = e.clientY / innerHeight - 0.5; } }, { passive: true });
   let boost = 0, rush = 1, travel = 0, head = 0, ride = -1, time = 0, prev = 0, shown = false, slow = 0, frames = 0, last = scrollY, pace = 0, raf = 0;
   addEventListener('namedin:flow', () => { boost = 2.6; });
 
@@ -301,11 +305,11 @@ async function start(host, main) {
     // Слабое устройство: снижаем чёткость, чтобы прокрутка не тормозила.
     if (prev && time > 2.5) {
       frames += 1; slow += now - prev;
-      if (frames === 50) { if (slow / frames > 36 && dpr > 1.25) { dpr = Math.max(1.25, dpr * 0.8); renderer.setPixelRatio(dpr); renderer.setSize(W, C); } frames = 0; slow = 0; }
+      if (frames === 50) { if (slow / frames > 36 && dpr > 1) { dpr = Math.max(1, dpr * 0.8); renderer.setPixelRatio(dpr); renderer.setSize(W, C); } frames = 0; slow = 0; }
     }
     prev = now; time += dt; boost = Math.max(0, boost - dt);
     pace += (clamp((y - last) / dt, -9000, 9000) - pace) * (1 - Math.exp(-dt * 14)); last = y;
-    rush += ((boost > 0 ? 6 : 1 + Math.min(1, Math.abs(pace) / 3000)) - rush) * (1 - Math.exp(-dt * 3));
+    if (calm) rush = 0.6; else rush += ((boost > 0 ? 6 : 1 + Math.min(1, Math.abs(pace) / 3000)) - rush) * (1 - Math.exp(-dt * 3));
     travel += dt * 0.2 * rush;
 
     // Верх холста на странице: запас сверху и снизу, при движении большая часть — впереди.
@@ -313,10 +317,11 @@ async function start(host, main) {
     const bottom = y + innerHeight > tall - 8, goal = bottom ? way.S[way.S.length - 1] + 600 : way.S[indexAt(top + C)];
     // На первом экране линия рисуется на глазах; дальше она всегда готова ещё до того, как её увидят.
     if (y > H * 0.25) head = Math.max(head, goal);
+    if (calm) head = Math.max(head, goal);
     if (goal > head) head = Math.min(goal, head + Math.max(1100, (goal - head) * 2.2) * dt);
     wire.uniforms.uTravel.value = travel; wire.uniforms.uHead.value = head;
     way.fans.forEach((f, i) => {
-      const want = bottom ? 1 : smooth((y - f.start) / (f.end - f.start));
+      const want = bottom || (calm && !f.first) ? 1 : smooth((y - f.start) / (f.end - f.start));
       // Два шага сглаживания: раскрытие и начинается, и заканчивается без толчка.
       // Чем резче свайп, тем оно быстрее, чтобы блок не остался пустым местом.
       const ease = 1 - Math.exp(-dt * (13 + Math.min(27, Math.abs(pace) / 160)));
@@ -356,7 +361,8 @@ async function start(host, main) {
   await document.fonts.ready;
   layout();
   // Шейдеры готовим до показа, чтобы первый скролл не споткнулся.
-  await renderer.compileAsync(scene, camera).catch(() => {});
+  // На части телефонов ответ о готовности не приходит: дольше трёх секунд не ждём.
+  await Promise.race([renderer.compileAsync(scene, camera).catch(() => {}), new Promise((ok) => setTimeout(ok, 3000))]);
   wake();
   document.addEventListener('visibilitychange', wake);
   let timer = 0;
@@ -370,7 +376,13 @@ async function start(host, main) {
   new ResizeObserver(later).observe(view);
   // Раскрытый вопрос меняет высоту страницы: линия перестраивается под новое место блоков.
   new ResizeObserver(later).observe(main);
-  renderer.domElement.addEventListener('webglcontextlost', () => { document.documentElement.classList.remove('live'); cancelAnimationFrame(raf); raf = 1; });
+  // Телефон забрал память у 3D: показываем плоскую линию, а когда вернул — снова объёмную.
+  renderer.domElement.addEventListener('webglcontextlost', (e) => {
+    e.preventDefault(); cancelAnimationFrame(raf); raf = 1; shown = false;
+    document.documentElement.classList.remove('live'); renderer.domElement.remove();
+    dispatchEvent(new Event('namedin:flat'));
+  });
+  renderer.domElement.addEventListener('webglcontextrestored', () => { raf = 0; layout(); wake(); });
 }
 
 export const ready = start(document.getElementById('scene'), document.querySelector('main'));

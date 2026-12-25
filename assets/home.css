@@ -7,8 +7,12 @@ body{position:relative}
 .scene canvas{position:absolute;top:0;left:0;will-change:transform}
 .scene-view{position:absolute;inset:0 0 auto;height:100vh;height:100lvh;visibility:hidden}
 main,.foot{position:relative;z-index:1}
-.flatline{position:absolute;left:0;top:0;z-index:-1;pointer-events:none}
-.flatline path{fill:none;stroke:#17191c;stroke-linejoin:round}.flatline .v{stroke:var(--accent)}
+.flat{position:absolute;inset:0;overflow:hidden;z-index:-1;pointer-events:none}.live .flat{display:none}
+.flatline,.flatlens,.spark{position:absolute;left:0;top:0}
+.spark{width:92px;border-radius:9px;opacity:0;background:linear-gradient(90deg,transparent,#fff 78%,transparent);will-change:transform}
+.flatlens{overflow:visible;transition:opacity .4s;will-change:transform;filter:drop-shadow(0 10px 14px rgba(16,18,20,.28))}
+.flatlens .lb{fill:var(--bg)}.flatlens .lr{fill:rgba(255,255,255,.12);stroke:#fff;stroke-width:3}.flatlens .lh{fill:none;stroke:#fff;stroke-width:5;stroke-linecap:round;opacity:.85}
+#flat-line path{fill:none;stroke:#17191c;stroke-linejoin:round}#flat-line .v{stroke:var(--accent)}
 .wp{position:absolute;left:var(--x);top:var(--y);width:0;height:0;pointer-events:none}
 .wp.m{display:none}
 section,.st3{position:relative}
@@ -331,4 +335,4 @@ details p{padding:0 0 28px;max-width:40em}
   .sc [style*="--d"]{opacity:1;transform:none}.sc.on .st5 .s1{display:none}.sc.on .st5 .s3{display:inline-block}.src s{width:var(--w)}
   .js-rv .rv{opacity:1;transform:none}
 }
-@media print{.scene,.flatline,.ck{display:none!important}.js-rv .rv{opacity:1;transform:none}}
+@media print{.scene,.flat,.ck{display:none!important}.js-rv .rv{opacity:1;transform:none}}

@@ -172,7 +172,7 @@ try {
   }
   function schedule() {
     clearTimeout(timer);
-    if (reduce || user || !visible || hover) return;
+    if (user || !visible || hover) return;
     timer = setTimeout(function () { show(i + 1); }, DUR[i]);
   }
   tabs.forEach(function (t, j) {
@@ -187,7 +187,7 @@ try {
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(function (es) { visible = es[0].isIntersecting; schedule(); }, {threshold: .3}).observe(pv);
   } else visible = true;
-  show(reduce ? 2 : 0);
+  show(0);
 })();
 } catch (e) { console.error(e); }
 
@@ -224,11 +224,29 @@ try {
 /* Блок 4 — отдельно, чтобы ошибка в одном не останавливала остальные. */
 try {
 (function () {
-  // Линия через всю страницу. Трёхмерная версия — assets/scene.js; если она недоступна
-  // (нет WebGL, экономия трафика, отключены анимации), та же линия рисуется плоской.
-  var main = document.querySelector('main'), NS = 'http://www.w3.org/2000/svg', svg = null, timer;
+  // Линия через всю страницу. Трёхмерная версия — assets/scene.js. Если её нет (нет WebGL,
+  // экономия трафика, телефон сбросил 3D), та же линия рисуется плоской и тоже живёт:
+  // по проводам бегут огоньки, над ними плывёт лупа.
+  var root = document.documentElement, main = document.querySelector('main'), NS = 'http://www.w3.org/2000/svg';
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var box = null, svg, group, lens, copy, sparks = [], ropes = [], timer, raf = 0, prev = 0, clock = 0, at = -1, skip = false;
+  function node(name, attrs, into) { var e = document.createElementNS(NS, name); for (var k in attrs) e.setAttribute(k, attrs[k]); into.appendChild(e); return e; }
+  function make() {
+    box = document.createElement('div'); box.className = 'flat'; box.setAttribute('aria-hidden', 'true');
+    svg = node('svg', {'class': 'flatline'}, box); group = node('g', {id: 'flat-line'}, svg);
+    for (var i = 0; i < 9; i++) { var s = document.createElement('i'); s.className = 'spark'; box.appendChild(s); sparks.push({el: s, lane: (i * 5 + 2) % 12, n: -1, rope: 0, speed: 260 + (i * 67) % 150, wait: i * .35}); }
+    // Лупа: облачко логотипа, внутри — те же провода крупнее.
+    var shape = 'M34 6H106Q134 6 134 34V66Q134 94 106 94H56Q46 112 24 114Q34 104 32 94Q6 92 6 66V34Q6 6 34 6Z';
+    lens = node('svg', {'class': 'flatlens', width: 140, height: 120, viewBox: '0 0 140 120'}, box);
+    node('path', {d: shape}, node('clipPath', {id: 'flat-clip'}, lens));
+    var inside = node('g', {'clip-path': 'url(#flat-clip)'}, lens);
+    node('rect', {'class': 'lb', width: 140, height: 120}, inside);
+    copy = node('use', {href: '#flat-line'}, inside);
+    node('path', {'class': 'lr', d: shape}, lens); node('path', {'class': 'lh', d: 'M22 40Q22 20 42 19H78'}, lens);
+    main.prepend(box);
+  }
   function draw() {
-    var w = document.documentElement.clientWidth, h = main.offsetHeight, top = main.getBoundingClientRect().top, small = w < 860;
+    var w = root.clientWidth, h = main.offsetHeight, top = main.getBoundingClientRect().top, small = w < 860;
     var wave = [], rest = [];
     [].slice.call(main.querySelectorAll('.wp,[data-fan]')).forEach(function (e) {
       if (getComputedStyle(e).display === 'none') return;
@@ -239,12 +257,13 @@ try {
       else if (f === 'right') rest.push([r.right + 90, m], [r.left - 90, m]);
       else rest.push([r.left - 90, m], [r.right + 90, m]);
     });
-    if (!svg) { svg = document.createElementNS(NS, 'svg'); svg.setAttribute('class', 'flatline'); svg.setAttribute('aria-hidden', 'true'); main.prepend(svg); }
-    svg.setAttribute('width', w); svg.setAttribute('height', h); svg.textContent = '';
-    [wave, rest].forEach(function (p) { ribbon(p, small ? 12 : 18, small ? 4.4 : 6.6); });
+    if (!box) make();
+    svg.setAttribute('width', w); svg.setAttribute('height', h); group.textContent = '';
+    ropes = [wave, rest].map(function (p) { return ribbon(p, small ? 12 : 18, small ? 4.4 : 6.6); }).filter(Boolean);
+    sparks.forEach(function (s) { s.n = -1; }); at = -1;
   }
   function ribbon(p, N, gap) {
-    if (p.length < 2) return;
+    if (p.length < 2) return null;
     var pts = [], lanes = [], i, k, run = 0;
     for (i = 0; i < p.length - 1; i++) for (k = 0; k < 24; k++) {
       var u = k / 24, a = p[Math.max(0, i - 1)], b = p[i], c = p[i + 1], d = p[Math.min(p.length - 1, i + 2)];
@@ -254,23 +273,72 @@ try {
     pts.forEach(function (q, n) {
       var e = pts[Math.min(pts.length - 1, n + 1)], s = pts[Math.max(0, n - 1)], dx = e[0] - s[0], dy = e[1] - s[1], l = Math.hypot(dx, dy) || 1;
       run += l / 2; var tw = .74 + .26 * Math.cos(run / 330);
-      for (i = 0; i < N; i++) { var o = (i - (N - 1) / 2) * gap * tw; lanes[i].push((q[0] - dy / l * o).toFixed(1) + ' ' + (q[1] + dx / l * o).toFixed(1)); }
+      for (i = 0; i < N; i++) { var o = (i - (N - 1) / 2) * gap * tw; lanes[i].push([+(q[0] - dy / l * o).toFixed(1), +(q[1] + dx / l * o).toFixed(1)]); }
     });
     lanes.forEach(function (ln, j) {
-      var e = document.createElementNS(NS, 'path');
-      e.setAttribute('d', 'M' + ln.join('L')); e.setAttribute('stroke-width', gap * .8);
+      var e = node('path', {d: 'M' + ln.map(function (q) { return q.join(' '); }).join('L'), 'stroke-width': gap * .8}, group);
       if (j % 7 === 2 || j % 7 === 3) e.setAttribute('class', 'v');
-      svg.appendChild(e);
     });
+    return {pts: pts, lanes: lanes, gap: gap};
   }
+  function point(list, n) {
+    var i = Math.max(0, Math.min(list.length - 2, Math.floor(n))), f = Math.min(1, Math.max(0, n - i)), a = list[i], b = list[i + 1];
+    return {x: a[0] + (b[0] - a[0]) * f, y: a[1] + (b[1] - a[1]) * f, dx: b[0] - a[0], dy: b[1] - a[1]};
+  }
+  // Место на линии, где человек сейчас смотрит: сначала волна первого экрана, ниже — основная линия.
+  function look(y) {
+    var r = ropes.length > 1 && y > ropes[1].pts[0][1] ? 1 : 0, p = ropes[r].pts, best = 0, d = 1e9;
+    for (var i = 0; i < p.length; i++) { var q = Math.abs(p[i][1] - y) + Math.abs(p[i][0] - root.clientWidth * .5) * .4; if (q < d) { d = q; best = i; } }
+    return {r: r, n: best};
+  }
+  function frame(now) {
+    raf = 0;
+    if (document.hidden || root.classList.contains('live') || !ropes.length) { prev = 0; return; }
+    raf = requestAnimationFrame(frame);
+    skip = !skip; if (skip) return; // тридцати кадров в секунду достаточно
+    var dt = Math.min((now - prev) / 1000 || .03, .1), top = main.getBoundingClientRect().top, H = innerHeight, slow = calm ? .5 : 1;
+    prev = now; clock += dt;
+    sparks.forEach(function (s) {
+      if (s.wait > 0) { s.wait -= dt; return; }
+      var rope = ropes[s.rope], ln = rope && rope.lanes[s.lane], q;
+      if (s.n < 0 || !ln || s.n > ln.length - 2) q = null; else { q = point(ln, s.n); if (q.y + top > H + 160 || q.y + top < -160) q = null; }
+      if (!q) {
+        // Новый огонёк появляется там, где линия входит в экран.
+        var r = look(H * .5 - top).r, list = ropes[r].lanes[s.lane], i = 0;
+        while (i < list.length - 2 && list[i][1] + top < -120) i++;
+        s.rope = r; s.n = i; s.wait = .2 + (s.lane % 4) * .3; s.el.style.opacity = 0; return;
+      }
+      s.n += s.speed * slow * dt / (Math.hypot(q.dx, q.dy) || 1);
+      s.el.style.opacity = 1; s.el.style.height = rope.gap * .62 + 'px';
+      s.el.style.transform = 'translate(' + q.x.toFixed(1) + 'px,' + q.y.toFixed(1) + 'px) rotate(' + Math.atan2(q.dy, q.dx).toFixed(3) + 'rad) translate(-50%,-50%)';
+    });
+    var g = look(H * .5 - top);
+    if (at < 0 || lens.r !== g.r) { at = g.n; lens.r = g.r; }
+    at += (g.n - at) * (1 - Math.exp(-dt * 3));
+    var c = point(ropes[g.r].pts, at + Math.sin(clock * .5 * slow) * 3), k = 1.4, x = c.x, y = c.y + Math.sin(clock * .9 * slow) * 7;
+    // Линия ушла за край экрана или под блок — пустую лупу не показываем.
+    lens.style.opacity = x > 40 && x < root.clientWidth - 40 ? 1 : 0;
+    lens.style.transform = 'translate(' + (x - 70).toFixed(1) + 'px,' + (y - 52).toFixed(1) + 'px) rotate(' + (Math.sin(clock * .4 * slow) * 5).toFixed(2) + 'deg)';
+    copy.setAttribute('transform', 'translate(' + (70 - x * k).toFixed(1) + ' ' + (52 - y * k).toFixed(1) + ') scale(' + k + ')');
+  }
+  function wake() { if (!raf && box) { prev = 0; raf = requestAnimationFrame(frame); } }
   function flat() {
-    draw();
-    if ('ResizeObserver' in window) new ResizeObserver(function () { clearTimeout(timer); timer = setTimeout(draw, 150); }).observe(main);
+    if (root.classList.contains('live')) return;
+    var first = !box;
+    draw(); wake();
+    if (!first) return;
+    document.addEventListener('visibilitychange', wake);
+    if ('ResizeObserver' in window) new ResizeObserver(function () { clearTimeout(timer); timer = setTimeout(function () { if (!root.classList.contains('live')) { draw(); wake(); } }, 150); }).observe(main);
   }
-  var net = navigator.connection || {}, probe = document.createElement('canvas');
-  var able = !matchMedia('(prefers-reduced-motion: reduce)').matches && !net.saveData && !/2g/.test(net.effectiveType || '') && (navigator.deviceMemory || 8) > 2 && !!probe.getContext('webgl2');
+  addEventListener('namedin:flat', flat);
+  var net = navigator.connection || {}, able = false;
+  try { able = !net.saveData && !!document.createElement('canvas').getContext('webgl2'); } catch (e) { able = false; }
   if (!able) { flat(); return; }
-  function load() { import('/assets/scene.js?v=b01e61bb34').then(function (m) { return m.ready; }).catch(function (e) { console.warn('3D недоступно', e); flat(); }); }
+  function load() {
+    // Связь медленная: пока объёмная линия едет, показываем плоскую.
+    setTimeout(flat, 4000);
+    import('/assets/scene.js?v=cbe5168e11').then(function (m) { return m.ready; }).catch(function (e) { console.warn('3D недоступно', e); flat(); });
+  }
   if (document.readyState === 'complete') load(); else addEventListener('load', load);
 })();
 } catch (e) { console.error(e); }
