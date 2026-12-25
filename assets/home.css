@@ -244,7 +244,12 @@ h3{font-size:24px;font-weight:550;letter-spacing:-.03em}
 .plan .btn{grid-area:1/4/3/5;min-width:190px}
 .plan.main{background:var(--accent);color:var(--on-accent);padding-block:44px}
 .plan.main :is(.tag,h3,.price,small){color:var(--on-accent)}
-.plan.main .price{font-size:44px}
+.plan.main .price{font-size:52px}
+.plan.main .price small{display:block;margin:0 0 2px;font-size:20px}
+.plan.factors{display:block}
+.plan.factors dl{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 28px;margin:20px 0 0}
+.plan.factors dt{padding-top:12px;border-top:2px solid var(--accent);font-size:18px;font-weight:500;color:var(--ink)}
+.plan.factors dd{margin:6px 0 0;font-size:15.5px;line-height:1.45}
 .plan.main .btn{background:var(--ink);color:#fff}.plan.main .btn:hover{background:#fff;color:var(--ink)}
 
 .faq{border-top:1px solid var(--ink)}
@@ -310,7 +315,7 @@ details p{padding:0 0 28px;max-width:40em}
   .src li{grid-template-columns:118px 1fr 40px}.ba{grid-template-columns:1fr}
   .kp2{gap:18px}.kp2 b,.ba .cnt{font-size:38px}
   .ai td{padding:11px 2px}.facts li,.acts li{align-items:flex-start;flex-direction:column;gap:6px}.acts li em{margin-left:0}
-  .plan{grid-template-columns:1fr;padding:24px 20px}.plan .price{grid-area:3/1;margin-top:10px}.plan ul{grid-area:4/1}.plan .btn{grid-area:5/1}.plan.main .price{font-size:40px}
+  .plan{grid-template-columns:1fr;padding:24px 20px}.plan .price{grid-area:3/1;margin-top:10px}.plan ul{grid-area:4/1}.plan .btn{grid-area:5/1}.plan.main .price{font-size:46px}.plan.factors dl{grid-template-columns:1fr 1fr;gap:18px 16px}
   .plan .price small{display:inline}
   .sheet{padding:22px 18px}
   .cmp thead{display:none}.cmp,.cmp tbody{display:block}
