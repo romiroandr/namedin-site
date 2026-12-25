@@ -90,7 +90,7 @@ CRM с интеграцией с 1С — что недорого? ⇒ What’s a
 Каталоги и рейтинги ⇒ Directories and rankings
 Вывод: имя берётся из обзоров, где вас нет, и с сайтов конкурентов. ⇒ Takeaway: names come from reviews you’re missing from and from competitor sites.
 Что сделать в первую очередь — по эффекту и цене ⇒ What to do first, ranked by impact and cost
-Страница сравнения с ценами и составом тарифов ⇒ A comparison page with prices and plan details
+Страница сравнения с составом тарифов ⇒ A comparison page with plan details
 эффект высокий ⇒ high impact
 Одинаковые факты в каталогах, где вас уже цитируют ⇒ Matching facts in directories that already cite you
 Разбор категории на площадке, которую читает ИИ ⇒ A category review on a site AI reads
@@ -100,9 +100,9 @@ CRM с интеграцией с 1С — что недорого? ⇒ What’s a
 Предложено ⇒ Suggested
 Ждёт вашего решения ⇒ Awaiting your decision
 Опубликовано ✓ ⇒ Published ✓
-− Тарифы — по запросу ⇒ − Pricing on request
-+ «Старт» — 2 900 ₽/мес: 3 пользователя, интеграция с 1С ⇒ + Starter — $29/mo: 3 users, QuickBooks integration
-+ «Команда» — 6 900 ₽/мес: до 15 пользователей, API ⇒ + Team — $69/mo: up to 15 users, API
+− Подробности уточняйте у менеджера ⇒ − Contact sales for details
++ «Старт»: 3 пользователя, интеграция с 1С ⇒ + Starter: 3 users, QuickBooks integration
++ «Команда»: до 15 пользователей, API ⇒ + Team: up to 15 users, API
 Изменить ⇒ Edit
 Одобрить ⇒ Approve
 Повторный замер по той же формуле показывает сдвиг ⇒ A repeat check with the same formula shows what moved
@@ -160,7 +160,7 @@ CRM для малого бизнеса · 15 вопросов ⇒ CRM for small 
 Из обзоров, где вас нет, и с сайтов конкурентов. Ваш сайт нейросети почти не читают. ⇒ From reviews you’re missing from and from competitor sites. AI hardly reads your own site.
 Что исправить первым ⇒ What to fix first
 Правки идут по порядку: сначала те, от которых больше пользы. ⇒ Fixes are listed in order, the most useful first.
-Сделать страницу сравнения с ценами и составом тарифов ⇒ Build a comparison page with prices and plan details
+Сделать страницу сравнения с составом тарифов ⇒ Build a comparison page with plan details
 Выровнять факты о компании в трёх каталогах ⇒ Align your company facts across three directories
 Попасть в обзор, который цитируют четыре нейросети ⇒ Get into a review that four AI assistants cite
 Как это проверить ⇒ How to verify it
@@ -188,7 +188,7 @@ CRM для малого бизнеса · 15 вопросов ⇒ CRM for small 
 опубликована · одобрил владелец ⇒ published · approved by the owner
 +3 ответа с вашим названием ⇒ +3 answers naming you
 9 дек ⇒ Dec 9
-Каталог: цены и состав тарифов ⇒ Directory: prices and plan details
+Каталог: описание и состав тарифов ⇒ Directory: description and plan details
 обновлено · одобрил владелец ⇒ updated · approved by the owner
 источник цитируют 2 нейросети ⇒ source cited by 2 AI assistants
 5 дек ⇒ Dec 5
@@ -198,7 +198,7 @@ CRM для малого бизнеса · 15 вопросов ⇒ CRM for small 
 Замер №2: 15 вопросов, 4 нейросети ⇒ Check #2: 15 questions, 4 AI assistants
 готов · сравнение с замером №1 ⇒ ready · compared with check #1
 доля голоса 7% → 19% ⇒ share of voice 7% → 19%
-Первый замер бесплатный. Дальше — от 19 900 ₽ в месяц ⇒ The first report is free. After that, from $240 a month
+Первый замер бесплатный. Дальше — цена под вашу задачу ⇒ The first report is free. After that, a price that fits the work
 Одним компаниям хватает пары правок, другим нужны новые тексты и работа с площадками. Поэтому сначала смотрим, что о вас отвечают нейросети, а потом называем точную сумму. ⇒ Some companies need a couple of fixes, others need new content and work with third-party sites. So we first look at what AI says about you, then give you an exact price.
 Цены Namedin ⇒ Namedin pricing
 Первый шаг ⇒ First step
@@ -210,16 +210,14 @@ CRM для малого бизнеса · 15 вопросов ⇒ CRM for small 
 Получить бесплатно ⇒ Get it free
 По объёму работы ⇒ Based on the work you need
 Продвижение ⇒ Growth
-от ⇒ from
-19 900 ₽ ⇒ $240
-/ мес. ⇒ / mo
+По запросу ⇒ On request
 Приложение: замеры, конкуренты, источники и план правок ⇒ The app: checks, competitors, sources and an action plan
 Тексты и правки для сайта, работа с внешними площадками ⇒ Content and fixes for your site, work with third-party sites
 Повторный замер: что изменилось в ответах ⇒ A repeat check: what changed in the answers
 Узнать свою цену ⇒ Get your price
 От чего зависит цена ⇒ What the price depends on
-Вопросы ⇒ Questions
-Сколько направлений бизнеса проверяем и как часто ⇒ How many business lines we check, and how often
+Что проверяем ⇒ What we check
+Сколько направлений бизнеса и как часто ⇒ How many business lines, and how often
 Тексты ⇒ Content
 Сколько страниц написать или обновить ⇒ How many pages to write or update
 Площадки ⇒ Third-party sites
@@ -357,14 +355,14 @@ page = swap(page, f'content="{SITE}/og.jpg"', f'content="{SITE}/og-en.jpg"')
 
 plain = lambda h: re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", h)).strip()
 faq = re.findall(r"<details><summary>(.*?)</summary>\s*<p[^>]*>(.*?)</p></details>", page, re.S)
-cards = re.findall(r'<div data-port class="plan[^"]*">.*?<h3>(.*?)</h3><p class="price">(?:<small>from</small> )?\$([\d,]+).*?<ul>(.*?)</ul>', page, re.S)
+cards = re.findall(r'<div data-port class="plan[^"]*">.*?<h3>(.*?)</h3><p class="price[^"]*">(\$0|On request)</p>.*?<ul>(.*?)</ul>', page, re.S)
 assert len(cards) == 2 and len(faq) >= 9
 org = {"@id": f"{SITE}/#org"}
 data = {"@context": "https://schema.org", "@graph": [
     {"@type": "Organization", **org, "name": "Namedin", "url": f"{SITE}/", "description": T["Приложение, в котором компании сами продвигают себя в ответах нейросетей: замер, разбор источников, план правок и проверка результата."], "areaServed": "Worldwide"},
     {"@type": "WebSite", "@id": f"{SITE}/en/#site", "url": f"{SITE}/en/", "name": "Namedin", "inLanguage": "en", "publisher": org},
     {"@type": "Service", "@id": f"{SITE}/en/#service", "name": "AI visibility (GEO)", "serviceType": "Generative engine optimization: growing brand visibility in AI answers", "provider": org, "areaServed": "Worldwide",
-     "offers": [{"@type": "Offer", "name": n, **({"price": "0", "priceCurrency": "USD"} if p == "0" else {"priceSpecification": {"@type": "UnitPriceSpecification", "minPrice": p.replace(",", ""), "priceCurrency": "USD", "unitText": "month"}}), "description": ". ".join(plain(x) for x in re.findall(r"<li>(.*?)</li>", li)) + "."} for n, p, li in cards]},
+     "offers": [{"@type": "Offer", "name": n, **({"price": "0", "priceCurrency": "USD"} if p == "$0" else {}), "description": ". ".join(plain(x) for x in re.findall(r"<li>(.*?)</li>", li)) + "."} for n, p, li in cards]},
     {"@type": "FAQPage", "@id": f"{SITE}/en/#faq", "inLanguage": "en", "mainEntity": [
         {"@type": "Question", "name": plain(q), "acceptedAnswer": {"@type": "Answer", "text": re.sub(r" (Guarantee terms)\.$", "", plain(a))}} for q, a in faq]},
 ]}

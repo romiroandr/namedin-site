@@ -245,7 +245,7 @@ h3{font-size:24px;font-weight:550;letter-spacing:-.03em}
 .plan.main{background:var(--accent);color:var(--on-accent);padding-block:44px}
 .plan.main :is(.tag,h3,.price,small){color:var(--on-accent)}
 .plan.main .price{font-size:52px}
-.plan.main .price small{display:block;margin:0 0 2px;font-size:20px}
+.plan.main .price.ask{font-size:34px}
 .plan.factors{display:block}
 .plan.factors dl{display:grid;grid-template-columns:repeat(4,1fr);gap:18px 28px;margin:20px 0 0}
 .plan.factors dt{padding-top:12px;border-top:2px solid var(--accent);font-size:18px;font-weight:500;color:var(--ink)}

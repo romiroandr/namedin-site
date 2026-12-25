@@ -31,7 +31,7 @@ SaaS, B2B-сервисы, интернет-магазины, агентства.
 ## Цены
 
 - Бесплатный замер — 0 ₽: однократно, 15 вопросов в одной категории, реальные ответы ИИ и список источников, отчёт за 2–3 рабочих дня, без карты и без обязательного звонка.
-- Продвижение — от 19 900 ₽ в месяц: приложение, план правок, материалы для сайта и внешних площадок, повторный замер. Точная сумма зависит от числа вопросов, текстов и площадок и от того, кто вносит правки. Состав, срок и цену согласуем до начала.
+- Продвижение — цена по запросу: приложение, план правок, материалы для сайта и внешних площадок, повторный замер. Сумма зависит от числа вопросов, текстов и площадок и от того, кто вносит правки. Состав, срок и цену согласуем до начала.
 
 Платные размещения и подписки СМИ оплачиваются отдельно по согласованному бюджету. Перечень ИИ и рабочий доступ к ним проверяем до начала оплачиваемого цикла.
 
@@ -83,7 +83,7 @@ email-рассылки — 41% (11 из 27), CRM-системы — 36% (35 из
 
 ## In English
 
-Namedin is an app for growing a company's visibility in AI answers (GEO). It shows which companies AI assistants recommend, where the names come from and what to fix, and repeats the check with the same formula. First report free; paid work from $240 a month.
+Namedin is an app for growing a company's visibility in AI answers (GEO). It shows which companies AI assistants recommend, where the names come from and what to fix, and repeats the check with the same formula. First report free; paid work is priced on request.
 
 - [Home](https://getnamedin.com/en/)
 - [Pricing and guarantee](https://getnamedin.com/en/pricing/)
