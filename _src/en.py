@@ -198,38 +198,36 @@ CRM для малого бизнеса · 15 вопросов ⇒ CRM for small 
 Замер №2: 15 вопросов, 4 нейросети ⇒ Check #2: 15 questions, 4 AI assistants
 готов · сравнение с замером №1 ⇒ ready · compared with check #1
 доля голоса 7% → 19% ⇒ share of voice 7% → 19%
-Начните бесплатно. Дальше — сами или с нами ⇒ Start free. Then do it yourself or with us
-Первый замер бесплатный. Потом выбирайте: работать в приложении своей командой или поручить материалы нам — вы только одобряете их. Приложение входит во все тарифы. ⇒ The first report is free. After that, run the app with your own team or have us prepare the content while you just approve it. Every paid plan includes the app.
-Тарифы Namedin ⇒ Namedin plans
+Первый замер бесплатный. Дальше — от 19 900 ₽ в месяц ⇒ The first report is free. After that, from $240 a month
+Одним компаниям хватает пары правок, другим нужны новые тексты и работа с площадками. Поэтому сначала смотрим, что о вас отвечают нейросети, а потом называем точную сумму. ⇒ Some companies need a couple of fixes, others need new content and work with third-party sites. So we first look at what AI says about you, then give you an exact price.
+Цены Namedin ⇒ Namedin pricing
 Первый шаг ⇒ First step
+Замер ⇒ Report
 0 ₽ ⇒ $0
-Однократный замер: 15 вопросов в одной категории ⇒ One-time check: 15 questions in one category
+15 вопросов ваших покупателей ⇒ 15 questions your buyers ask
 Реальные ответы ИИ и список источников ⇒ Real AI answers and a list of sources
-Отчёт за 2–3 рабочих дня, без карты ⇒ Report in 2–3 business days, no card
+Отчёт за 2–3 рабочих дня, без карты ⇒ Delivered in 2–3 business days, no card
 Получить бесплатно ⇒ Get it free
-Сами, своей командой ⇒ With your own team
-Контроль ⇒ Monitor
-29 500 ₽ ⇒ $360
-/ мес. ⇒ / mo
-Одна категория, 15 вопросов, два среза ⇒ One category, 15 questions, two checks a month
-Конкуренты, источники и план правок в приложении ⇒ Competitors, sources and an action plan in the app
-Материалы готовит и публикует ваша команда ⇒ Your team writes and publishes the content
-Обсудить ⇒ Let’s talk
-Вместе с нами ⇒ Together with us
+По объёму работы ⇒ Based on the work you need
 Продвижение ⇒ Growth
-89 000 ₽ ⇒ $1,080
-Одна категория, 15 вопросов ⇒ One category, 15 questions
-Два новых материала и обновление страницы, внедрение согласованных изменений ⇒ Two new pieces of content, one page update and rollout of the changes you approve
-Работа по двум внешним площадкам и два среза ⇒ Outreach to two third-party sites and two checks
-Начать с замера ⇒ Start with a report
-Две категории, вместе с нами ⇒ Two categories, together with us
-Расширение ⇒ Expansion
-149 000 ₽ ⇒ $1,800
-Один бренд, 30 вопросов ⇒ One brand, 30 questions
-Три новых материала и обновление страницы ⇒ Three new pieces of content and one page update
-Работа по четырём внешним площадкам и два среза ⇒ Outreach to four third-party sites and two checks
-Продвижение и Расширение — план на три месяца с ежемесячной оплатой. Платные размещения — отдельный согласованный бюджет. Перечень ИИ и доступы проверяем до начала оплачиваемого цикла. ⇒ Growth and Expansion are three-month plans billed monthly. Paid placements have a separate budget agreed with you. We confirm the list of AI assistants and the access we need before any paid work starts.
-Полный состав и границы тарифов → ⇒ Full plan details and limits →
+от ⇒ from
+19 900 ₽ ⇒ $240
+/ мес. ⇒ / mo
+Приложение: замеры, конкуренты, источники и план правок ⇒ The app: checks, competitors, sources and an action plan
+Тексты и правки для сайта, работа с внешними площадками ⇒ Content and fixes for your site, work with third-party sites
+Повторный замер: что изменилось в ответах ⇒ A repeat check: what changed in the answers
+Узнать свою цену ⇒ Get your price
+От чего зависит цена ⇒ What the price depends on
+Вопросы ⇒ Questions
+Сколько направлений бизнеса проверяем и как часто ⇒ How many business lines we check, and how often
+Тексты ⇒ Content
+Сколько страниц написать или обновить ⇒ How many pages to write or update
+Площадки ⇒ Third-party sites
+Где ещё поправить сведения о компании ⇒ Where else your company facts need fixing
+Кто делает ⇒ Who does it
+Ваша команда по нашему плану или мы ⇒ Your team with our plan, or us
+Состав работы, срок и сумму согласуем до начала. Без вашего согласия цена не меняется. Платные размещения на других сайтах считаем отдельно. ⇒ We agree on the scope, timing and price before we start. The price doesn’t change without your approval. Paid placements on other sites are billed separately.
+Подробнее о цене → ⇒ More about pricing →
 Коротко о главном ⇒ Quick answers
 Чем Namedin отличается от SEO? ⇒ How is Namedin different from SEO?
 SEO поднимает сайт в списке ссылок. Namedin работает с ответом нейросети — с тем, назовёт ли она вашу компанию. Можно быть первым в поиске и не попадать в ответы ИИ вообще. ⇒ SEO moves your site up a list of links. Namedin works on the AI answer itself: whether it names your company. You can rank first in search and still never appear in AI answers.
@@ -243,11 +241,11 @@ ChatGPT, Алиса AI, Яндекс Нейро, Gemini, Perplexity, Claude, Gig
 Мы фиксируем три показателя: долю ответов с вашим названием, долю ответов со ссылкой на ваш сайт и индекс видимости в ИИ. Если за три оплаченных месяца ни один не вырастет, четвёртый месяц работаем бесплатно — при условии, что согласованные материалы опубликованы вовремя. Конкретное место в каждом ответе не обещаем: нейросеть собирает ответ заново при каждом запросе. ⇒ We record three metrics: the share of answers that name you, the share that link to your site and your AI visibility index. If none of them grows over three paid months, we work the fourth month for free, provided the agreed content was published on time. We don’t promise a specific position in every answer, because AI builds each answer from scratch.
 Условия гарантии ⇒ Guarantee terms
 Можно ли поручить всю работу вам? ⇒ Can you do all the work for us?
-Да. На тарифах «Продвижение» и «Расширение» материалы готовим и публикуем мы, а вы только одобряете их в приложении. Двух прямых конкурентов в одной категории одновременно не ведём. ⇒ Yes. On Growth and Expansion we prepare and publish the content, and you simply approve it in the app. We don’t work with two direct competitors in the same category at the same time.
+Да. Тогда материалы готовим и публикуем мы, а вы только одобряете их в приложении. Двух прямых конкурентов в одной категории одновременно не ведём. ⇒ Yes. We prepare and publish the content, and you simply approve it in the app. We don’t work with two direct competitors in the same category at the same time.
 Нужен ли вам доступ к моему сайту? ⇒ Do you need access to my site?
 Для замера — нет: мы читаем только открытые страницы, как обычный посетитель. Если правки вносите сами, доступ не нужен вообще. Если поручаете их нам, договоримся о доступе до начала платной работы. ⇒ Not for the report: we only read public pages, like any visitor. If you make the changes yourself, we never need access. If you hand them to us, we’ll agree on access before paid work starts.
 Как проходит оплата? ⇒ How does payment work?
-Сначала бесплатный замер. Если решите продолжать, мы выставим счёт на выбранный тариф. После оплаты на вашу почту придёт ссылка для создания пароля, и вы войдёте в приложение. Карту на сайте мы не просим. ⇒ The free report comes first. If you decide to continue, we send an invoice for the plan you chose. Once it’s paid, you get an email with a link to set your password and log in to the app. We don’t ask for a card on this site.
+Сначала бесплатный замер. Если решите продолжать, согласуем состав работы и сумму и выставим счёт. После оплаты на вашу почту придёт ссылка для создания пароля, и вы войдёте в приложение. Карту на сайте мы не просим. ⇒ The free report comes first. If you decide to continue, we agree on the scope and price and send an invoice. Once it’s paid, you get an email with a link to set your password and log in to the app. We don’t ask for a card on this site.
 Что будет после бесплатного замера? ⇒ What happens after the free report?
 Вы получите отчёт: кого называют нейросети, откуда они берут ответ и что поправить первым. Дальше решаете сами — продолжать или нет. Звонить и уговаривать не будем. ⇒ You get the report: who AI names, where its answers come from and what to fix first. Then it’s up to you whether to continue. We won’t call to talk you into it.
 Проверьте, называет ли ИИ вашу компанию ⇒ Check whether AI names your company
@@ -262,7 +260,7 @@ ChatGPT, Алиса AI, Яндекс Нейро, Gemini, Perplexity, Claude, Gig
 Присылаем отчёт с ответами нейросетей и планом правок. ⇒ We send the report with the AI answers and an action plan.
 Дальше решаете вы ⇒ Then you decide
 Если продолжаем, выставляем счёт и после оплаты открываем доступ в приложение. ⇒ If you continue, we send an invoice and open your access to the app once it’s paid.
-Вас интересует тариф ⇒ You’re interested in the plan
+Вас интересует ⇒ You’re interested in
 Убрать ⇒ Remove
 Как вас зовут ⇒ Your name
 — необязательно ⇒ — optional
@@ -316,7 +314,7 @@ page = re.sub(r"<!--.*?-->", "", src, flags=re.S)
 # Подвал: статьи есть только на русском, поэтому колонки свои.
 page = re.sub(r'<div class="fcol"><p class="fh">Разобраться</p>.*?</div>\s*<div class="fcol"><p class="fh">Ответы</p>.*?</div>', """<div class="fcol"><p class="fh">Learn</p>
       <a href="/en/check-ai-mentions/">How to check AI mentions yourself</a>
-      <a href="/en/pricing/">What each plan includes</a>
+      <a href="/en/pricing/">Pricing and guarantee</a>
       <a href="/en/pricing/#guarantee">Guarantee terms</a>
     </div>
     <div class="fcol"><p class="fh">Legal</p>
@@ -359,14 +357,14 @@ page = swap(page, f'content="{SITE}/og.jpg"', f'content="{SITE}/og-en.jpg"')
 
 plain = lambda h: re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", h)).strip()
 faq = re.findall(r"<details><summary>(.*?)</summary>\s*<p[^>]*>(.*?)</p></details>", page, re.S)
-cards = re.findall(r'<div data-port class="plan[^"]*">.*?<h3>(.*?)</h3><p class="price">\$([\d,]+).*?<ul>(.*?)</ul>', page, re.S)
-assert len(cards) == 4 and len(faq) >= 9
+cards = re.findall(r'<div data-port class="plan[^"]*">.*?<h3>(.*?)</h3><p class="price">(?:<small>from</small> )?\$([\d,]+).*?<ul>(.*?)</ul>', page, re.S)
+assert len(cards) == 2 and len(faq) >= 9
 org = {"@id": f"{SITE}/#org"}
 data = {"@context": "https://schema.org", "@graph": [
     {"@type": "Organization", **org, "name": "Namedin", "url": f"{SITE}/", "description": T["Приложение, в котором компании сами продвигают себя в ответах нейросетей: замер, разбор источников, план правок и проверка результата."], "areaServed": "Worldwide"},
     {"@type": "WebSite", "@id": f"{SITE}/en/#site", "url": f"{SITE}/en/", "name": "Namedin", "inLanguage": "en", "publisher": org},
     {"@type": "Service", "@id": f"{SITE}/en/#service", "name": "AI visibility (GEO)", "serviceType": "Generative engine optimization: growing brand visibility in AI answers", "provider": org, "areaServed": "Worldwide",
-     "offers": [{"@type": "Offer", "name": n, "price": p.replace(",", ""), "priceCurrency": "USD", "description": ". ".join(plain(x) for x in re.findall(r"<li>(.*?)</li>", li)) + "."} for n, p, li in cards]},
+     "offers": [{"@type": "Offer", "name": n, **({"price": "0", "priceCurrency": "USD"} if p == "0" else {"priceSpecification": {"@type": "UnitPriceSpecification", "minPrice": p.replace(",", ""), "priceCurrency": "USD", "unitText": "month"}}), "description": ". ".join(plain(x) for x in re.findall(r"<li>(.*?)</li>", li)) + "."} for n, p, li in cards]},
     {"@type": "FAQPage", "@id": f"{SITE}/en/#faq", "inLanguage": "en", "mainEntity": [
         {"@type": "Question", "name": plain(q), "acceptedAnswer": {"@type": "Answer", "text": re.sub(r" (Guarantee terms)\.$", "", plain(a))}} for q, a in faq]},
 ]}

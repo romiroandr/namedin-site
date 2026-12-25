@@ -56,31 +56,21 @@
       "offers": [
         {
           "@type": "Offer",
-          "name": "Signal Scan",
+          "name": "Report",
           "price": "0",
           "priceCurrency": "USD",
-          "description": "One-time check: 15 questions in one category. Real AI answers and a list of sources. Report in 2–3 business days, no card."
-        },
-        {
-          "@type": "Offer",
-          "name": "Monitor",
-          "price": "360",
-          "priceCurrency": "USD",
-          "description": "One category, 15 questions, two checks a month. Competitors, sources and an action plan in the app. Your team writes and publishes the content."
+          "description": "15 questions your buyers ask. Real AI answers and a list of sources. Delivered in 2–3 business days, no card."
         },
         {
           "@type": "Offer",
           "name": "Growth",
-          "price": "1080",
-          "priceCurrency": "USD",
-          "description": "One category, 15 questions. Two new pieces of content, one page update and rollout of the changes you approve. Outreach to two third-party sites and two checks."
-        },
-        {
-          "@type": "Offer",
-          "name": "Expansion",
-          "price": "1800",
-          "priceCurrency": "USD",
-          "description": "One brand, 30 questions. Three new pieces of content and one page update. Outreach to four third-party sites and two checks."
+          "priceSpecification": {
+            "@type": "UnitPriceSpecification",
+            "minPrice": "240",
+            "priceCurrency": "USD",
+            "unitText": "month"
+          },
+          "description": "The app: checks, competitors, sources and an action plan. Content and fixes for your site, work with third-party sites. A repeat check: what changed in the answers."
         }
       ]
     },
@@ -134,7 +124,7 @@
           "name": "Can you do all the work for us?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. On Growth and Expansion we prepare and publish the content, and you simply approve it in the app. We don’t work with two direct competitors in the same category at the same time."
+            "text": "Yes. We prepare and publish the content, and you simply approve it in the app. We don’t work with two direct competitors in the same category at the same time."
           }
         },
         {
@@ -150,7 +140,7 @@
           "name": "How does payment work?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "The free report comes first. If you decide to continue, we send an invoice for the plan you chose. Once it’s paid, you get an email with a link to set your password and log in to the app. We don’t ask for a card on this site."
+            "text": "The free report comes first. If you decide to continue, we agree on the scope and price and send an invoice. Once it’s paid, you get an email with a link to set your password and log in to the app. We don’t ask for a card on this site."
           }
         },
         {
@@ -184,7 +174,7 @@
     <a href="#report">Sample report</a>
     <a href="#trust">Transparency</a>
     <a href="#pricing">Pricing</a>
-    <a href="#faq">FAQ</a>
+    <a href="#faq">Questions</a>
   </nav>
   <div class="navact">
     <a class="lang" href="/" hreflang="ru" lang="ru" aria-label="RU: русская версия">RU</a>
@@ -199,7 +189,7 @@
   <a href="#report">Sample report</a>
   <a href="#trust">Transparency</a>
   <a href="#pricing">Pricing</a>
-  <a href="#faq">FAQ</a>
+  <a href="#faq">Questions</a>
   <a href="https://app.getnamedin.com/app/brands">Log in to the app</a>
   <a href="/" hreflang="ru" lang="ru">Русская версия</a>
   <a class="btn" href="#request">Get my free report</a>
@@ -401,24 +391,20 @@
 
 <section class="band" id="pricing"><span class="wps" aria-hidden="true"><i class="wp d" style="--x:117%;--y:6%"></i><i class="wp m" style="--x:124%;--y:4%"></i></span><div class="wrap">
   <div class="head">
-    <h2>Start free. Then do it yourself or with us</h2>
-    <p class="body">The first report is free. After that, run the app with your own team or have us prepare the content while you just approve it. Every paid plan includes the app.</p>
+    <h2>The first report is free. After that, from $240 a month</h2>
+    <p class="body">Some companies need a couple of fixes, others need new content and work with third-party sites. So we first look at what AI says about you, then give you an exact price.</p>
     <span class="wps" aria-hidden="true"><i class="wp m" style="--x:132%;--y:100%"></i></span>
   </div>
-  <div class="plans" data-fan="right" aria-label="Namedin plans">
-    <div data-port class="plan"><span class="tag">First step</span><h3>Signal Scan</h3><p class="price">$0</p>
-      <ul><li>One-time check: 15 questions in one category</li><li>Real AI answers and a list of sources</li><li>Report in 2–3 business days, no card</li></ul>
+  <div class="plans" data-fan="right" aria-label="Namedin pricing">
+    <div data-port class="plan"><span class="tag">First step</span><h3>Report</h3><p class="price">$0</p>
+      <ul><li>15 questions your buyers ask</li><li>Real AI answers and a list of sources</li><li>Delivered in 2–3 business days, no card</li></ul>
       <a data-cta="price-form" class="btn glass wide" href="#request">Get it free</a></div>
-    <div data-port class="plan"><span class="tag">With your own team</span><h3>Monitor</h3><p class="price">$360 <small>/ mo</small></p>
-      <ul><li>One category, 15 questions, two checks a month</li><li>Competitors, sources and an action plan in the app</li><li>Your team writes and publishes the content</li></ul>
-      <a data-cta="price-control" data-plan="Monitor" class="btn glass wide" href="#request">Let’s talk</a></div>
-    <div data-port class="plan main"><span class="tag">Together with us</span><h3>Growth</h3><p class="price">$1,080 <small>/ mo</small></p>
-      <ul><li>One category, 15 questions</li><li>Two new pieces of content, one page update and rollout of the changes you approve</li><li>Outreach to two third-party sites and two checks</li></ul>
-      <a data-cta="price-main" data-plan="Growth" class="btn wide" href="#request">Start with a report</a></div>
-    <div data-port class="plan"><span class="tag">Two categories, together with us</span><h3>Expansion</h3><p class="price">$1,800 <small>/ mo</small></p>
-      <ul><li>One brand, 30 questions</li><li>Three new pieces of content and one page update</li><li>Outreach to four third-party sites and two checks</li></ul>
-      <a data-cta="price-ext" data-plan="Expansion" class="btn glass wide" href="#request">Let’s talk</a></div>
-    <p class="cap plan-note">Growth and Expansion are three-month plans billed monthly. Paid placements have a separate budget agreed with you. We confirm the list of AI assistants and the access we need before any paid work starts. <a href="/en/pricing/">Full plan details and limits →</a></p>
+    <div data-port class="plan main"><span class="tag">Based on the work you need</span><h3>Growth</h3><p class="price"><small>from</small> $240 <small>/ mo</small></p>
+      <ul><li>The app: checks, competitors, sources and an action plan</li><li>Content and fixes for your site, work with third-party sites</li><li>A repeat check: what changed in the answers</li></ul>
+      <a data-cta="price-main" data-plan="Growth" class="btn wide" href="#request">Get your price</a></div>
+    <div data-port class="plan factors"><h3>What the price depends on</h3>
+      <dl><div><dt>Questions</dt><dd>How many business lines we check, and how often</dd></div><div><dt>Content</dt><dd>How many pages to write or update</dd></div><div><dt>Third-party sites</dt><dd>Where else your company facts need fixing</dd></div><div><dt>Who does it</dt><dd>Your team with our plan, or us</dd></div></dl></div>
+    <p class="cap plan-note">We agree on the scope, timing and price before we start. The price doesn’t change without your approval. Paid placements on other sites are billed separately. <a href="/en/pricing/">More about pricing →</a></p>
   </div>
 </div></section>
 
@@ -436,11 +422,11 @@
     <details><summary>What do you guarantee?</summary>
       <p class="body">We record three metrics: the share of answers that name you, the share that link to your site and your AI visibility index. If none of them grows over three paid months, we work the fourth month for free, provided the agreed content was published on time. We don’t promise a specific position in every answer, because AI builds each answer from scratch. <a href="/en/pricing/#guarantee">Guarantee terms</a>.</p></details>
     <details><summary>Can you do all the work for us?</summary>
-      <p class="body">Yes. On Growth and Expansion we prepare and publish the content, and you simply approve it in the app. We don’t work with two direct competitors in the same category at the same time.</p></details>
+      <p class="body">Yes. We prepare and publish the content, and you simply approve it in the app. We don’t work with two direct competitors in the same category at the same time.</p></details>
     <details><summary>Do you need access to my site?</summary>
       <p>Not for the report: we only read public pages, like any visitor. If you make the changes yourself, we never need access. If you hand them to us, we’ll agree on access before paid work starts.</p></details>
     <details><summary>How does payment work?</summary>
-      <p>The free report comes first. If you decide to continue, we send an invoice for the plan you chose. Once it’s paid, you get an email with a link to set your password and log in to the app. We don’t ask for a card on this site.</p></details>
+      <p>The free report comes first. If you decide to continue, we agree on the scope and price and send an invoice. Once it’s paid, you get an email with a link to set your password and log in to the app. We don’t ask for a card on this site.</p></details>
     <details><summary>Is the app available in English?</summary>
       <p class="body">Not yet: the app interface is currently in Russian. You don’t need the app to get the free report.</p></details>
     <details><summary>What happens after the free report?</summary>
@@ -463,7 +449,7 @@
   </div>
 
   <form class="form-card" id="req" data-fan="left" novalidate>
-        <p class="picked" id="f-plan" hidden><span>You’re interested in the plan <b></b></span><button type="button">Remove</button></p>
+        <p class="picked" id="f-plan" hidden><span>You’re interested in <b></b></span><button type="button">Remove</button></p>
         <div class="field" data-port>
           <label for="f-name">Your name <span>— optional</span></label>
           <input id="f-name" maxlength="80" name="name" type="text" autocomplete="given-name" placeholder="Name">
@@ -521,7 +507,7 @@
     </div>
     <div class="fcol"><p class="fh">Learn</p>
       <a href="/en/check-ai-mentions/">How to check AI mentions yourself</a>
-      <a href="/en/pricing/">What each plan includes</a>
+      <a href="/en/pricing/">Pricing and guarantee</a>
       <a href="/en/pricing/#guarantee">Guarantee terms</a>
     </div>
     <div class="fcol"><p class="fh">Legal</p>
