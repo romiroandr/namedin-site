@@ -359,7 +359,7 @@ cards = re.findall(r'<div data-port class="plan[^"]*">.*?<h3>(.*?)</h3><p class=
 assert len(cards) == 2 and len(faq) >= 9
 org = {"@id": f"{SITE}/#org"}
 data = {"@context": "https://schema.org", "@graph": [
-    {"@type": "Organization", **org, "name": "Namedin", "url": f"{SITE}/", "description": T["Приложение, в котором компании сами продвигают себя в ответах нейросетей: замер, разбор источников, план правок и проверка результата."], "areaServed": "Worldwide"},
+    {"@type": "Organization", **org, "name": "Namedin", "url": f"{SITE}/", "logo": f"{SITE}/logo.svg", "description": T["Приложение, в котором компании сами продвигают себя в ответах нейросетей: замер, разбор источников, план правок и проверка результата."], "areaServed": "Worldwide"},
     {"@type": "WebSite", "@id": f"{SITE}/en/#site", "url": f"{SITE}/en/", "name": "Namedin", "inLanguage": "en", "publisher": org},
     {"@type": "Service", "@id": f"{SITE}/en/#service", "name": "AI visibility (GEO)", "serviceType": "Generative engine optimization: growing brand visibility in AI answers", "provider": org, "areaServed": "Worldwide",
      "offers": [{"@type": "Offer", "name": n, **({"price": "0", "priceCurrency": "USD"} if p == "$0" else {}), "description": ". ".join(plain(x) for x in re.findall(r"<li>(.*?)</li>", li)) + "."} for n, p, li in cards]},
